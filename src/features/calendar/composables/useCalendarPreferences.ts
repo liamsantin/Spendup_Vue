@@ -22,16 +22,27 @@ function withUserSettings(value: CalendarPreferences): CalendarPreferences {
     };
 }
 
+/** Déconnexion : les réglages de la personne précédente ne servent plus à la suivante. */
+export function resetCalendarPreferences() {
+    raw.value = null;
+    pending = null;
+}
+
 /** Réglages partagés entre l'écran et le calendrier ouvert. */
 export function useCalendarPreferences() {
     const preferences = computed(() => (raw.value ? withUserSettings(raw.value) : null));
 
     async function load(): Promise<CalendarPreferences> {
         if (raw.value) return withUserSettings(raw.value);
-        pending ??= calendarApi.preferences().finally(() => (pending = null));
-        const value = await pending;
-        raw.value = value;
-        return withUserSettings(value);
+        const request = (pending ??= calendarApi.preferences());
+        try {
+            const value = await request;
+            // déconnexion entre-temps : cette réponse n'est plus celle de la personne connectée
+            if (pending === request) raw.value = value;
+            return withUserSettings(value);
+        } finally {
+            if (pending === request) pending = null;
+        }
     }
 
     async function save(payload: UpdateCalendarPreferencesPayload): Promise<CalendarPreferences> {

@@ -1,5 +1,6 @@
 import type { TaxAmountItem } from '@/features/tax/api';
 import type { TaxLine, TaxPerson } from '@/features/tax/types';
+import { parseTaxAmount } from '@/features/tax/format';
 import { deviceStorage } from '@/features/demo/device-storage';
 
 /**
@@ -17,12 +18,10 @@ export const GUIDED_TOTAL_CODES = [
     'liability.debts'
 ] as const;
 
-/** Montant tapé : `null` si vide, `undefined` si illisible ou négatif. Accepte `1'234.50`, `1 234,50`. */
+/** Montant tapé : `null` si vide, `undefined` si illisible ou négatif. Accepte `1'234.50`, `1’234.50`, `1 234,50`. */
 export function parseGuidedAmount(raw: string | undefined): number | null | undefined {
-    const trimmed = (raw ?? '').trim().replace(/\s/g, '').replace(/'/g, '').replace(',', '.');
-    if (trimmed === '') return null;
-    const value = Number(trimmed);
-    return Number.isFinite(value) && value >= 0 ? value : undefined;
+    const value = parseTaxAmount(raw ?? '');
+    return value === null || value >= 0 ? value : undefined;
 }
 
 /** Lignes du catalogue à proposer, dans l'ordre de `GUIDED_TOTAL_CODES`. */

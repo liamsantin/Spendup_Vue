@@ -286,6 +286,11 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/analyses/AppTaxPage.vue')
         },
         {
+            // ancienne adresse des liens des notifications déjà envoyées
+            path: 'analyses/impots/:publicId?',
+            redirect: (to) => ({ path: to.path.replace('/analyses/impots', '/planning/impots'), query: to.query })
+        },
+        {
             path: 'parametres',
             redirect: SETTINGS_PATHS.account
         },

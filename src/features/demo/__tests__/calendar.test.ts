@@ -205,6 +205,152 @@ describe('routeCalendar', () => {
     });
 });
 
+describe('routeCalendar : séries et exceptions, comme l’API', () => {
+    const WEEKLY = 'FREQ=WEEKLY';
+    const local = (ymd: string, hour: number, minute = 0) => {
+        const [year, month, day] = ymd.split('-').map(Number);
+        return new Date(year, month - 1, day, hour, minute).toISOString();
+    };
+    const key = (iso: string) => `${iso.slice(0, 19)}Z`;
+    const on = (ymd: string) =>
+        (
+            routeCalendar('GET', '/api/calendar/occurrences', new URLSearchParams({ from: ymd, to: ymd }))!
+                .body as CalendarOccurrencesResult
+        ).items.filter((item) => item.sourceKey == null && item.title.startsWith('Yoga'));
+    const patch = (id: string, body: object) =>
+        routeCalendar('PATCH', `/api/calendar-events/${id}`, new URLSearchParams(), body)!.body as CalendarEvent;
+    let yoga: CalendarEvent;
+
+    beforeEach(() => {
+        resetDemoDb();
+        // lundi 7 décembre 2026, 18 h, chaque semaine
+        yoga = routeCalendar('POST', '/api/calendar-events', new URLSearchParams(), {
+            calendarPublicId: null,
+            title: 'Yoga',
+            description: 'Tapis fourni',
+            lieu: 'Studio A',
+            isFullDay: false,
+            startUtc: local('2026-12-07', 18),
+            endUtc: local('2026-12-07', 19),
+            recurrenceRule: WEEKLY,
+            reminders: []
+        })!.body as CalendarEvent;
+        patch(yoga.publicId, { rowVersion: 1, scope: 'occurrence', occurrenceStart: key(local('2026-12-14', 18)), title: 'Yoga doux' });
+        patch(yoga.publicId, {
+            rowVersion: 2,
+            scope: 'occurrence',
+            occurrenceStart: key(local('2026-12-21', 18)),
+            startUtc: local('2026-12-22', 12),
+            endUtc: local('2026-12-22', 13),
+            lieu: 'Studio B'
+        });
+    });
+
+    it('K1 : changer l’heure ou le jour de la série garde ses exceptions', () => {
+        patch(yoga.publicId, { rowVersion: 3, scope: 'series', startUtc: local('2026-12-08', 19), endUtc: local('2026-12-08', 20) });
+        expect(on('2026-12-15')).toMatchObject([{ title: 'Yoga doux', startUtc: local('2026-12-15', 19) }]);
+        // déplacée à la main : elle garde son horaire, et n'est pas doublée
+        expect(on('2026-12-22')).toMatchObject([{ startUtc: local('2026-12-22', 12), endUtc: local('2026-12-22', 13), isModified: true }]);
+        expect(on('2026-12-21')).toEqual([]);
+        expect(on('2026-12-29')).toMatchObject([{ title: 'Yoga', startUtc: local('2026-12-29', 19), isModified: false }]);
+    });
+
+    it('K1 : couper la série à un autre horaire garde les exceptions suivantes', () => {
+        const next = patch(yoga.publicId, {
+            rowVersion: 3,
+            scope: 'following',
+            occurrenceStart: key(local('2026-12-14', 18)),
+            startUtc: local('2026-12-14', 9),
+            endUtc: local('2026-12-14', 10)
+        });
+        expect(next.publicId).not.toBe(yoga.publicId);
+        expect(on('2026-12-07')).toHaveLength(1);
+        expect(on('2026-12-14')).toMatchObject([{ title: 'Yoga doux', startUtc: local('2026-12-14', 9) }]);
+        expect(on('2026-12-22')).toMatchObject([{ startUtc: local('2026-12-22', 12) }]);
+        expect(on('2026-12-21')).toEqual([]);
+    });
+
+    it('K5 : une occurrence coupée ne revient pas quand la série avance dans la journée', () => {
+        const cut = key(local('2026-12-28', 18));
+        routeCalendar(
+            'DELETE',
+            `/api/calendar-events/${yoga.publicId}`,
+            new URLSearchParams({ rowVersion: '3', scope: 'following', occurrenceStart: cut })
+        );
+        patch(yoga.publicId, { rowVersion: 4, scope: 'series', startUtc: local('2026-12-07', 8), endUtc: local('2026-12-07', 9) });
+        expect(on('2026-12-14')).toHaveLength(1);
+        expect(on('2026-12-28')).toEqual([]);
+    });
+
+    it('K9 : l’occurrence porte son lieu et sa description, sinon ceux de la série', () => {
+        expect(on('2026-12-07')).toMatchObject([{ lieu: 'Studio A', description: 'Tapis fourni' }]);
+        expect(on('2026-12-22')).toMatchObject([{ lieu: 'Studio B', description: 'Tapis fourni' }]);
+    });
+
+    it('un lieu ou une description vidés pour une occurrence ne reprennent pas ceux de la série', () => {
+        const occurrenceStart = key(local('2026-12-14', 18));
+        patch(yoga.publicId, { rowVersion: 3, scope: 'occurrence', occurrenceStart, lieu: '', description: ' ' });
+        expect(on('2026-12-14')).toMatchObject([{ lieu: '', description: '' }]);
+        expect(on('2026-12-28')).toMatchObject([{ lieu: 'Studio A', description: 'Tapis fourni' }]);
+    });
+
+    it('une occurrence déplacée se montre à sa nouvelle date, même avancée avant la fenêtre d’origine', () => {
+        patch(yoga.publicId, {
+            rowVersion: 3,
+            scope: 'occurrence',
+            occurrenceStart: key(local('2027-02-01', 18)),
+            startUtc: local('2026-12-10', 7),
+            endUtc: local('2026-12-10', 8)
+        });
+        const week = routeCalendar('GET', '/api/calendar/occurrences', new URLSearchParams({ from: '2026-12-07', to: '2026-12-20' }))!
+            .body as CalendarOccurrencesResult;
+        expect(week.items.filter((item) => item.eventPublicId === yoga.publicId).map((item) => item.startUtc)).toEqual([
+            local('2026-12-07', 18),
+            local('2026-12-10', 7),
+            local('2026-12-14', 18)
+        ]);
+        expect(on('2027-02-01')).toEqual([]);
+
+        // la règle ne donne plus sa date d'origine : elle disparaît
+        patch(yoga.publicId, { rowVersion: 4, scope: 'series', recurrenceRule: 'FREQ=WEEKLY;COUNT=4' });
+        expect(on('2026-12-10')).toEqual([]);
+    });
+
+    it('couper une série garde sa fin', () => {
+        const split = (recurrenceRule: string, sent?: string) => {
+            const created = routeCalendar('POST', '/api/calendar-events', new URLSearchParams(), {
+                calendarPublicId: null,
+                title: 'Chorale',
+                isFullDay: false,
+                startUtc: local('2026-12-07', 20),
+                endUtc: local('2026-12-07', 21),
+                recurrenceRule,
+                reminders: []
+            })!.body as CalendarEvent;
+            return patch(created.publicId, {
+                rowVersion: 1,
+                scope: 'following',
+                occurrenceStart: key(local('2026-12-21', 20)),
+                title: 'Chorale 2',
+                recurrenceRule: sent
+            }).recurrenceRule;
+        };
+        expect(split('FREQ=WEEKLY;COUNT=10')).toBe('FREQ=WEEKLY;COUNT=8');
+        expect(split('FREQ=WEEKLY;COUNT=10', 'FREQ=WEEKLY;INTERVAL=2;COUNT=10')).toBe('FREQ=WEEKLY;INTERVAL=2;COUNT=8');
+        expect(split('FREQ=WEEKLY;COUNT=10', 'FREQ=WEEKLY;COUNT=5')).toBe('FREQ=WEEKLY;COUNT=5');
+        expect(split('FREQ=WEEKLY;UNTIL=20270131')).toBe('FREQ=WEEKLY;UNTIL=20270131');
+    });
+
+    it('K10 : « cet événement » et « les suivants » exigent une occurrence', () => {
+        for (const scope of ['occurrence', 'following']) {
+            expect(() => patch(yoga.publicId, { rowVersion: 3, scope, title: 'Yoga 2' })).toThrow(
+                'occurrenceStart est obligatoire pour cette portée.'
+            );
+        }
+        expect(on('2026-12-07')).toMatchObject([{ title: 'Yoga' }]);
+    });
+});
+
 describe('routeCalendar : sources', () => {
     beforeEach(() => {
         resetDemoDb();

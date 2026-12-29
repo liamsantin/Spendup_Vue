@@ -1,3 +1,4 @@
+import { attachReadable } from '@/features/files/household-pieces';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type { DetectInternalTransfersResult, TransactionInternalTransfer } from '@/features/transactions/internal-transfers';
 import type { LinkReimbursementPayload, ReimbursementCandidate, TransactionReimbursements } from '@/features/transactions/reimbursements';
@@ -69,7 +70,7 @@ export const transactionsApi = {
     },
 
     create(body: CreateTransactionPayload) {
-        return fetchWrapper.post('/api/transactions', body) as Promise<Transaction>;
+        return attachReadable(() => fetchWrapper.post('/api/transactions', body) as Promise<Transaction>);
     },
 
     update(publicId: string, body: UpdateTransactionPayload) {
@@ -156,9 +157,9 @@ export const transactionsApi = {
     },
 
     attachFile(txPublicId: string, filePublicId: string) {
-        return fetchWrapper.post(`/api/transactions/${encodeURIComponent(txPublicId)}/files`, {
-            filePublicId
-        }) as Promise<Transaction>;
+        return attachReadable(
+            () => fetchWrapper.post(`/api/transactions/${encodeURIComponent(txPublicId)}/files`, { filePublicId }) as Promise<Transaction>
+        );
     },
 
     detachFile(txPublicId: string, filePublicId: string) {

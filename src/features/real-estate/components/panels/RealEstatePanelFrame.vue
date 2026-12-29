@@ -18,13 +18,16 @@ withDefaults(
         emptyText: string;
         error?: string | null;
         disabled?: boolean;
+        /** Faux : liste en lecture seule, sans bouton Ajouter. */
+        canAdd?: boolean;
     }>(),
     {
         countLabel: null,
         loading: false,
         empty: false,
         error: null,
-        disabled: false
+        disabled: false,
+        canAdd: true
     }
 );
 
@@ -42,7 +45,7 @@ const { t } = useI18n();
             <p class="re-panel__count">{{ countLabel }}</p>
             <div class="re-panel__actions">
                 <slot name="filters" />
-                <button type="button" class="su-btn su-btn--ink" :disabled="disabled" @click="emit('add')">
+                <button v-if="canAdd" type="button" class="su-btn su-btn--ink" :disabled="disabled" @click="emit('add')">
                     <PlusIcon :size="16" stroke-width="1.6" />
                     {{ addLabel }}
                 </button>

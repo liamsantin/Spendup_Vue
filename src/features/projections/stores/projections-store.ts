@@ -68,6 +68,17 @@ export const useProjectionsStore = defineStore('projections', () => {
         detailLoading.value = false;
     }
 
+    /** Déconnexion : plus rien des projections de la personne précédente. */
+    function reset() {
+        clearDetail();
+        listSeq++;
+        items.value = [];
+        loading.value = false;
+        initialized.value = false;
+        error.value = null;
+        planRequired.value = null;
+    }
+
     async function act<T>(action: () => Promise<T>): Promise<T> {
         acting.value = true;
         try {
@@ -175,6 +186,7 @@ export const useProjectionsStore = defineStore('projections', () => {
         importLines,
         toggleLine,
         duplicateLine,
-        removeLine
+        removeLine,
+        reset
     };
 });

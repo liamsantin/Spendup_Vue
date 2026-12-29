@@ -3707,6 +3707,7 @@
             },
             "attachments": {
                 "hint": "PDF o foto, massimo {max}. Scollegare non elimina il file dalla sua biblioteca.",
+                "household": "Elemento del nucleo: tutti i membri aprono gli allegati, salvati senza la protezione della Cassaforte.",
                 "empty": "Nessun giustificativo.",
                 "upload": "Carica un PDF o una foto",
                 "uploading": "Invio…",
@@ -4618,21 +4619,21 @@
             "moveTitle": "Metti in comune uno dei suoi conti",
             "moveLabel": "Conto",
             "move": "Metti in comune",
-            "moveHint": "Diventa un conto del nucleo. Ogni ricorrenza che lo usa viene convertita o staccata. Un conto condiviso con un amico, o collegato a un obiettivo o a un bene, viene rifiutato.",
+            "moveHint": "Diventa un conto del nucleo. Ogni ricorrenza che lo usa viene convertita o staccata. IBAN, numero e allegati delle sue operazioni diventano leggibili dal nucleo, senza la protezione della Cassaforte. Un conto condiviso con un amico, o collegato a un obiettivo o a un bene, viene rifiutato.",
             "convert": "Convertire nel nucleo",
             "detach": "Staccare"
         },
         "sharing": {
             "label": "Comune al nucleo familiare «{family}»",
             "hint": {
-                "account": "Conto del nucleo familiare: tutti i membri vi inseriscono transazioni. Mai principale, nella valuta del nucleo familiare.",
+                "account": "Conto del nucleo familiare: tutti i membri vi inseriscono transazioni. Mai principale, nella valuta del nucleo familiare. IBAN e numero leggibili dal nucleo, senza la protezione della Cassaforte.",
                 "budget": "Riguarda tutte le spese dei conti comuni, senza categoria.",
                 "goal": "Visibile a tutti i membri; collegabile solo a un conto comune.",
                 "category": "Categoria del nucleo: la stessa classificazione per tutti i membri. Spenta per impostazione predefinita.",
-                "tier": "Controparte del nucleo, oltre alle tue.",
+                "tier": "Controparte del nucleo, oltre alle tue. Contatti leggibili dal nucleo, senza la protezione della Cassaforte.",
                 "rule": "La regola si applica solo ai conti del nucleo.",
                 "recurrence": "Affitto, stipendio o assicurazione del nucleo, su un conto del nucleo. Spenta per default.",
-                "asset": "Bene o abitazione del nucleo. Un risparmio si collega solo a un conto del nucleo. Spento per default.",
+                "asset": "Bene o abitazione del nucleo. Un risparmio si collega solo a un conto del nucleo. Indirizzo, targa e note leggibili dal nucleo, senza la protezione della Cassaforte. Spento per default.",
                 "liability": "Credito o ipoteca del nucleo, collegato a un bene del nucleo. Spento per default.",
                 "contract": "Contratto del nucleo (affitto, assicurazione economia domestica), collegato a spese del nucleo. Spento per impostazione predefinita."
             }
@@ -5184,7 +5185,7 @@
         "vault": {
             "title": "Cassaforte",
             "subtitle": "I suoi IBAN, numeri di conto, targhe e numeri di serie sono cifrati nel suo browser.",
-            "description": "Il server conserva questi campi solo cifrati, con una chiave che non possiede: nemmeno il gestore può leggerli. La sua password apre la Cassaforte a ogni accesso; non deve fare nient'altro.",
+            "description": "Il server conserva questi campi solo cifrati, con una chiave che non possiede: nemmeno il gestore può leggerli. Unica eccezione: ciò che mette in comune con il suo nucleo, dichiarazione d'imposta comune compresa, è salvato in chiaro perché ognuno possa leggerlo. La sua password apre la Cassaforte a ogni accesso; non deve fare nient'altro.",
             "status": {
                 "active": "Cassaforte attiva",
                 "migrating": "Cifratura in corso · {count} elemento/i rimanente/i",
@@ -6712,6 +6713,7 @@
             "estimatedValueHint": "Con questo valore viene registrata una valutazione con la data di oggi.",
             "currencyDefaultHint": "Predefinita: {currency}. La valuta non potrà più essere modificata.",
             "currencyLockedHint": "La valuta di un attivo non può essere modificata.",
+            "currencyFromAccountHint": "Valuta del conto collegato. Non potrà più essere modificata.",
             "typeLockedHint": "Il tipo di un attivo non può essere modificato.",
             "soldHint": "Un attivo ceduto resta nell'elenco «Ceduti» ma esce dal patrimonio netto.",
             "accountHint": "Conti attivi di cui lei è titolare. Il valore dell'attivo seguirà il loro saldo.",
@@ -8174,13 +8176,14 @@
         },
         "joint": {
             "label": "Dichiarazione congiunta",
-            "hint": "Un altro adulto del nucleo deve accettare. Prima di allora i suoi conti non vengono letti.",
+            "hint": "Un altro adulto del nucleo deve accettare. Prima di allora i suoi conti non vengono letti. Nomi, numeri AVS, note e documenti sono leggibili da entrambi, senza la protezione della Cassaforte.",
             "partner": "Secondo adulto",
             "banner": "Le viene proposta una dichiarazione congiunta per il {year} ({canton}).",
             "accept": "Accetta",
             "refuse": "Rifiuta",
             "waiting": "In attesa dell'altro adulto.",
-            "frozen": "Questa dichiarazione congiunta è bloccata. Non viene ricopiata."
+            "frozen": "Questa dichiarazione congiunta è bloccata. Non viene ricopiata.",
+            "files": "Dichiarazione congiunta: l'altro adulto può aprire i documenti, salvati senza la protezione della Cassaforte."
         },
         "importExisting": "Importa una dichiarazione esistente",
         "actions": {
@@ -8547,7 +8550,7 @@
         },
         "accept": "Accetta",
         "documentsTitle": "Documenti",
-        "documentGone": "{name}: file eliminato insieme all’account della persona che lo aveva depositato.",
+        "documentGone": "{name}: file eliminato dalla persona che lo aveva depositato.",
         "attach": "Allega un file",
         "line": "Riga",
         "importStatement": "Importa un estratto eCH-0196",
@@ -8703,7 +8706,7 @@
             "detected": "{count} importo rilevato, da convalidare nella scheda corrispondente. | {count} importi rilevati, da convalidare nelle schede corrispondenti.",
             "spouse": "coniuge",
             "acceptSelected": "Accetta la selezione ({count})",
-            "unmapped": "{count} riga letta senza equivalente nell'applicazione",
+            "unmapped": "{count} riga letta senza equivalente nell'applicazione | {count} righe lette senza equivalente nell'applicazione",
             "code": "codice {code}, p. {page}",
             "split": "{verified} verificati da un totale, {toCheck} da verificare.",
             "wrongForm": "Questo PDF è un modulo {formCanton} {formYear}, la dichiarazione è {canton} {year}. Nulla è considerato verificato.",

@@ -3698,6 +3698,7 @@
             },
             "attachments": {
                 "hint": "PDF or photo, {max} max. Detaching does not delete the file from your library.",
+                "household": "Household item: every member can open its files, stored without the vault's protection.",
                 "empty": "No receipts yet.",
                 "upload": "Upload a PDF or a photo",
                 "uploading": "Uploading…",
@@ -4609,21 +4610,21 @@
             "moveTitle": "Share one of your accounts",
             "moveLabel": "Account",
             "move": "Share with household",
-            "moveHint": "It becomes a household account. Each recurrence that uses it is converted to the household or detached. An account shared with a friend, or linked to a goal or an asset, is refused.",
+            "moveHint": "It becomes a household account. Each recurrence that uses it is converted to the household or detached. Its IBAN, its number and the files attached to its transactions become readable by the household, without the vault's protection. An account shared with a friend, or linked to a goal or an asset, is refused.",
             "convert": "Convert to the household",
             "detach": "Detach"
         },
         "sharing": {
             "label": "Shared with the household “{family}”",
             "hint": {
-                "account": "Household account: every member records transactions on it. Never primary, in the household currency.",
+                "account": "Household account: every member records transactions on it. Never primary, in the household currency. IBAN and number are readable by the household, without the vault's protection.",
                 "budget": "Covers all expenses on shared accounts, without a category.",
                 "goal": "Visible to every member; can only be linked to a shared account.",
                 "category": "Household category: the same classification for every member. Off by default.",
-                "tier": "Household counterparty, in addition to your own.",
+                "tier": "Household counterparty, in addition to your own. Contact details are readable by the household, without the vault's protection.",
                 "rule": "The rule applies only to household accounts.",
                 "recurrence": "Household rent, salary or insurance, on a household account. Off by default.",
-                "asset": "A household asset or home. Linked savings must use a household account. Off by default.",
+                "asset": "A household asset or home. Linked savings must use a household account. Address, plate and notes are readable by the household, without the vault's protection. Off by default.",
                 "liability": "A household loan or mortgage, linked to a household asset. Off by default.",
                 "contract": "Household contract (lease, home insurance), linked to household expenses. Off by default."
             }
@@ -5175,7 +5176,7 @@
         "vault": {
             "title": "Vault",
             "subtitle": "Your IBANs, account numbers, plates and serial numbers are encrypted in your browser.",
-            "description": "The server only stores these fields encrypted, with a key it does not have: even the operator cannot read them. Your password opens the vault at each sign-in; nothing else to do.",
+            "description": "The server only stores these fields encrypted, with a key it does not have: even the operator cannot read them. One exception: what you share with your household, including a joint tax return, is stored in clear so that everyone can read it. Your password opens the vault at each sign-in; nothing else to do.",
             "status": {
                 "active": "Vault active",
                 "migrating": "Encryption in progress · {count} item(s) left",
@@ -6687,6 +6688,7 @@
             "estimatedValueHint": "A valuation dated today is recorded with this value.",
             "currencyDefaultHint": "Default: {currency}. The currency cannot be changed later.",
             "currencyLockedHint": "An asset’s currency cannot be changed.",
+            "currencyFromAccountHint": "Currency of the linked account. It cannot be changed later.",
             "typeLockedHint": "An asset’s type cannot be changed.",
             "soldHint": "A sold asset stays in the “Sold” list but leaves your net worth.",
             "accountHint": "Active accounts you own. The asset value will follow their balance.",
@@ -8149,13 +8151,14 @@
         },
         "joint": {
             "label": "Joint return",
-            "hint": "Another adult in the household must accept. Until then, their accounts are not read.",
+            "hint": "Another adult in the household must accept. Until then, their accounts are not read. Names, AHV numbers, notes and documents are readable by both, without the vault's protection.",
             "partner": "Second adult",
             "banner": "You are invited to a joint return for {year} ({canton}).",
             "accept": "Accept",
             "refuse": "Decline",
             "waiting": "Waiting for the other adult.",
-            "frozen": "This joint return is frozen. It is not copied."
+            "frozen": "This joint return is frozen. It is not copied.",
+            "files": "Joint return: the other adult can open the documents, which are stored without the vault's protection."
         },
         "importExisting": "Import an existing return",
         "actions": {
@@ -8514,7 +8517,7 @@
         },
         "accept": "Accept",
         "documentsTitle": "Documents",
-        "documentGone": "{name}: file deleted together with the account of the person who added it.",
+        "documentGone": "{name}: file deleted by the person who added it.",
         "attach": "Attach a file",
         "line": "Line",
         "importStatement": "Import an eCH-0196 statement",
@@ -8670,7 +8673,7 @@
             "detected": "{count} amount detected, to review in its tab. | {count} amounts detected, to review in their tabs.",
             "spouse": "spouse",
             "acceptSelected": "Accept selection ({count})",
-            "unmapped": "{count} line read with no equivalent in the app",
+            "unmapped": "{count} line read with no equivalent in the app | {count} lines read with no equivalent in the app",
             "code": "code {code}, p. {page}",
             "split": "{verified} matched by a total, {toCheck} to check.",
             "wrongForm": "This PDF is a {formCanton} {formYear} form, the return is {canton} {year}. Nothing is treated as verified.",

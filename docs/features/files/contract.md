@@ -28,15 +28,17 @@ Avatar : **contrat inchangé** (`PUT/POST/GET/DELETE /api/auth/me/avatar`, `GET 
 
 Auth identique au reste : `Authorization: Bearer` **ou** cookie `spendup_access`. JSON camelCase, enveloppe standard — **sauf** `GET …/content` (PDF brut) et `DELETE` (`204` vide).
 
-| Méthode | Endpoint                        | Notes                                                                                                                                               |
-| ------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET     | `/api/files?page=&pageSize=`    | `page` ≥ 1 (défaut 1), `pageSize` 1–200 (défaut **50**)                                                                                             |
-| GET     | `/api/files/usage`              | Quota blobs PDF **uniques** (hors avatar, hors soft-delete). Ne pas dériver de la liste paginée                                                     |
-| GET     | `/api/files/{publicId}`         | Métadonnées                                                                                                                                         |
-| GET     | `/api/files/{publicId}/content` | PDF brut, `Content-Type: application/pdf`. **Toujours** `fetch` → blob URL, affichée dans la page (visionneuse native du navigateur, pas de modale) |
-| POST    | `/api/files`                    | `multipart/form-data`, champ **`file`**. Ne pas forcer `Content-Type`                                                                               |
-| PATCH   | `/api/files/{publicId}`         | JSON partiel (`nameOriginal`, `description`, `documentDate`, `clearDocumentDate`)                                                                   |
-| DELETE  | `/api/files/{publicId}`         | `204` sans body. Soft-delete. **400** si encore lié à une transaction (« Déliez-le d'abord. »)                                                      |
+| Méthode | Endpoint                        | Notes                                                                                                                                                  |
+| ------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GET     | `/api/files?page=&pageSize=`    | `page` ≥ 1 (défaut 1), `pageSize` 1–200 (défaut **50**)                                                                                                |
+| GET     | `/api/files/usage`              | Quota blobs PDF **uniques** (hors avatar, hors soft-delete). Ne pas dériver de la liste paginée                                                        |
+| GET     | `/api/files/{publicId}`         | Métadonnées                                                                                                                                            |
+| GET     | `/api/files/{publicId}/content` | PDF brut, `Content-Type: application/pdf`. **Toujours** `fetch` → blob URL, affichée dans la page (visionneuse native du navigateur, pas de modale)    |
+| POST    | `/api/files`                    | `multipart/form-data`, champ **`file`**. Ne pas forcer `Content-Type`                                                                                  |
+| PATCH   | `/api/files/{publicId}`         | JSON partiel (`nameOriginal`, `description`, `documentDate`, `clearDocumentDate`)                                                                      |
+| GET     | `/api/files/to-open`            | Mes fichiers du Coffre devenus la pièce d’un élément du foyer ou d’une déclaration commune (`publicIds`) : à ouvrir, voir `features/vault/contract.md` |
+| POST    | `/api/files/{publicId}/open`    | `multipart/form-data` : `file` (contenu déchiffré), `name`, `description`. Remplace le contenu scellé ; même identifiant, mêmes liens                  |
+| DELETE  | `/api/files/{publicId}`         | `204` sans body. Soft-delete. **400** si encore lié à une transaction (« Déliez-le d'abord. »)                                                         |
 
 Le même PDF uploadé deux fois = **deux lignes** (`publicId` différents, même `sha256Hash`). Un second blob identique **ne consomme pas** plus de quota (`fileCount` peut dépasser `uniqueBlobCount`). `publicId` = clé Vue / route. Ne pas utiliser `sha256Hash` comme id.
 

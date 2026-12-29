@@ -207,6 +207,8 @@ export type ListRecurringTemplatesQuery = {
 };
 
 export type ListRecurringDuesQuery = {
+    /** `desc` : la plus récente d'abord (défaut de l'API : la plus ancienne). */
+    order?: 'asc' | 'desc';
     status?: string;
     from?: string;
     to?: string;
@@ -401,8 +403,11 @@ export const RECURRING_SUGGESTION_FREQUENCIES: RecurringSuggestionFrequency[] = 
 
 export const RECURRING_EXPENSE_OPEN_DUE_STATUSES: RecurringExpenseDueStatus[] = ['prevue', 'enRetard'];
 export const RECURRING_INCOME_OPEN_DUE_STATUSES: RecurringIncomeDueStatus[] = ['prevu', 'retard'];
-export const RECURRING_EXPENSE_SETTLED_DUE_STATUS: RecurringExpenseDueStatus = 'payee';
-export const RECURRING_INCOME_SETTLED_DUE_STATUS: RecurringIncomeDueStatus = 'encaisse';
+/** Statuts d'une échéance réglée : le compte de la récurrence est alors figé. */
+export const RECURRING_SETTLED_DUE_STATUSES: Record<RecurringKind, readonly string[]> = {
+    expense: ['payee'],
+    income: ['encaisse', 'partiel']
+};
 
 export const RECURRING_EXPENSE_NAME_MAX = 200;
 export const RECURRING_INCOME_NAME_MAX = 255;

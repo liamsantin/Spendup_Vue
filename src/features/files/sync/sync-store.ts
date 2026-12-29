@@ -337,6 +337,12 @@ export const useFileSyncStore = defineStore('fileSync', () => {
     async function readLocal(publicId: string): Promise<Blob | null> {
         const entry = index.value.entries[publicId];
         if (!ready.value || !entry || missing.has(publicId)) return null;
+        // contenu remplacé en ligne (fichier ouvert pour le foyer depuis un autre appareil) : cette copie ne vaut plus
+        const known = remote.get(publicId);
+        if (known?.contentLocation === 'online' && known.sha256Hash && known.sha256Hash !== entry.sha256) {
+            await removeLocalCopy(publicId);
+            return null;
+        }
         try {
             return new Blob([await localStore.read(requireAccount(), entry.name)]);
         } catch (e: unknown) {
@@ -371,6 +377,14 @@ export const useFileSyncStore = defineStore('fileSync', () => {
         delete index.value.entries[publicId];
         missing.delete(publicId);
         await saveIndex();
+    }
+
+    /** Contenu remplacé en ligne depuis ce poste : la copie locale, s'il y en a une, suit. */
+    async function replaceLocalCopy(file: FileDto, content: Blob): Promise<void> {
+        upsertRemote(file);
+        if (!isHere(file.publicId)) return;
+        await removeLocalCopy(file.publicId);
+        await keepDownloaded(file, content);
     }
 
     /** Oublie un fichier supprimé (côté serveur déjà fait). */
@@ -460,6 +474,7 @@ export const useFileSyncStore = defineStore('fileSync', () => {
         readLocal,
         keepDownloaded,
         removeLocalCopy,
+        replaceLocalCopy,
         forget,
         upsertRemote,
         keepOnlyHere,

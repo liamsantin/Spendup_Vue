@@ -549,9 +549,15 @@ export const useVaultStore = defineStore('vault', () => {
         }
     }
 
-    /** Ouverture de session terminée : clés relues et migration lancée sans bloquer l’UI. */
+    /**
+     * Ouverture de session terminée : clés relues et migration lancée sans bloquer l’UI, puis les fichiers devenus communs sont
+     * ouverts pour le foyer (chargés à la demande : ce module dépend du Coffre).
+     */
     function startBackgroundMigration(): void {
-        void runMigration();
+        void runMigration()
+            .then(() => import('@/features/files/household-pieces'))
+            .then(({ openHouseholdPieces }) => openHouseholdPieces())
+            .catch(() => undefined);
     }
 
     /**

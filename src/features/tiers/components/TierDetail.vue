@@ -17,6 +17,7 @@ import TierFormModal from '@/features/tiers/components/modals/TierFormModal.vue'
 import LinkedTransactionsPanel from '@/features/transactions/components/LinkedTransactionsPanel.vue';
 import AssetLinkTransactionsModal from '@/features/transactions/components/modals/AssetLinkTransactionsModal.vue';
 import { transactionFormFieldsWithTier } from '@/features/transactions/link-asset';
+import { useFamilyManagement } from '@/features/family/sharing';
 import { TIER_NATURE_ICONS, tierNatureTileClass } from '@/features/tiers/natureUi';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { isCipher } from '@/features/vault/crypto';
@@ -34,6 +35,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
+const { canManage } = useFamilyManagement();
 const store = useTiersStore();
 
 const loading = ref(false);
@@ -220,7 +222,12 @@ defineExpose({ openEdit, reload: loadTier });
                 :unlink-fields="(transaction) => transactionFormFieldsWithTier(transaction, '')"
                 @link="linkOpen = true"
             />
-            <EntityAttachmentsPanel v-else-if="tab === 'attachments'" :source="attachmentSource" />
+            <EntityAttachmentsPanel
+                v-else-if="tab === 'attachments'"
+                :source="attachmentSource"
+                :can-edit="canManage(tier)"
+                :household="tier.isFamily === true"
+            />
 
             <TierFormModal v-model="editOpen" :tier="tier" />
             <AssetLinkTransactionsModal v-model="linkOpen" :tier-public-id="tierPublicId" @linked="transactionsKey += 1" />

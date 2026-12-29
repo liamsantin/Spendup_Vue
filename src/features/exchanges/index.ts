@@ -9,6 +9,7 @@ export {
     defaultBudgetLineChoices,
     matchCategoryByPath,
     isSendableFile,
+    canSendFile,
     exchangeRelationKeys,
     mergeExchangeEntries,
     exchangeEntriesByDay

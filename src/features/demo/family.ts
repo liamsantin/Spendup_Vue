@@ -286,13 +286,23 @@ function removeMember(memberPublicId: string): Result {
         target.role !== 'chef' && target !== actor && (actor.role === 'chef' || (actor.role === 'admin' && target.role === 'membre'));
     if (!allowed) fail('Vous ne pouvez pas exclure ce membre.', 400);
     family.members = family.members.filter((item) => item !== target);
+    freezeJointReturns([target.memberPublicId, target.userPublicId]);
     return noContent();
+}
+
+/** Un départ fige les déclarations communes de la personne ; sans `partnerIds`, toutes celles de Sacha. */
+function freezeJointReturns(partnerIds?: string[]) {
+    for (const tax of demoDb().taxReturns) {
+        if (tax.joint !== 'pending' && tax.joint !== 'accepted') continue;
+        if (!partnerIds || partnerIds.includes(tax.partnerPublicId ?? '')) tax.joint = 'frozen';
+    }
 }
 
 function leave(): Result {
     const family = requireFamily();
     if (me(family).role === 'chef') fail('Le propriétaire ne peut pas quitter son foyer.', 400);
     leaveAll();
+    freezeJointReturns();
     demoDb().family = null;
     return noContent();
 }
@@ -313,6 +323,7 @@ function dissolve(): Result {
     const family = requireFamily();
     if (me(family).role !== 'chef') fail('Seul le propriétaire peut dissoudre le foyer.', 400);
     returnAll();
+    freezeJointReturns();
     demoDb().family = null;
     return noContent();
 }

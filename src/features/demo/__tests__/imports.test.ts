@@ -181,6 +181,32 @@ describe('import de relevés en démo', () => {
         expect(broken.counts.total).toBe(0);
     });
 
+    it('K11 : compare le solde du fichier au solde du compte le jour de sa dernière ligne', async () => {
+        const day = shiftDays(localYmd(new Date()), -3);
+        const spend = (operationDate: string, amount: number) =>
+            handleDemoRequest('POST', '/api/transactions', {
+                type: 'depense',
+                accountPublicId: 'ACCCOUR',
+                label: 'Saisie à la main',
+                amount,
+                operationDate
+            });
+        const onDay = balance();
+        // une dépense plus récente que le fichier ne fausse pas la comparaison
+        spend(shiftDays(day, 2), 80);
+        const file = csvFile(['Date;Libellé;Montant;Solde', `${dmy(day)};Fleuriste;-20.00;${(onDay - 20).toFixed(2)}`]);
+        const created = await upload(file);
+        for (const line of lines(created.publicId)) {
+            handleDemoRequest('PATCH', `/api/imports/${created.publicId}/lines/${line.publicId}`, { status: 'validee' });
+        }
+        expect(handleDemoRequest('GET', `/api/imports/${created.publicId}/preview`)).toMatchObject({
+            toCreate: 1,
+            balanceCheck: 'match',
+            balanceDifference: 0,
+            bankClosingDate: day
+        });
+    });
+
     it('valide l’import, crée les transactions, oublie le fichier, puis revient en arrière', async () => {
         const before = balance();
         const created = await upload(statement().file);

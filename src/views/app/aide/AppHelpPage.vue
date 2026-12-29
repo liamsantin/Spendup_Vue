@@ -32,7 +32,7 @@ onMounted(() => void load());
             <section class="su-section">
                 <header class="su-section__head">
                     <h2>{{ t('help.onboarding.title') }}</h2>
-                    <p v-if="ready">{{ t('onboarding.progress', { done: doneCount, total: ONBOARDING_STEPS.length }) }}</p>
+                    <p v-if="ready">{{ t('onboarding.progress', { done: doneCount, total: ONBOARDING_STEPS.length }, doneCount) }}</p>
                 </header>
                 <p class="help__text">{{ t('help.onboarding.text') }}</p>
                 <RouterLink :to="ONBOARDING_PATH" class="su-btn">{{ t('help.onboarding.open') }}</RouterLink>

@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n';
 import { ChevronDownIcon, PencilIcon, PlusIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import { resolveCategoryIcon } from '@/features/categories/icons';
 import type { Category } from '@/features/categories/types';
+import { useFamilyManagement } from '@/features/family/sharing';
 
 const props = defineProps<{
     category: Category;
@@ -26,6 +27,8 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const { canManage } = useFamilyManagement();
+const manageable = computed(() => canManage(props.category));
 
 const isRoot = computed(() => !props.category.parentPublicId);
 const hasChildren = computed(() => (props.category.children?.length ?? 0) > 0);
@@ -34,7 +37,7 @@ const typeLabel = computed(() => t(`categoriesPage.types.${props.category.type}`
 const colorStyle = computed(() => (props.category.color ? { '--cat-color': props.category.color } : undefined));
 
 function onDoubleClick(event: MouseEvent) {
-    if (props.acting) return;
+    if (props.acting || !manageable.value) return;
     if (event.target instanceof Element && event.target.closest('button')) return;
     emit('edit', props.category);
 }
@@ -46,7 +49,7 @@ function onDoubleClick(event: MouseEvent) {
         class="category-row"
         :class="{
             'category-row--nested': nested,
-            'category-row--editable': !acting,
+            'category-row--editable': !acting && manageable,
             'category-row--root': isRoot,
             'category-row--uncolored': !category.color
         }"
@@ -79,7 +82,7 @@ function onDoubleClick(event: MouseEvent) {
 
         <div class="category-row__actions">
             <button
-                v-if="isRoot"
+                v-if="isRoot && manageable"
                 type="button"
                 class="su-orb"
                 :disabled="acting"
@@ -100,6 +103,7 @@ function onDoubleClick(event: MouseEvent) {
                 <SendIcon :size="16" stroke-width="1.6" />
             </button>
             <button
+                v-if="manageable"
                 type="button"
                 class="su-orb"
                 :disabled="acting"
@@ -109,6 +113,7 @@ function onDoubleClick(event: MouseEvent) {
                 <PencilIcon :size="16" stroke-width="1.6" />
             </button>
             <button
+                v-if="manageable"
                 type="button"
                 class="su-orb su-orb--danger"
                 :disabled="acting"

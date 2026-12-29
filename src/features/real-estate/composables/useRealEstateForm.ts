@@ -58,6 +58,8 @@ export function useRealEstateForm(assetPublicId: () => string) {
 
     const asset = computed(() => assetsStore.findByPublicId(assetPublicId()));
     const currency = computed(() => asset.value?.currency ?? '');
+    /** Bien du foyer : ses tiers et ses revenus viennent du foyer, ceux d’un bien personnel sont personnels. */
+    const family = computed(() => asset.value?.isFamily === true);
     const units = computed(() => store.unitsFor(assetPublicId()));
 
     /** Sélecteur de lot : « bien entier » + lots (option `rentableOnly` pour les baux). */
@@ -96,5 +98,18 @@ export function useRealEstateForm(assetPublicId: () => string) {
         if (id) void store.loadUnits(id).catch(() => undefined);
     }
 
-    return { store, fieldErrors, localError, asset, currency, units, unitItems, clearErrors, applyPayloadError, applyError, ensureUnits };
+    return {
+        store,
+        fieldErrors,
+        localError,
+        asset,
+        currency,
+        family,
+        units,
+        unitItems,
+        clearErrors,
+        applyPayloadError,
+        applyError,
+        ensureUnits
+    };
 }

@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { PencilIcon, TrashIcon } from 'vue-tabler-icons';
+import { useFamilyManagement } from '@/features/family/sharing';
 import { TIER_NATURE_ICONS, tierNatureTileClass } from '@/features/tiers/natureUi';
 import type { Tier } from '@/features/tiers/types';
 import { isCipher } from '@/features/vault/crypto';
@@ -18,6 +19,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const { canManage } = useFamilyManagement();
 
 const natureIcon = computed(() => TIER_NATURE_ICONS[props.tier.nature]);
 const natureLabel = computed(() => t(`tiersPage.natures.${props.tier.nature}`));
@@ -111,7 +113,7 @@ function onDoubleClick(event: MouseEvent) {
             <span v-else class="app-data-table__muted">—</span>
         </td>
         <td class="app-data-table__actions-cell" @click.stop>
-            <div class="app-data-table__actions">
+            <div v-if="canManage(tier)" class="app-data-table__actions">
                 <button
                     type="button"
                     class="su-orb"

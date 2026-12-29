@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
  * Lie une TX manuelle ou importée (sans récurrence) à une échéance ouverte — 1 TX ↔ 1 due.
+ * La liste est chargée à part : elle ne remplace pas celle de l’onglet Transactions de la fiche.
  */
 defineOptions({ name: 'RecurringLinkTransactionsModal' });
 
@@ -16,8 +17,13 @@ import { displayDueStatus, formatCalendarDate, formatPlannedAmount, isDueLinkabl
 import { isTransactionLinkableToRecurrence } from '@/features/recurring-payments/link-transactions';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import type { RecurringDue, RecurringExpense, RecurringIncome, RecurringKind } from '@/features/recurring-payments/types';
-import { formatOperationDate, matchesTransactionSearch, resolveTransactionAmountDisplay } from '@/features/transactions/format';
-import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
+import { transactionsApi } from '@/features/transactions/api';
+import {
+    formatOperationDate,
+    matchesTransactionSearch,
+    normalizeTransaction,
+    resolveTransactionAmountDisplay
+} from '@/features/transactions/format';
 import { TRANSACTION_PAGE_SIZE_MAX, TRANSACTION_SEARCH_MAX, type Transaction } from '@/features/transactions/types';
 import { userCurrency } from '@/features/user-settings/display-preferences';
 
@@ -36,7 +42,6 @@ const emit = defineEmits<{
 const { t, locale } = useI18n();
 const accountsStore = useAccountsStore();
 const recurringStore = useRecurringPaymentsStore();
-const transactionsStore = useTransactionsStore();
 
 const open = computed({
     get: () => props.modelValue,
@@ -48,14 +53,17 @@ const search = ref('');
 const selectedTxId = ref<string | null>(null);
 const selectedDueId = ref<string | null>(null);
 const linking = ref(false);
+const loading = ref(false);
+const loaded = ref<Transaction[]>([]);
 
 const openDues = computed(() => props.dues.filter((due) => isDueLinkable(due, props.kind)));
 
 const candidates = computed(() => {
     const template = props.template;
     if (!template) return [];
-    return transactionsStore.items.filter((item) =>
-        isTransactionLinkableToRecurrence(item, props.kind, template.accountPublicId, accountsStore.accounts)
+    const target = 'targetAccountPublicId' in template ? template.targetAccountPublicId : null;
+    return loaded.value.filter((item) =>
+        isTransactionLinkableToRecurrence(item, props.kind, template.accountPublicId, accountsStore.accounts, target)
     );
 });
 
@@ -103,18 +111,27 @@ function selectDue(publicId: string) {
 async function loadCandidates() {
     const template = props.template;
     if (!template) return;
-    localError.value = null;
+    loading.value = true;
     try {
         await accountsStore.loadAccounts();
-        await transactionsStore.loadList({
-            accountPublicId: template.accountPublicId,
-            pageSize: TRANSACTION_PAGE_SIZE_MAX,
-            force: true
-        });
-        let guard = 0;
-        while (transactionsStore.hasMore && guard++ < 30) {
-            await transactionsStore.loadMore();
+        const collected: Transaction[] = [];
+        let page = 1;
+        let total = Number.POSITIVE_INFINITY;
+        while (collected.length < total && page <= 30) {
+            const result = await transactionsApi.list({
+                accountPublicId: template.accountPublicId,
+                page,
+                pageSize: TRANSACTION_PAGE_SIZE_MAX
+            });
+            const items = Array.isArray(result?.items) ? result.items : [];
+            collected.push(...items.map((item) => normalizeTransaction(item)));
+            total = result?.totalCount ?? collected.length;
+            if (!items.length) break;
+            page += 1;
         }
+        // une autre récurrence a été ouverte entre-temps : cette liste n'est plus la sienne
+        if (props.template?.accountPublicId !== template.accountPublicId) return;
+        loaded.value = collected;
         if (selectedTxId.value && !candidates.value.some((item) => item.publicId === selectedTxId.value)) {
             selectedTxId.value = null;
         }
@@ -123,6 +140,8 @@ async function loadCandidates() {
         }
     } catch (e: unknown) {
         localError.value = getErrorMessage(e);
+    } finally {
+        loading.value = false;
     }
 }
 
@@ -133,6 +152,7 @@ watch(
         search.value = '';
         selectedTxId.value = null;
         selectedDueId.value = null;
+        loaded.value = [];
         localError.value = null;
         void loadCandidates();
     }
@@ -194,7 +214,7 @@ async function onConfirm() {
                 />
             </label>
 
-            <AppLoading v-if="transactionsStore.loading && !candidates.length" />
+            <AppLoading v-if="loading && !candidates.length" />
             <p v-else-if="!visibleItems.length" class="recurring-link-tx__empty">
                 {{ search.trim() ? t('recurrencesPage.linkTransactions.emptyFiltered') : t('recurrencesPage.linkTransactions.empty') }}
             </p>

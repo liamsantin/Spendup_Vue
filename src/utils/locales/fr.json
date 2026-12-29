@@ -3698,6 +3698,7 @@
             },
             "attachments": {
                 "hint": "PDF ou photo, {max} maximum. Détacher ne supprime pas le fichier de votre bibliothèque.",
+                "household": "Élément du foyer : tous les membres ouvrent ses pièces, enregistrées sans la protection du Coffre.",
                 "empty": "Aucun justificatif.",
                 "upload": "Ajouter un PDF ou une photo",
                 "uploading": "Envoi…",
@@ -4614,21 +4615,21 @@
             "moveTitle": "Mettre un de vos comptes en commun",
             "moveLabel": "Compte",
             "move": "Mettre en commun",
-            "moveHint": "Il devient un compte du foyer. Chaque récurrence qui le retient est convertie au foyer ou détachée. Un compte partagé à un ami, ou lié à un objectif ou un bien, est refusé.",
+            "moveHint": "Il devient un compte du foyer. Chaque récurrence qui le retient est convertie au foyer ou détachée. Son IBAN, son numéro et les pièces jointes de ses opérations deviennent lisibles par le foyer, sans la protection du Coffre. Un compte partagé à un ami, ou lié à un objectif ou un bien, est refusé.",
             "convert": "Convertir au foyer",
             "detach": "Détacher"
         },
         "sharing": {
             "label": "Commun au foyer « {family} »",
             "hint": {
-                "account": "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer.",
+                "account": "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer. IBAN et numéro lisibles par le foyer, sans la protection du Coffre.",
                 "budget": "Porte sur toutes les dépenses des comptes communs, sans catégorie.",
                 "goal": "Visible par tous les membres ; rattachable à un compte commun seulement.",
                 "category": "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut.",
-                "tier": "Tiers du foyer, en plus de vos tiers personnels.",
+                "tier": "Tiers du foyer, en plus de vos tiers personnels. Coordonnées lisibles par le foyer, sans la protection du Coffre.",
                 "rule": "La règle ne s'applique qu'aux comptes du foyer.",
                 "recurrence": "Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.",
-                "asset": "Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.",
+                "asset": "Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Adresse, plaque et notes lisibles par le foyer, sans la protection du Coffre. Éteint par défaut.",
                 "liability": "Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut.",
                 "contract": "Contrat du foyer (bail, assurance ménage), lié à des charges du foyer. Éteint par défaut."
             }
@@ -5180,7 +5181,7 @@
         "vault": {
             "title": "Coffre",
             "subtitle": "Vos IBAN, numéros de compte, plaques et numéros de série sont chiffrés dans votre navigateur.",
-            "description": "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire.",
+            "description": "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Seule exception : ce que vous mettez en commun avec votre foyer, déclaration d’impôts commune comprise, est enregistré en clair pour que chacun puisse le lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire.",
             "status": {
                 "active": "Coffre actif",
                 "migrating": "Chiffrement en cours · {count} élément(s) restant(s)",
@@ -6692,6 +6693,7 @@
             "estimatedValueHint": "Une valorisation datée d’aujourd’hui est enregistrée avec cette valeur.",
             "currencyDefaultHint": "Par défaut : {currency}. La devise ne pourra plus être modifiée.",
             "currencyLockedHint": "La devise d’un actif ne peut pas être modifiée.",
+            "currencyFromAccountHint": "Devise du compte lié. Elle ne pourra plus être modifiée.",
             "typeLockedHint": "Le type d’un actif ne peut pas être modifié.",
             "soldHint": "Un actif cédé reste dans la liste « Cédés » mais sort du patrimoine net.",
             "accountHint": "Comptes actifs dont vous êtes propriétaire. La valeur de l’actif suivra leur solde.",
@@ -8154,13 +8156,14 @@
         },
         "joint": {
             "label": "Déclaration commune",
-            "hint": "Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus.",
+            "hint": "Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus. Noms, n° AVS, notes et pièces se lisent à deux, sans la protection du Coffre.",
             "partner": "Second adulte",
             "banner": "On vous propose une déclaration commune pour {year} ({canton}).",
             "accept": "Accepter",
             "refuse": "Refuser",
             "waiting": "En attente de l’autre adulte.",
-            "frozen": "Cette déclaration commune est figée. Elle n’est pas recopiée."
+            "frozen": "Cette déclaration commune est figée. Elle n’est pas recopiée.",
+            "files": "Déclaration commune : l’autre adulte peut ouvrir les pièces, enregistrées sans la protection du Coffre."
         },
         "importExisting": "Importer une déclaration existante",
         "actions": {
@@ -8519,7 +8522,7 @@
         },
         "accept": "Accepter",
         "documentsTitle": "Pièces",
-        "documentGone": "{name} : fichier supprimé avec le compte de la personne qui l’avait déposé.",
+        "documentGone": "{name} : fichier supprimé par la personne qui l’avait déposé.",
         "attach": "Joindre un fichier",
         "line": "Ligne",
         "importStatement": "Importer un relevé eCH-0196",
@@ -8675,7 +8678,7 @@
             "detected": "{count} montant détecté, à valider dans l’onglet correspondant. | {count} montants détectés, à valider dans les onglets correspondants.",
             "spouse": "conjoint",
             "acceptSelected": "Accepter la sélection ({count})",
-            "unmapped": "{count} ligne lue sans équivalent dans l’application",
+            "unmapped": "{count} ligne lue sans équivalent dans l’application | {count} lignes lues sans équivalent dans l’application",
             "code": "code {code}, p. {page}",
             "split": "{verified} vérifiés par un total, {toCheck} à vérifier.",
             "wrongForm": "Ce PDF est un formulaire {formCanton} {formYear}, la déclaration est {canton} {year}. Rien n’est considéré comme vérifié.",

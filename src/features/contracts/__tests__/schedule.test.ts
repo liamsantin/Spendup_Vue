@@ -54,6 +54,25 @@ describe('computeTiming', () => {
         expect([january.nextPossibleEnd, january.cancellationDeadline]).toEqual(['2027-04-30', '2027-01-31']);
     });
 
+    it('contrat pas encore commencé : aucune fin possible avant son début', () => {
+        const lease = make({ startDate: '2027-04-01', noticeValue: 3, noticeUnit: 'months', noticeTerm: 'endOfMonth' });
+        const timing = computeTiming(lease, '2026-12-28');
+        expect([timing.nextPossibleEnd, timing.cancellationDeadline]).toEqual(['2027-07-31', '2027-04-30']);
+        const quarter = computeTiming({ ...lease, noticeTerm: 'endOfQuarter' }, '2026-12-28');
+        expect([quarter.nextPossibleEnd, quarter.cancellationDeadline]).toEqual(['2027-09-30', '2027-06-30']);
+        const anyDay = make({ startDate: '2027-04-01', noticeValue: 30, noticeTerm: 'anyDay' });
+        expect(computeTiming(anyDay, '2026-12-28').nextPossibleEnd).toBe('2027-05-01');
+    });
+
+    it('reconduction d’un contrat commencé un 29, 30 ou 31 : pas de jour perdu dans un mois court', () => {
+        const leap = make({ startDate: '2024-02-29', renewalAuto: true, renewalMonths: 12 });
+        expect(computeTiming(leap, '2024-06-01').termEnd).toBe('2025-02-28');
+        expect(computeTiming(leap, '2027-06-01').termEnd).toBe('2028-02-28');
+        const august = make({ startDate: '2025-08-31', renewalAuto: true, renewalMonths: 6 });
+        expect(computeTiming(august, '2025-09-01').termEnd).toBe('2026-02-28');
+        expect(computeTiming(august, '2026-03-01').termEnd).toBe('2026-08-30');
+    });
+
     it('fin de trimestre', () => {
         const c = make({ startDate: '2024-01-01', noticeValue: 1, noticeUnit: 'months', noticeTerm: 'endOfQuarter' });
         const timing = computeTiming(c, '2026-12-11');

@@ -45,11 +45,20 @@ vi.mock('@/features/payment-methods/stores/payment-methods-store', () => ({
 
 import TransactionFormModal from '@/features/transactions/components/modals/TransactionFormModal.vue';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
+import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
+import type { RecurringExpense } from '@/features/recurring-payments/types';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { useUserSettingsStore } from '@/features/user-settings';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 
-type Form = { type: string; accountPublicId: string; categoryPublicId: string; tierPublicId: string; paymentMethodPublicId: string };
+type Form = {
+    recurrencePublicId: string;
+    type: string;
+    accountPublicId: string;
+    categoryPublicId: string;
+    tierPublicId: string;
+    paymentMethodPublicId: string;
+};
 
 type Modal = { form: Form; categoryItems: { value: string }[]; accountItems: { title: string }[] };
 
@@ -82,6 +91,17 @@ describe('saisie par défaut d’une nouvelle transaction', () => {
         const form = await open({ defaultAccountPublicId: 'AUTRE', defaultType: 'revenu' });
         expect(form.categoryPublicId).toBe('');
         expect(form.paymentMethodPublicId).toBe('');
+    });
+
+    it('« Ajouter » depuis une récurrence pas encore chargée garde le lien ; un autre compte que le sien le retire', async () => {
+        const props = { defaultAccountPublicId: 'ACC', defaultType: 'depense', defaultRecurrencePublicId: 'REC' };
+        const form = await open(props);
+        expect(form.recurrencePublicId).toBe('REC');
+
+        useRecurringPaymentsStore().expenses = [{ publicId: 'REC', name: 'Loyer', accountPublicId: 'ACC' }] as RecurringExpense[];
+        form.accountPublicId = 'AUTRE';
+        await flushPromises();
+        expect(form.recurrencePublicId).toBe('');
     });
 });
 

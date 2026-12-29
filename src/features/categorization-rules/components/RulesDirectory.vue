@@ -19,6 +19,7 @@ import type { CategorizationRule } from '@/features/categorization-rules/types';
 import RuleApplyModal from '@/features/categorization-rules/components/RuleApplyModal.vue';
 import RuleFormModal from '@/features/categorization-rules/components/RuleFormModal.vue';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
+import { useFamilyManagement } from '@/features/family/sharing';
 
 const props = defineProps<{
     search?: string | null;
@@ -40,6 +41,7 @@ const emit = defineEmits<{
 const { t, n } = useI18n();
 const categoriesStore = useCategoriesStore();
 const tiersStore = useTiersStore();
+const { canManage } = useFamilyManagement();
 
 const rules = ref<CategorizationRule[]>([]);
 const loading = ref(false);
@@ -166,7 +168,10 @@ defineExpose({
             >
                 <div class="rule-row__main">
                     <p class="rule-row__name">
-                        <button type="button" class="su-card-open" :disabled="acting" @click="editTarget = rule">{{ rule.name }}</button>
+                        <button v-if="canManage(rule)" type="button" class="su-card-open" :disabled="acting" @click="editTarget = rule">
+                            {{ rule.name }}
+                        </button>
+                        <template v-else>{{ rule.name }}</template>
                         <span v-if="!rule.isActive" class="rule-row__off">{{ t('rulesPage.list.inactive') }}</span>
                     </p>
                     <p class="rule-row__detail">
@@ -197,6 +202,7 @@ defineExpose({
                         <SendIcon :size="16" stroke-width="1.6" />
                     </button>
                     <button
+                        v-if="canManage(rule)"
                         type="button"
                         class="su-orb"
                         :disabled="acting"
@@ -206,6 +212,7 @@ defineExpose({
                         <PencilIcon :size="16" stroke-width="1.6" />
                     </button>
                     <button
+                        v-if="canManage(rule)"
                         type="button"
                         class="su-orb su-orb--danger"
                         :disabled="acting"

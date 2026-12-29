@@ -309,6 +309,21 @@
     font-weight: 700;
 }
 
+.tax-fiche__open {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
 .tax-piece {
     display: flex;
     flex: 1 1 280px;

@@ -1,5 +1,6 @@
 import { getFriendDisplayName } from '@/features/friends/display-name';
 import type { FileDto } from '@/features/files/types';
+import { isCipher } from '@/features/vault/crypto';
 import type { Category } from '@/features/categories/types';
 import type { Budget, BudgetPeriode } from '@/features/budgets/types';
 import type {
@@ -53,6 +54,11 @@ export function mergeExchangeEntries(current: ExchangeEntry[], incoming: Exchang
 /** Fichier envoyable : en ligne et hors coffre (le serveur refuse les autres). */
 export function isSendableFile(file: Pick<FileDto, 'encrypted' | 'contentLocation'>): boolean {
     return !file.encrypted && file.contentLocation !== 'local_only';
+}
+
+/** Fichier envoyable depuis cet écran : son nom, déchiffré, est lisible (Coffre fermé : le nom chiffré ne part pas). */
+export function canSendFile(file: Pick<FileDto, 'encrypted' | 'contentLocation' | 'nameOriginal'>): boolean {
+    return isSendableFile(file) && !isCipher(file.nameOriginal);
 }
 
 /**

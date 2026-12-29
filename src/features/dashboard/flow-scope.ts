@@ -7,6 +7,11 @@ export type FlowScope = (typeof FLOW_SCOPES)[number];
 
 const scope = ref<FlowScope>('visible');
 
+/** Déconnexion : retour au périmètre par défaut. */
+export function resetFlowScope() {
+    scope.value = 'visible';
+}
+
 /**
  * Périmètre partagé par le tableau de bord, « Mon mois » et les prévisions. Sans foyer, l'API reste sur `visible`
  * même si un choix précédent traîne.

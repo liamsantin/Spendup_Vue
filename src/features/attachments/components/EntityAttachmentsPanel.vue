@@ -27,10 +27,13 @@ const props = withDefaults(
         /** Titre du bloc des pièces liées, utile quand le slot ajoute d’autres blocs. */
         title?: string;
         canEdit?: boolean;
+        /** Élément du foyer : tout membre ouvre ses pièces, elles partent en clair. */
+        household?: boolean;
     }>(),
     {
         title: undefined,
-        canEdit: true
+        canEdit: true,
+        household: false
     }
 );
 
@@ -83,7 +86,7 @@ async function onUpload(picked: File) {
     uploading.value = true;
     localError.value = null;
     try {
-        const uploaded = await filesStore.uploadFile(file);
+        const uploaded = await filesStore.uploadFile(file, undefined, { household: props.household });
         await attach(uploaded.publicId);
     } catch (e: unknown) {
         localError.value = isQuotaExceededMessage(getErrorMessage(e)) ? t('filesPage.errors.quotaExceeded') : getErrorMessage(e);
@@ -173,6 +176,7 @@ defineExpose({ reload: load, openFile });
                     :library="filesStore.items"
                     :can-edit="canEdit"
                     hide-actions
+                    :household="household"
                     :max="source.max"
                     :uploading="uploading"
                     :acting="acting"

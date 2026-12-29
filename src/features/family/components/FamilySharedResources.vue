@@ -9,6 +9,7 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { bankPayloadFields } from '@/features/accounts/account-form-payload';
 import { accountsApi } from '@/features/accounts/api';
 import type { Account } from '@/features/accounts/types';
+import { openForFamily } from '@/features/accounts/vault-fields';
 import BankPicker from '@/features/banks/components/BankPicker.vue';
 import type { BankChoice } from '@/features/banks/types';
 import { budgetsApi } from '@/features/budgets/api';
@@ -20,6 +21,7 @@ import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useNotificationsStore } from '@/features/notifications';
 import { useLiveReload } from '@/features/notifications/composables/useLiveReload';
 import { recurrencesOnAccount } from '@/features/recurring-payments/api';
+import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
@@ -27,6 +29,7 @@ import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 type Kind = 'account' | 'budget' | 'goal';
 
 const { t, locale } = useI18n();
+const vault = useVaultStore();
 const store = useFamilyStore();
 const notifications = useNotificationsStore();
 
@@ -170,9 +173,14 @@ async function move() {
         publicId: item.publicId,
         action: item.action as 'convertir' | 'detacher'
     }));
-    if (await act(() => announced(accountsApi.moveToFamily(id, recurrences)))) {
+    const account = accounts.value.find((item) => item.publicId === id);
+    const opened = async () => (account ? openForFamily(account) : {});
+    if (await act(async () => announced(accountsApi.moveToFamily(id, recurrences, await opened())))) {
         moveId.value = null;
         holding.value = [];
+        // les pièces de ses opérations deviennent communes : leurs noms et leurs contenus s'ouvrent en arrière-plan
+        await vault.loadStatus().catch(() => null);
+        vault.startBackgroundMigration();
     }
 }
 

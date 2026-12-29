@@ -212,10 +212,11 @@ export function createAssetsCrud(state: AssetsState) {
 
     /**
      * Coffre ouvert et champ chiffrable saisi : le client choisit le `publicId`, chiffre avec cet AAD et
-     * envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Sinon, POST en clair.
+     * envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Sinon, ou pour un bien du foyer
+     * que chaque membre doit pouvoir lire, POST en clair.
      */
     async function createAssetWithVault(payload: Parameters<typeof assetsApi.create>[0]): Promise<Asset> {
-        if (!(await needsAssetVaultWrite(payload))) {
+        if (payload.family || !(await needsAssetVaultWrite(payload))) {
             return prepareAsset(await assetsApi.create(payload));
         }
         const created = await withFreshPublicId(async (publicId) =>
@@ -259,7 +260,8 @@ export function createAssetsCrud(state: AssetsState) {
             if (!built.ok) {
                 throw new AppError(assetPayloadErrorMessage(built.code), 400, built.code);
             }
-            const updated = await prepareAsset(await assetsApi.update(publicId, await encryptAssetPayload(publicId, built.payload)));
+            const body = current?.isFamily ? built.payload : await encryptAssetPayload(publicId, built.payload);
+            const updated = await prepareAsset(await assetsApi.update(publicId, body));
             upsertItem(updated, { replaceSummary: true });
             touchHydratedListCaches();
             rememberLocalMutation(updated.publicId);

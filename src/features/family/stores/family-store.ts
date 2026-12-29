@@ -34,23 +34,42 @@ export const useFamilyStore = defineStore('family', () => {
     const permissions = computed(() => family.value?.permissions ?? null);
     const seatsLeft = computed(() => (family.value ? Math.max(0, family.value.maxMembers - family.value.seatsUsed) : 0));
 
-    function reset() {
+    let ensuring: Promise<void> | null = null;
+    /** Change à chaque remise à zéro : une réponse demandée avant la déconnexion n'écrit plus rien. */
+    let session = 0;
+
+    function clearFamily() {
         family.value = null;
         members.value = [];
         pendingInvitations.value = [];
         code.value = null;
     }
 
+    /** Déconnexion : plus rien du foyer ni des invitations de la personne précédente. */
+    function reset() {
+        session += 1;
+        clearFamily();
+        received.value = [];
+        loaded.value = false;
+        loading.value = false;
+        acting.value = false;
+        error.value = null;
+        planRequired.value = null;
+        ensuring = null;
+    }
+
     async function loadDetails() {
         const current = family.value;
         if (!current) {
-            reset();
+            clearFamily();
             return;
         }
+        const asked = session;
         const [list, currentCode] = await Promise.all([
             familyApi.members(),
             current.permissions.canManageCode ? familyApi.code() : Promise.resolve(null)
         ]);
+        if (asked !== session) return;
         members.value = sortFamilyMembers(list.members ?? []);
         pendingInvitations.value = list.pendingInvitations ?? [];
         code.value = currentCode;
@@ -58,35 +77,36 @@ export const useFamilyStore = defineStore('family', () => {
 
     /** Foyer et invitations reçues (toujours utiles : bandeau, page sans foyer). */
     async function load() {
+        const asked = session;
         loading.value = true;
         error.value = null;
         try {
             const [current, invitations] = await Promise.all([familyApi.get(), familyApi.received()]);
+            if (asked !== session) return;
             family.value = current;
             received.value = invitations ?? [];
             await loadDetails();
-            loaded.value = true;
+            if (asked === session) loaded.value = true;
         } catch (e: unknown) {
-            error.value = getErrorMessage(e);
+            if (asked === session) error.value = getErrorMessage(e);
             throw e;
         } finally {
-            loading.value = false;
+            if (asked === session) loading.value = false;
         }
     }
-
-    let ensuring: Promise<void> | null = null;
 
     /** Foyer seul, sans détails, s'il n'est pas déjà chargé (formulaires « commun » des autres pages). Sans erreur. */
     function ensureFamily(): Promise<void> {
         if (loaded.value || family.value) return Promise.resolve();
+        const asked = session;
         ensuring ??= familyApi
             .get()
             .then((current) => {
-                if (!loaded.value) family.value = current;
+                if (asked === session && !loaded.value) family.value = current;
             })
             .catch(() => undefined)
             .finally(() => {
-                ensuring = null;
+                if (asked === session) ensuring = null;
             });
         return ensuring;
     }
@@ -190,6 +210,7 @@ export const useFamilyStore = defineStore('family', () => {
         decline,
         activateCode,
         deactivateCode,
-        join
+        join,
+        reset
     };
 });

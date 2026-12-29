@@ -1,12 +1,15 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { demoDb, resetDemoDb } from '@/features/demo/db';
 import { DEMO_REFERENCE_TODAY } from '@/features/demo/sliding';
 
 describe('handleDemoRequest', () => {
     beforeEach(() => {
+        // le jour du jeu d'exemple : la période d'un budget est celle d'aujourd'hui
+        vi.useFakeTimers({ toFake: ['Date'], now: new Date(`${DEMO_REFERENCE_TODAY}T12:00:00`) });
         resetDemoDb();
     });
+    afterEach(() => vi.useRealTimers());
 
     it('sert le foyer de démo et filtre les transactions du mois', () => {
         const accounts = handleDemoRequest('GET', '/api/accounts') as { items: { publicId: string }[] };

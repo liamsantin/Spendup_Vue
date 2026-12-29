@@ -18,6 +18,7 @@ import { dueAfterLinkedTransactionRemoved } from '@/features/recurring-payments/
 import { canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
 import {
     RECURRING_PAGE_SIZE_DEFAULT,
+    RECURRING_PAGE_SIZE_MAX,
     type ConfirmDueBody,
     type ListRecurringDuesQuery,
     type ListRecurringTemplatesQuery,
@@ -32,6 +33,9 @@ import {
     type RecurringPaymentsState
 } from '@/features/recurring-payments/stores/internal/recurring-payments-state';
 import { undoable } from '@/features/undo/undo';
+
+/** Lecture des échéances d'une fiche : la plus récente d'abord, par grandes pages. */
+const DUES_QUERY: ListRecurringDuesQuery = { order: 'desc', pageSize: RECURRING_PAGE_SIZE_MAX };
 
 export const RECURRING_NOT_FOUND_CODE = 'recurring_not_found';
 export const RECURRING_NOT_FOUND_MESSAGE = 'Charge/revenu/échéance introuvable.';
@@ -591,6 +595,10 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
         }
     }
 
+    /**
+     * Échéances d'une récurrence, les plus récentes d'abord (à venir comprises) : sur une longue série, la première
+     * page en ordre croissant ne montrait que le passé le plus ancien. Une page suivante s'ajoute à celles déjà lues.
+     */
     async function loadDues(kind: RecurringKind, publicId: string, query: ListRecurringDuesQuery & { force?: boolean } = {}) {
         const dueKey = `${kind}:${publicId}`;
         const requestId = ++duesSeq;
@@ -603,11 +611,13 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
         try {
             const result =
                 kind === 'expense'
-                    ? await recurringExpensesApi.listDues(publicId, query)
-                    : await recurringIncomesApi.listDues(publicId, query);
+                    ? await recurringExpensesApi.listDues(publicId, { ...DUES_QUERY, ...query })
+                    : await recurringIncomesApi.listDues(publicId, { ...DUES_QUERY, ...query });
             if (!isCurrent()) return [];
             const items = Array.isArray(result?.items) ? result.items : [];
-            setDues(kind, publicId, items, {
+            const added = new Set(items.map((due) => due.publicId));
+            const before = (query.page ?? 1) > 1 ? getDues(kind, publicId).filter((due) => !added.has(due.publicId)) : [];
+            setDues(kind, publicId, [...before, ...items], {
                 page: result?.page ?? 1,
                 pageSize: result?.pageSize ?? RECURRING_PAGE_SIZE_DEFAULT,
                 totalCount: result?.totalCount ?? items.length
@@ -626,6 +636,18 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
                 loadingDues.value = duesInFlight > 0;
             }
         }
+    }
+
+    function hasMoreDues(kind: RecurringKind, publicId: string): boolean {
+        void state.duesEpoch.value;
+        const entry = duesByTemplate.get(`${kind}:${publicId}`);
+        return !!entry && entry.items.length < entry.totalCount;
+    }
+
+    async function loadMoreDues(kind: RecurringKind, publicId: string) {
+        const loaded = duesByTemplate.get(`${kind}:${publicId}`);
+        if (!loaded || loadingDues.value || !hasMoreDues(kind, publicId)) return;
+        await loadDues(kind, publicId, { page: loaded.page + 1, pageSize: loaded.pageSize });
     }
 
     /**
@@ -862,6 +884,8 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
         deleteExpense,
         deleteIncome,
         loadDues,
+        loadMoreDues,
+        hasMoreDues,
         confirmDue,
         linkDue,
         skipDue,

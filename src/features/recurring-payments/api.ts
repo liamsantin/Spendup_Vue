@@ -1,3 +1,4 @@
+import { attachReadable } from '@/features/files/household-pieces';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import {
     RECURRING_PAGE_SIZE_DEFAULT,
@@ -50,6 +51,7 @@ function duesParams(query: ListRecurringDuesQuery = {}): URLSearchParams {
         page: String(page),
         pageSize: String(clampPageSize(query.pageSize))
     });
+    if (query.order) params.set('order', query.order);
     const status = query.status?.trim();
     if (status) params.set('status', status);
     const from = query.from?.trim();
@@ -108,9 +110,12 @@ export const recurringExpensesApi = {
     },
 
     attachFile(publicId: string, filePublicId: string) {
-        return fetchWrapper.post(`/api/recurring-expenses/${encodeURIComponent(publicId)}/files`, {
-            filePublicId
-        }) as Promise<RecurringExpense>;
+        return attachReadable(
+            () =>
+                fetchWrapper.post(`/api/recurring-expenses/${encodeURIComponent(publicId)}/files`, {
+                    filePublicId
+                }) as Promise<RecurringExpense>
+        );
     },
 
     detachFile(publicId: string, filePublicId: string) {

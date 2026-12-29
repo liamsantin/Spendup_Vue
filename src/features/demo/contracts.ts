@@ -3,7 +3,7 @@
  * par `computeTiming` (copie de `ContractSchedule`).
  */
 import { createPublicId, demoDb } from '@/features/demo/db';
-import { todayYmd } from '@/features/demo/recurring';
+import { duesFromExpense, duesFromIncome, todayYmd } from '@/features/demo/recurring';
 import { buildContractPayload, emptyContractFormFields } from '@/features/contracts/payload';
 import { computeTiming, daysBetween, effectiveStatus, termOf } from '@/features/contracts/schedule';
 import {
@@ -286,6 +286,7 @@ function cancel(c: DemoContract, body: ContractCancellationPayload | null) {
             if (!c.expensePublicIds.includes(expense.publicId)) continue;
             if (expense.endDate && expense.endDate <= effective) continue;
             expense.endDate = effective < expense.startDate ? expense.startDate : effective;
+            demoDb().expenseDues[expense.publicId] = duesFromExpense(expense, demoDb().expenseDues[expense.publicId]);
         }
     }
     if (body?.endIncomes === true) {
@@ -293,6 +294,7 @@ function cancel(c: DemoContract, body: ContractCancellationPayload | null) {
             if (!c.incomePublicIds.includes(income.publicId)) continue;
             if (income.endDate && income.endDate <= effective) continue;
             income.endDate = effective < income.startDate ? income.startDate : effective;
+            demoDb().incomeDues[income.publicId] = duesFromIncome(income, demoDb().incomeDues[income.publicId]);
         }
     }
 }

@@ -35,6 +35,8 @@ Filtres liste : `accountPublicId`, `categoryPublicId`, `tagPublicId`, `tierPubli
 
 `source` : `manuelle` (saisie), `recurrence` (due confirmée) ou `import` (commit d’un relevé, voir `features/imports/contract.md`). Ne **pas** envoyer `source` au POST TX. Sur une TX récurrente : `recurringExpensePublicId` / `recurringIncomePublicId` / `duePublicId`.
 
+Lien à une récurrence : `recurringExpensePublicId` **ou** `recurringIncomePublicId` au POST et au PUT. L’API règle l’échéance ouverte la plus proche de la date. `PUT` = état complet : `null` délie et rouvre l’échéance, donc toujours renvoyer le lien connu, aussi pour un virement qui règle un virement permanent. La réponse rend le lien.
+
 `PUT` : ne **pas** renvoyer `files` / `filePublicIds`. Pas de multipart sur `POST /api/transactions`.
 
 ## Justificatifs PDF

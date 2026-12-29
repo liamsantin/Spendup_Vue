@@ -17,19 +17,20 @@ import type { CategorizationRule, CategorizationRuleSens } from '@/features/cate
 import type { CreateCategoryPayload, UpdateCategoryPayload } from '@/features/categories/types';
 import type { CreateSavingsGoalPayload, UpdateSavingsGoalPayload } from '@/features/savings-goals/types';
 import type { CreateTagPayload, UpdateTagPayload } from '@/features/tags/types';
-import type { CreateTransactionPayload, UpdateTransactionPayload } from '@/features/transactions/types';
+import type { CreateTransactionPayload, Transaction, UpdateTransactionPayload } from '@/features/transactions/types';
 import { isTransactionSort, sortTransactions } from '@/features/transactions/format';
 import { invalidPlanningFields } from '@/features/user-settings/planning';
 import type { UserSettings } from '@/features/user-settings/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
-import { mortgageOf, routeWealth } from '@/features/demo/wealth';
+import { detachExpense, refreshLiability, routeWealth } from '@/features/demo/wealth';
+import { realEstateSummary, rentedAssetOf, routeRealEstate } from '@/features/demo/real-estate';
 import { routeContracts } from '@/features/demo/contracts';
 import { routeProjections } from '@/features/demo/projections';
 import { routeNotifications } from '@/features/demo/notifications';
 import { routeExchanges } from '@/features/demo/exchanges';
 import { routeTax } from '@/features/demo/tax';
 import { routeCalendar } from '@/features/demo/calendar';
-import { routeFamily } from '@/features/demo/family';
+import { demoManagesFamily, routeFamily } from '@/features/demo/family';
 import { categoryInPlan, tierInPlan } from '@/features/demo/plan';
 import { inScope } from '@/features/family/scope';
 import { routeLegacy } from '@/features/demo/legacy';
@@ -55,10 +56,18 @@ import {
     duesFromIncome,
     expenseFromPayload,
     incomeFromPayload,
+    isOpenDue,
     refreshExpenseUpcoming,
     refreshIncomeUpcoming
 } from '@/features/demo/recurring';
-import type { CreateRecurringExpensePayload, CreateRecurringIncomePayload, RecurringDue } from '@/features/recurring-payments/types';
+import { duesOf, linkRecurrence, reopenDueOf, settleDueWith, type DemoDue } from '@/features/demo/recurring-links';
+import type {
+    ConfirmDueBody,
+    CreateRecurringExpensePayload,
+    CreateRecurringIncomePayload,
+    RecurringDue,
+    RecurringKind
+} from '@/features/recurring-payments/types';
 import {
     DEMO_BANKS,
     applyMovement,
@@ -164,6 +173,8 @@ function copyOf(body: unknown): unknown {
 function dispatch(method: string, target: { path: string; query: URLSearchParams }, body: unknown): DemoResult {
     const { path, query } = target;
     const db = demoDb();
+    // le restant d'un passif relié à sa mensualité suit les échéances payées
+    for (const liability of db.liabilities) refreshLiability(liability);
 
     if (path === '/api/settings' && method === 'GET') return ok(db.settings);
     if (path === '/api/settings' && (method === 'PUT' || method === 'PATCH')) {
@@ -220,6 +231,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (projections) return projections;
     const wealth = routeWealth(method, path, query, body);
     if (wealth) return wealth;
+    const realEstate = routeRealEstate(method, path, query, body);
+    if (realEstate) return realEstate;
     const exchanges = routeExchanges(method, path, query, body, { createCategory, createBudget, request: handleDemoRequest });
     if (exchanges) return exchanges;
     const filesResult = dispatchFiles(method, path, query, body);
@@ -388,7 +401,7 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     }
 
     if (path === '/api/assets' && method === 'GET') return ok(listAssets(query));
-    if (path === '/api/assets' && method === 'POST') return ok(createAsset(body as CreateAssetPayload));
+    if (path === '/api/assets' && method === 'POST') return ok(assetResponse(createAsset(body as CreateAssetPayload)));
     const assetResult = dispatchAsset(method, path, query, body);
     if (assetResult) return assetResult;
 
@@ -659,13 +672,13 @@ function createTransaction(body: CreateTransactionPayload) {
     const source = findAccount(body.accountPublicId);
     const target = body.type === 'transfert' && body.counterpartyAccountPublicId ? findAccount(body.counterpartyAccountPublicId) : null;
     const exchange = resolveDemoExchange(source, target, body.amount, body);
-    const tx = {
+    const tx: Transaction = {
         publicId: createPublicId(),
         type: body.type,
-        status: 'validee' as const,
-        source: 'manuelle' as const,
-        recurringExpensePublicId: body.recurringExpensePublicId ?? null,
-        recurringIncomePublicId: body.recurringIncomePublicId ?? null,
+        status: 'validee',
+        source: 'manuelle',
+        recurringExpensePublicId: null,
+        recurringIncomePublicId: null,
         duePublicId: null,
         duePlannedAmount: null,
         label: body.label,
@@ -697,6 +710,7 @@ function createTransaction(body: CreateTransactionPayload) {
     releaseLockedPeriods(db, touchesOf(tx, tx.operationDate), [], body.unlockPeriod);
     db.transactions.unshift(tx);
     applyMovement(tx, 1);
+    linkRecurrence(db, tx, body);
     refreshBudgets(db);
     refreshGoals(db);
     return tx;
@@ -755,8 +769,7 @@ function updateTransaction(id: string, body: UpdateTransactionPayload) {
     tx.paymentMethodPublicId = body.paymentMethodPublicId;
     tx.categoryPublicId = category?.publicId ?? null;
     tx.tierPublicId = tier?.publicId ?? null;
-    tx.recurringExpensePublicId = body.recurringExpensePublicId;
-    tx.recurringIncomePublicId = body.recurringIncomePublicId;
+    linkRecurrence(db, tx, body);
     tx.savingsGoalPublicId = body.savingsGoalPublicId;
     tx.assetPublicId = body.assetPublicId;
     tx.tagPublicIds = body.tagPublicIds ?? [];
@@ -779,6 +792,7 @@ function removeTransaction(id: string, unlockPeriod: boolean) {
     const tx = findTx(id);
     releaseLockedPeriods(db, touchesOf(tx, tx.operationDate), [], unlockPeriod);
     applyMovement(tx, -1);
+    reopenDueOf(db, tx);
     db.transactions = db.transactions.filter((item) => item.publicId !== id);
     refreshBudgets(db);
     refreshGoals(db);
@@ -804,6 +818,8 @@ function dispatchFiles(method: string, path: string, query: URLSearchParams, bod
         const family = form?.get('family') === 'true';
         return ok(uploadDemoFile(readUploadedFile(body), typeof preferred === 'string' ? preferred : null, family));
     }
+    // la démo n'a pas de Coffre : rien à ouvrir pour le foyer
+    if (path === '/api/files/to-open' && method === 'GET') return ok({ publicIds: [] });
     const content = match(path, '/api/files/:id/content');
     if (content && method === 'GET') return ok(demoFileContent(content.id));
     if (content && method === 'DELETE') {
@@ -1069,10 +1085,16 @@ function assertRecurrenceAccount(family: boolean, accountPublicId: string) {
     if (!family && account.isFamily === true) throw new AppError('Une récurrence personnelle ne peut pas viser un compte du foyer.', 400);
 }
 
+/** Une récurrence est dans la devise de son compte. */
+function accountCurrency(accountPublicId: string): string {
+    return demoDb().accounts.find((row) => row.publicId === accountPublicId)?.currency ?? 'CHF';
+}
+
 function createExpense(body: CreateRecurringExpensePayload) {
     const db = demoDb();
     assertRecurrenceAccount(body.family === true && db.family != null, body.accountPublicId);
-    const created = expenseFromPayload(createPublicId(), { ...body, family: body.family === true && db.family != null });
+    const family = body.family === true && db.family != null;
+    const created = expenseFromPayload(createPublicId(), { ...body, family }, accountCurrency(body.accountPublicId));
     const dues = duesFromExpense(created);
     // Facture lue : la référence de paiement va sur la première échéance (comme l'API).
     const first = body.paymentReference ? dues.find((due) => due.scheduledAt === created.startDate) : undefined;
@@ -1086,12 +1108,26 @@ function createExpense(body: CreateRecurringExpensePayload) {
 function updateExpense(id: string, body: CreateRecurringExpensePayload) {
     const current = findExpense(id);
     assertRecurrenceAccount(current.isFamily === true, body.accountPublicId);
-    const next = expenseFromPayload(id, { ...body, family: current.isFamily === true });
+    const known = demoDb().expenseDues[id] ?? [];
+    const next = expenseFromPayload(id, { ...body, family: current.isFamily === true }, accountCurrency(body.accountPublicId));
+    const moved =
+        current.accountPublicId !== next.accountPublicId ||
+        (current.targetAccountPublicId ?? null) !== (next.targetAccountPublicId ?? null) ||
+        (current.expenseType === 'virement') !== (next.expenseType === 'virement');
+    if (moved && known.some((due) => due.transactionPublicId)) {
+        throw new AppError(
+            "Les comptes d'une charge récurrente, et le fait qu'elle soit un virement, ne peuvent plus être modifiés après une échéance payée.",
+            400
+        );
+    }
+    if (current.currency !== next.currency && demoDb().liabilities.some((row) => row.recurringExpensePublicId === id)) {
+        throw new AppError(`Cette charge rembourse un passif en ${current.currency} : choisissez un compte dans cette devise.`, 400);
+    }
     next.createdAt = current.createdAt;
     next.updatedAt = stamp();
     // Un PUT sans fiche conserve la fiche existante (comme l'API) tant que la charge reste une assurance.
     if (body.expenseType === 'assurance' && !body.insurance) next.insurance = current.insurance ?? null;
-    const dues = duesFromExpense(next);
+    const dues = duesFromExpense(next, known);
     demoDb().expenseDues[id] = dues;
     refreshExpenseUpcoming(next, dues);
     const index = demoDb().recurringExpenses.findIndex((item) => item.publicId === id);
@@ -1102,6 +1138,7 @@ function updateExpense(id: string, body: CreateRecurringExpensePayload) {
 function removeExpense(id: string) {
     findExpense(id);
     const db = demoDb();
+    detachExpense(id);
     db.recurringExpenses = db.recurringExpenses.filter((item) => item.publicId !== id);
     delete db.expenseDues[id];
 }
@@ -1118,6 +1155,7 @@ function listIncomes(query: URLSearchParams) {
         if ((query.get('from') || query.get('to')) && !duesInRange(dues, query).length) return false;
         return true;
     });
+    for (const item of items) refreshIncomeUpcoming(item, db.incomeDues[item.publicId] ?? []);
     return pageOf(items, query);
 }
 
@@ -1132,7 +1170,7 @@ function createIncome(body: CreateRecurringIncomePayload) {
     const db = demoDb();
     const family = body.family === true && db.family != null;
     assertRecurrenceAccount(family, body.accountPublicId);
-    const created = incomeFromPayload(createPublicId(), { ...body, family });
+    const created = incomeFromPayload(createPublicId(), { ...body, family }, accountCurrency(body.accountPublicId));
     const dues = duesFromIncome(created);
     db.incomeDues[created.publicId] = dues;
     refreshIncomeUpcoming(created, dues);
@@ -1143,10 +1181,14 @@ function createIncome(body: CreateRecurringIncomePayload) {
 function updateIncome(id: string, body: CreateRecurringIncomePayload) {
     const current = findIncome(id);
     assertRecurrenceAccount(current.isFamily === true, body.accountPublicId);
-    const next = incomeFromPayload(id, { ...body, family: current.isFamily === true });
+    const known = demoDb().incomeDues[id] ?? [];
+    if (current.accountPublicId !== body.accountPublicId && known.some((due) => due.transactionPublicId)) {
+        throw new AppError("Le compte d'un revenu récurrent ne peut plus être modifié après une échéance encaissée.", 400);
+    }
+    const next = incomeFromPayload(id, { ...body, family: current.isFamily === true }, accountCurrency(body.accountPublicId));
     next.createdAt = current.createdAt;
     next.updatedAt = stamp();
-    const dues = duesFromIncome(next);
+    const dues = duesFromIncome(next, known);
     demoDb().incomeDues[id] = dues;
     refreshIncomeUpcoming(next, dues);
     const index = demoDb().recurringIncomes.findIndex((item) => item.publicId === id);
@@ -1161,30 +1203,53 @@ function removeIncome(id: string) {
     delete db.incomeDues[id];
 }
 
-function listDues(kind: 'expense' | 'income', id: string, query: URLSearchParams) {
+function listDues(kind: RecurringKind, id: string, query: URLSearchParams) {
     if (kind === 'expense') findExpense(id);
     else findIncome(id);
-    const dues = kind === 'expense' ? (demoDb().expenseDues[id] ?? []) : (demoDb().incomeDues[id] ?? []);
-    return pageOf(duesInRange(dues, query), query);
+    const dues = duesInRange(duesOf(demoDb(), kind)[id] ?? [], query);
+    // les plus récentes d'abord : la page d'une longue série ne s'arrête pas aux plus anciennes
+    if (query.get('order') === 'desc') dues.reverse();
+    return pageOf(dues, query);
 }
 
-function settleDue(kind: 'expense' | 'income', id: string, dueId: string, action: string, body: unknown) {
-    const dues = kind === 'expense' ? demoDb().expenseDues[id] : demoDb().incomeDues[id];
-    const due = dues?.find((item) => item.publicId === dueId);
+function settleDue(kind: RecurringKind, id: string, dueId: string, action: string, body: unknown) {
+    const due = duesOf(demoDb(), kind)[id]?.find((item) => item.publicId === dueId);
     if (!due) notFound('Échéance introuvable.');
     if (action === 'skip') {
+        if (!isOpenDue(due)) throw new AppError('Cette échéance ne peut plus être ignorée.', 400);
         due.status = kind === 'expense' ? 'canceled' : 'annule';
     } else if (action === 'confirm') {
-        const amount =
-            body && typeof body === 'object' && 'amount' in body && typeof body.amount === 'number' ? body.amount : due.plannedAmount;
-        due.status = kind === 'expense' ? 'payee' : 'encaisse';
-        due.actualAmount = amount;
+        if (!isOpenDue(due)) throw new AppError('Cette échéance ne peut plus être confirmée.', 400);
+        confirmDue(kind, id, due, (body ?? {}) as ConfirmDueBody);
     } else {
         locked();
     }
-    if (kind === 'expense') refreshExpenseUpcoming(findExpense(id), dues ?? []);
-    else refreshIncomeUpcoming(findIncome(id), dues ?? []);
+    if (kind === 'expense') findExpense(id);
+    else findIncome(id);
     return due;
+}
+
+/** Confirmer crée l'opération, sur le compte de la récurrence (ou entre les deux comptes d'un virement permanent). */
+function confirmDue(kind: RecurringKind, id: string, due: DemoDue, body: ConfirmDueBody) {
+    const expense = kind === 'expense' ? findExpense(id) : null;
+    const template = expense ?? findIncome(id);
+    const target = expense?.expenseType === 'virement' ? expense.targetAccountPublicId : null;
+    const tx = createTransaction({
+        type: kind === 'income' ? 'revenu' : target ? 'transfert' : 'depense',
+        label: template.name,
+        amount: body.amount ?? due.plannedAmount,
+        operationDate: body.paymentDate ?? localYmd(new Date()),
+        accountPublicId: template.accountPublicId,
+        counterpartyAccountPublicId: target ?? undefined,
+        paymentMethodPublicId: body.paymentMethodPublicId ?? template.paymentMethodPublicId ?? undefined,
+        categoryPublicId: template.categoryPublicId ?? undefined,
+        tierPublicId: template.tierPublicId ?? undefined,
+        tagPublicIds: expense?.tagPublicIds,
+        assetPublicId: expense ? undefined : rentedAssetOf(id),
+        unlockPeriod: body.unlockPeriod
+    });
+    settleDueWith(kind, id, due, tx);
+    due.notes = body.notes?.trim() || due.notes;
 }
 
 function listTiers(query: URLSearchParams) {
@@ -1663,7 +1728,7 @@ function assertBudgetCategory(family: boolean, categoryPublicId: string | null |
 function createBudget(body: CreateBudgetPayload) {
     const family = body.family === true && demoDb().family != null;
     assertBudgetCategory(family, body.categoryPublicId);
-    const bounds = periodBounds(body.periode, body.startDate);
+    const bounds = periodBounds(body.periode, body.startDate, body.endDate, localYmd(new Date()));
     const created = {
         publicId: createPublicId(),
         name: body.name,
@@ -1692,7 +1757,7 @@ function createBudget(body: CreateBudgetPayload) {
 function updateBudget(id: string, body: UpdateBudgetPayload) {
     const item = findBudget(id);
     assertBudgetCategory(item.isFamily === true, body.categoryPublicId);
-    const bounds = periodBounds(body.periode, body.startDate);
+    const bounds = periodBounds(body.periode, body.startDate, body.endDate, localYmd(new Date()));
     item.name = body.name;
     item.limitAmount = body.limitAmount;
     item.periode = body.periode;
@@ -1763,7 +1828,8 @@ function updateGoal(id: string, body: UpdateSavingsGoalPayload) {
     item.targetDate = body.targetDate;
     item.accountPublicId = body.accountPublicId;
     item.currency = body.currency;
-    if (body.status) item.status = body.status;
+    // sans « abandonné », l'objectif reprend : en cours, ou atteint
+    item.status = body.status === 'abandonne' ? 'abandonne' : 'active';
     item.updatedAt = stamp();
     refreshGoals(demoDb());
     return item;
@@ -1808,8 +1874,8 @@ function dispatchAsset(method: string, path: string, query: URLSearchParams, bod
 
     const assetId = match(path, '/api/assets/:id');
     if (!assetId) return null;
-    if (method === 'GET') return ok(findAsset(assetId.id));
-    if (method === 'PUT') return ok(updateAsset(assetId.id, body as UpdateAssetPayload));
+    if (method === 'GET') return ok(assetResponse(findAsset(assetId.id)));
+    if (method === 'PUT') return ok(assetResponse(updateAsset(assetId.id, body as UpdateAssetPayload)));
     if (method === 'DELETE') {
         removeAsset(assetId.id);
         return noContent();
@@ -2064,34 +2130,23 @@ function listAssets(query: URLSearchParams) {
     if (active === 'true') items = items.filter((item) => item.isActive);
     if (active === 'false') items = items.filter((item) => !item.isActive);
     return {
-        items: items.map((item) => ({ ...item, realEstate: item.realEstate ? { ...item.realEstate, summary: null } : null })),
+        items: items.map((item) => ({
+            ...assetResponse(item),
+            realEstate: item.realEstate ? { ...item.realEstate, summary: null } : null
+        })),
         totalCount: items.length
     };
+}
+
+/** `canManage` : son propre bien, ou un bien du foyer pour un responsable. */
+function assetResponse(asset: Asset) {
+    return { ...asset, canManage: asset.isFamily !== true || demoManagesFamily() };
 }
 
 function findAsset(id: string) {
     const item = demoDb().assets.find((row) => row.publicId === id);
     if (!item) notFound('Actif introuvable.');
-    if (item.realEstate) {
-        const mortgage = mortgageOf(item);
-        item.realEstate.summary = {
-            mortgageRemaining: mortgage.remaining,
-            mortgageExcludedCount: 0,
-            mortgageConverted: mortgage.converted,
-            equity: item.estimatedValue - mortgage.remaining,
-            isRented: false,
-            monthlyRent: 0,
-            monthlyRentalCharges: 0,
-            monthlyCharges: 0,
-            maintenanceTotal: 0,
-            unitsCount: 0,
-            chargesCount: 0,
-            maintenanceCount: 0,
-            documentsCount: 0,
-            rentalsCount: 0,
-            activeRentalsCount: 0
-        };
-    }
+    if (item.realEstate) item.realEstate.summary = realEstateSummary(item);
     return item;
 }
 

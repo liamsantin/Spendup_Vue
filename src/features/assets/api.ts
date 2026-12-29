@@ -1,3 +1,4 @@
+import { attachReadable } from '@/features/files/household-pieces';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import {
     ASSET_TYPES,
@@ -68,7 +69,7 @@ export const assetsApi = {
     },
 
     attachFile(publicId: string, filePublicId: string) {
-        return fetchWrapper.post(assetUrl(publicId, '/files'), { filePublicId }) as Promise<AssetFilesListResult>;
+        return attachReadable(() => fetchWrapper.post(assetUrl(publicId, '/files'), { filePublicId }) as Promise<AssetFilesListResult>);
     },
 
     detachFile(publicId: string, filePublicId: string) {
@@ -83,9 +84,12 @@ export const assetsApi = {
     },
 
     attachMaintenanceFile(publicId: string, maintenancePublicId: string, filePublicId: string) {
-        return fetchWrapper.post(assetUrl(publicId, `/vehicle/maintenances/${encodeURIComponent(maintenancePublicId)}/files`), {
-            filePublicId
-        }) as Promise<AssetFilesListResult>;
+        return attachReadable(
+            () =>
+                fetchWrapper.post(assetUrl(publicId, `/vehicle/maintenances/${encodeURIComponent(maintenancePublicId)}/files`), {
+                    filePublicId
+                }) as Promise<AssetFilesListResult>
+        );
     },
 
     detachMaintenanceFile(publicId: string, maintenancePublicId: string, filePublicId: string) {

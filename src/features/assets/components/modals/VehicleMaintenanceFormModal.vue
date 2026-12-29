@@ -162,7 +162,7 @@ async function onUpload(picked: File) {
     uploading.value = true;
     localError.value = null;
     try {
-        await addFile(await filesStore.uploadFile(file));
+        await addFile(await filesStore.uploadFile(file, undefined, { household: props.asset.isFamily === true }));
     } catch (e: unknown) {
         localError.value = isQuotaExceededMessage(getErrorMessage(e)) ? t('filesPage.errors.quotaExceeded') : getErrorMessage(e);
     } finally {
@@ -281,6 +281,7 @@ async function onSave() {
             <AssetFormRow :label="t('assetsPage.maintenances.fields.garage')">
                 <TierPicker
                     v-model="form.garageTierPublicId"
+                    :family="asset.isFamily === true"
                     :label="t('assetsPage.maintenances.fields.garage')"
                     :none-label="t('assetsPage.maintenances.noGarage')"
                     :fallback-label="editTarget?.garageTierName ?? undefined"
@@ -347,6 +348,7 @@ async function onSave() {
                     :files="files"
                     :library="filesStore.items"
                     can-edit
+                    :household="asset.isFamily === true"
                     :uploading="uploading"
                     :acting="filesActing || store.acting"
                     @upload="onUpload"

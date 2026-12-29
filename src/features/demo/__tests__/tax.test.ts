@@ -21,11 +21,124 @@ describe('démo : impôts', () => {
         expect(tax.gaps).not.toContain('income.employed');
     });
 
-    it('crée une déclaration, refuse un doublon d’année et un canton inconnu', () => {
+    it('T10 : crée une déclaration, une seconde nommée la même année, et refuse un canton inconnu', () => {
         const created = handleDemoRequest('POST', '/api/tax-returns', { year: 2024, canton: 'ge' }) as { declaration: TaxReturn };
-        expect(created.declaration.canton).toBe('GE');
-        expect(() => handleDemoRequest('POST', '/api/tax-returns', { year: 2024, canton: 'VD' })).toThrow();
+        expect(created.declaration).toMatchObject({ canton: 'GE', name: null });
+        const second = handleDemoRequest('POST', '/api/tax-returns', { year: 2024, canton: 'VD', name: ' Brouillon ' }) as {
+            declaration: TaxReturn;
+        };
+        expect(second.declaration.name).toBe('Brouillon');
+        const { items } = handleDemoRequest('GET', '/api/tax-returns') as { items: { year: number; name: string | null }[] };
+        expect(items.filter((item) => item.year === 2024).map((item) => item.name)).toEqual([null, 'Brouillon']);
         expect(() => handleDemoRequest('POST', '/api/tax-returns', { year: 2023, canton: 'XX' })).toThrow();
+    });
+
+    const header = (extra: object = {}) => ({
+        canton: 'VD',
+        couple: false,
+        status: 'enCours',
+        taxpayerNumber: null,
+        notes: null,
+        name: null,
+        person1: { officialName: 'Démo', firstName: 'Sacha', vn: null, municipality: null, job: null },
+        person2: null,
+        ...extra
+    });
+
+    it('le justificatif d’exemple d’une transaction s’ouvre (bug n° 233)', async () => {
+        const content = handleDemoRequest('GET', '/api/files/FILEDEN/content') as Blob;
+        expect(content.type).toBe('application/pdf');
+        expect(await content.text()).toContain('(Dentiste) Tj');
+    });
+
+    it('un fichier supprimé de la bibliothèque laisse le libellé de la pièce, sans lien (bug n° 231)', () => {
+        const source = demoDb().transactions.find((tx) => tx.files.length)!;
+        const file = source.files[0];
+        const filed = handleDemoRequest('POST', '/api/tax-returns/TAX2026/documents', {
+            filePublicId: file.publicId,
+            lineCode: null
+        }) as TaxReturn;
+        expect(filed.documents[0]).toMatchObject({ filePublicId: file.publicId, fileName: file.nameOriginal });
+        source.files = [];
+        demoDb().files = demoDb().files.filter((item) => item.publicId !== file.publicId);
+        const tax = handleDemoRequest('GET', '/api/tax-returns/TAX2026') as TaxReturn;
+        expect(tax.documents[0]).toMatchObject({ filePublicId: '', fileName: file.nameOriginal });
+    });
+
+    it('T10 : garde les montants de la personne 2 quand on décoche « Couple »', () => {
+        const amount = (value: number | null) =>
+            handleDemoRequest('PUT', '/api/tax-returns/TAX2026/amounts/income.employed', { person: '2', amount: value }) as TaxReturn;
+        handleDemoRequest('PUT', '/api/tax-returns/TAX2026', header({ couple: true }));
+        amount(30000);
+        expect(() => handleDemoRequest('PUT', '/api/tax-returns/TAX2026', header())).toThrow(
+            "Efface d'abord les montants de la personne 2."
+        );
+        amount(null);
+        expect(handleDemoRequest('PUT', '/api/tax-returns/TAX2026', header())).toMatchObject({ couple: false });
+    });
+
+    it('T10 : la provision compte les tranches payées de l’année en cours, pas celles du dossier de la décision', () => {
+        const year = new Date().getFullYear();
+        const past = handleDemoRequest('POST', '/api/tax-returns', { year: year - 1, canton: 'VD' }) as { declaration: TaxReturn };
+        const id = past.declaration.publicId;
+        handleDemoRequest('PUT', `/api/tax-returns/${id}`, header({ status: 'deposee' }));
+        const paid = (amount: number) => ({ competence: 'cantonal', dueDate: `${year}-01-31`, amount, paidAmount: amount, paidAt: null });
+        handleDemoRequest('POST', `/api/tax-returns/${id}/installments`, paid(5000));
+        const decision = { competence: 'cantonal', kind: 'assessment', issuedAt: `${year}-06-20`, totalTax: 6000 };
+        handleDemoRequest('POST', `/api/tax-returns/${id}/assessments`, decision);
+        const current = handleDemoRequest('POST', '/api/tax-returns', { year, canton: 'VD' }) as { declaration: TaxReturn };
+        handleDemoRequest('POST', `/api/tax-returns/${current.declaration.publicId}/installments`, paid(700));
+        expect(handleDemoRequest('GET', '/api/tax-returns/provision')).toMatchObject({
+            referenceYear: year - 1,
+            annualAmount: 6000,
+            paid: 700,
+            remaining: 5300
+        });
+    });
+
+    it('T7 : une déclaration commune refusée ou figée n’accepte plus aucune écriture', () => {
+        const open = () =>
+            (
+                handleDemoRequest('POST', '/api/tax-returns', {
+                    year: 2025,
+                    canton: 'VD',
+                    joint: true,
+                    partnerMemberPublicId: 'MEMBRE1'
+                }) as { declaration: TaxReturn }
+            ).declaration.publicId;
+        const writes: [string, string, object][] = [
+            ['PUT', '', header()],
+            ['PUT', '/amounts/income.employed', { person: '1', amount: 10 }],
+            ['PUT', '/amounts', { items: [{ code: 'income.employed', person: '1', amount: 10 }] }],
+            ['POST', '/entries', { kind: 'child', person: '1', title: 'Léa' }],
+            ['POST', '/entries/report', { kind: 'employment', person: '1' }],
+            ['POST', '/suggestions/accept', { code: 'income.employed', person: '1', competence: 'both', amount: 10 }],
+            ['POST', '/checklist/generate', {}],
+            ['POST', '/documents', { filePublicId: 'X', lineCode: null }],
+            ['POST', '/installments', { competence: 'cantonal', dueDate: '2025-03-31', amount: 10 }],
+            ['POST', '/assessments', { competence: 'cantonal', kind: 'assessment', issuedAt: '2026-06-20', totalTax: 10 }],
+            ['POST', '/corrections', { code: 'income.employed', person: '1', competence: 'both', amount: 1, reason: 'x' }],
+            ['POST', '/cancel-filing', {}],
+            ['DELETE', '', {}]
+        ];
+        const refused = (id: string) => {
+            for (const [method, rest, body] of writes) {
+                expect(() => handleDemoRequest(method, `/api/tax-returns/${id}${rest}`, body), `${method} ${rest}`).toThrow(
+                    'Cette déclaration commune est figée.'
+                );
+            }
+            expect((handleDemoRequest('GET', `/api/tax-returns/${id}`) as TaxReturn).publicId).toBe(id);
+        };
+        const first = open();
+        expect(() => handleDemoRequest('PUT', `/api/tax-returns/${first}`, header({ couple: true }))).toThrow('pas encore accepté');
+        handleDemoRequest('POST', `/api/tax-returns/${first}/refuse`);
+        refused(first);
+
+        // le foyer se dissout : la déclaration acceptée se fige
+        const second = open();
+        handleDemoRequest('POST', `/api/tax-returns/${second}/accept`);
+        handleDemoRequest('DELETE', '/api/family');
+        refused(second);
     });
 
     it('exige un ressort pour une ligne dédoublée et refuse la personne 2 hors couple', () => {

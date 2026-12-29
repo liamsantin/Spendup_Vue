@@ -27,7 +27,7 @@ Foyer **courant** : aucune route ne prend d'identifiant de foyer.
 | POST                        | `/leave`, `/transfer`, `/invitations`, `/invitations/{id}/accept\|decline`, `/code`, `/join`         |
 | DELETE                      | `/invitations/{id}`, `/code`                                                                         |
 
-Ressources communes (phase 6) : `family: true` sur `POST /api/accounts`, `/api/budgets`, `/api/savings-goals` ; `POST /api/accounts/{id}/family` (mise en commun) ; `isFamily` sur les réponses ; `familyCanManage` sur un compte commun (propriétaire ou admin) ; `permissions.canManageResources`. Temps réel : `accountChanged`, `budgetChanged`, `savingsGoalChanged` poussés à tous les membres actifs pour une ressource commune.
+Ressources communes (phase 6) : `family: true` sur `POST /api/accounts`, `/api/budgets`, `/api/savings-goals` ; `POST /api/accounts/{id}/family` (mise en commun, avec `iban` et `accountNumber` déchiffrés si le Coffre les protège, [vault](../vault/contract.md)) ; `isFamily` sur les réponses ; `familyCanManage` sur un compte commun (propriétaire ou admin) ; `permissions.canManageResources`. Temps réel : `accountChanged`, `budgetChanged`, `savingsGoalChanged` poussés à tous les membres actifs pour une ressource commune.
 
 Offre Famille (phase 7) : `POST /api/family` → 403 `PLAN_REQUIRED` (`details.featureCode`, `details.requiredPlanCode`) sans l'offre ; `GET /api/family` → `plan: { state: 'ok' | 'grace' | 'readOnly', readOnlyFrom, dissolvesAt }` et `maxMembers` du plan ; notifications `familyPlanLapsed` (perte de l’offre) et `familyPlanReadOnly` (passage en lecture seule). Toujours `ok` tant que l'abonnement est désactivé côté API.
 
@@ -42,6 +42,7 @@ Offre Famille (phase 7) : `POST /api/family` → 403 `PLAN_REQUIRED` (`details.f
 
 - Section « En commun » (`FamilySharedResources.vue`) : lit les listes habituelles (comptes, budgets actifs, objectifs) et garde `isFamily` (`pickFamilyResources`) ; création et mise en commun réservées à `canManageResources`. Un membre a le rôle `editor` sur un compte commun mais ne le modifie pas : `rights.ts` lit `familyCanManage` (pas de « Modifier », « Archiver », « Supprimer », « Quitter »). La section se recharge sur les événements temps réel des trois ressources (`useLiveReload`), comme la page Partages.
 - Option « commun » des formulaires de création (comptes, budgets, objectifs, catégories, tiers, règles, récurrences, biens, dettes, contrats) : `FamilyShareSwitch.vue` + `useFamilySharing` (`sharing.ts`, `store.ensureFamily`), visible si `canManageResources`.
+- Modifier, supprimer, ajouter ou joindre une pièce sur un élément du foyer : `useFamilyManagement().canManage(item)` (`sharing.ts`), vrai pour les siens, `canManageResources` pour ceux du foyer. Un bien donne sa propre réponse (`canManage` de l’API).
 - Personnel et foyer ne se mélangent pas dans une écriture (l'API refuse). `inScope` (`scope.ts`) trie catégories et tiers : un formulaire ne propose que ceux du compte choisi, ou de l'option « commun » (transaction, ventilation, récurrence, contrat, dette, ligne d'import). Un virement se classe dans le plan de son compte de départ.
 - Page Partages, **Retirer** un compte : les récurrences qui partent avec lui sont nommées dans la confirmation (`recurrencesOnAccount`). Si leur lecture échoue, rien n'est retiré.
 
@@ -55,6 +56,7 @@ Mémoire process. Pas de temps réel dédié : les notifications `family*` arriv
 ## Tests critiques
 
 - `src/features/family/__tests__/rules.test.ts` : code, lien, tri des membres, actions par rôle.
+- `src/features/family/__tests__/family-management.test.ts` : actions d’un simple membre et d’un responsable sur les listes du foyer.
 - `src/features/demo/__tests__/family.test.ts` : parcours démo (invitation, rôle, exclusion, `rowVersion`, code, aperçu, création, départ, dissolution) et store.
 - `src/layouts/shell/composables/__tests__/useShellNav.test.ts` : entrée de navigation.
 - `src/views/app/partages/__tests__/shares-page.test.ts` : page Partages, retrait et changement fait par un autre membre.

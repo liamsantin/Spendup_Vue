@@ -46,7 +46,7 @@ const props = defineProps<{
     modelValue: boolean;
     /** Événement à modifier ; absent = création. */
     eventPublicId?: string | null;
-    /** Occurrence ouverte : ses dates remplissent le formulaire et servent de repère pour la portée. */
+    /** Occurrence ouverte : ses valeurs remplissent le formulaire et sa date sert de repère pour la portée. */
     occurrence?: CalendarOccurrence | null;
     /** Jour proposé à la création (`yyyy-MM-dd`). */
     date: string;
@@ -110,6 +110,8 @@ const confirmDelete = ref(false);
 
 const isEdit = computed(() => !!props.eventPublicId);
 const isRecurring = computed(() => !!event.value?.recurrenceRule);
+/** Date d'origine de l'occurrence ouverte ; null depuis un lien ou une invitation : seule la série se modifie. */
+const occurrenceStart = computed(() => (props.occurrence ? occurrenceStartOf(props.occurrence) : null));
 const calendarItems = computed(() =>
     calendars.value.filter((c) => c.permission === 'write' || c.permission === 'manage').map((c) => ({ title: c.name, value: c.publicId }))
 );
@@ -249,7 +251,7 @@ async function save(scope: CalendarEventScope) {
         event: event.value,
         initial: initial.value,
         scope,
-        occurrenceStart: props.occurrence ? occurrenceStartOf(props.occurrence) : null
+        occurrenceStart: occurrenceStart.value
     });
     scopeDialog.value = null;
     if (!built.ok) return showFail(built);
@@ -273,10 +275,14 @@ function onDelete() {
 
 async function remove(scope: CalendarEventScope) {
     if (!event.value) return;
-    const occurrenceStart = scope !== 'series' && props.occurrence ? (occurrenceStartOf(props.occurrence) ?? undefined) : undefined;
     acting.value = true;
     try {
-        await calendarApi.deleteEvent(event.value.publicId, event.value.rowVersion, scope, occurrenceStart);
+        await calendarApi.deleteEvent(
+            event.value.publicId,
+            event.value.rowVersion,
+            scope,
+            scope === 'series' ? undefined : (occurrenceStart.value ?? undefined)
+        );
         scopeDialog.value = null;
         confirmDelete.value = false;
         done();
@@ -425,6 +431,7 @@ function onScope(scope: CalendarEventScope) {
         v-model="scopeOpen"
         :mode="scopeDialog ?? 'save'"
         :allow-occurrence="scopeDialog === 'delete' || !initial || !isRepeatEdited(form, initial)"
+        :series-only="!occurrenceStart"
         :loading="acting"
         @confirm="onScope"
     />

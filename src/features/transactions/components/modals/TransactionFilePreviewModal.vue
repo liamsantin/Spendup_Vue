@@ -10,7 +10,7 @@ import type { TransactionFile } from '@/features/transactions/types';
 
 const props = defineProps<{
     modelValue: boolean;
-    file: TransactionFile | null;
+    file: Pick<TransactionFile, 'publicId' | 'nameOriginal'> | null;
 }>();
 
 const emit = defineEmits<{

@@ -91,16 +91,18 @@ const assetItems = computed(() => {
     return [...none, ...items];
 });
 
-/** Charges récurrentes actives (+ celle déjà liée) : celles de type leasing ou crédit d’abord. */
+/** Charges récurrentes actives, dans la devise du passif (+ celle déjà liée) : celles de type leasing ou crédit d’abord. */
 const expenseItems = computed(() => {
     const none = [{ title: t('liabilitiesPage.form.noRecurringExpense'), value: '' }];
-    const currentId = form.recurringExpensePublicId;
+    // liée à l'ouverture : elle reste proposée, même arrêtée
+    const linkedId = editTarget.value?.recurringExpensePublicId ?? null;
+    const currency = form.currency || settings.current.defaultCurrency;
     const rank = (type: string) => (type === 'leasing' || type === 'credit' ? 0 : 1);
     const items = [...recurringStore.expenses]
         .filter(
             (expense) =>
                 (form.family ? expense.isFamily === true : expense.isFamily !== true) &&
-                (expense.isActive || expense.publicId === currentId)
+                (expense.publicId === linkedId || (expense.isActive && expense.currency === currency))
         )
         .sort((a, b) => rank(a.expenseType) - rank(b.expenseType) || a.name.localeCompare(b.name))
         .map((expense) => ({
@@ -247,6 +249,15 @@ function setFamilyShared(value: boolean) {
     if (!expenseItems.value.some((item) => item.value === form.recurringExpensePublicId)) form.recurringExpensePublicId = '';
     form.lenderTierPublicId = '';
 }
+
+// une charge d'une autre devise ne rembourse pas ce passif : l'API la refuse
+watch(
+    () => form.currency,
+    () => {
+        if (!recurringStore.initializedExpenses) return;
+        if (!expenseItems.value.some((item) => item.value === form.recurringExpensePublicId)) form.recurringExpensePublicId = '';
+    }
+);
 
 async function onSave() {
     if (isEdit.value && !canSave.value) return;

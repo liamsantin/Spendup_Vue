@@ -92,6 +92,23 @@ export const filesApi = {
         return fetchWrapper.putForm(`/api/files/${encodeURIComponent(publicId)}/content`, form) as Promise<FileDto>;
     },
 
+    /** Fichiers du Coffre devenus la pièce d'un élément du foyer : à ouvrir par leur propriétaire (`open`). */
+    toOpen() {
+        return fetchWrapper.get('/api/files/to-open') as Promise<{ publicIds: string[] }>;
+    },
+
+    /**
+     * Ouvre un fichier du Coffre pour le foyer : son contenu déchiffré remplace le contenu scellé, sous son nom lisible.
+     * Même identifiant, mêmes liens. L'API vérifie le type et la taille.
+     */
+    open(publicId: string, content: Blob, name: string, description: string | null) {
+        const form = new FormData();
+        form.append(FILE_UPLOAD_FIELD, content, 'contenu');
+        form.append('name', name);
+        if (description) form.append('description', description);
+        return fetchWrapper.postForm(`/api/files/${encodeURIComponent(publicId)}/open`, form) as Promise<FileDto>;
+    },
+
     /** Retire la copie en ligne : le fichier ne reste que sur ce poste. */
     removeOnlineContent(publicId: string) {
         return fetchWrapper.delete(`/api/files/${encodeURIComponent(publicId)}/content`) as Promise<FileDto>;

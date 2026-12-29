@@ -101,13 +101,12 @@ export function normalizeLabel(raw: string | null | undefined): string {
     return (raw ?? '').trim();
 }
 
-/** publicId du template lié selon le type de TX (vide si transfert / absent). */
+/** publicId du template lié selon le type de TX (vide si absent). Un virement règle une charge « virement permanent ». */
 export function recurrencePublicIdFromTransaction(
     transaction: Pick<Transaction, 'type' | 'recurringExpensePublicId' | 'recurringIncomePublicId'>
 ): string {
-    if (transaction.type === 'depense') return transaction.recurringExpensePublicId?.trim() || '';
     if (transaction.type === 'revenu') return transaction.recurringIncomePublicId?.trim() || '';
-    return '';
+    return transaction.recurringExpensePublicId?.trim() || '';
 }
 
 type CommonFields =
@@ -146,8 +145,6 @@ function commonFields(fields: TransactionFormFields, now?: Date, timeZone?: stri
         if (valueDate < operationDate) return fail('valueDateBeforeOperation', 'valueDate');
     }
 
-    const recurrencePublicId = fields.type === 'transfert' ? null : emptyToNull(fields.recurrencePublicId);
-
     return {
         ok: true,
         label,
@@ -157,7 +154,7 @@ function commonFields(fields: TransactionFormFields, now?: Date, timeZone?: stri
         paymentMethodPublicId: emptyToNull(fields.paymentMethodPublicId),
         categoryPublicId: emptyToNull(fields.categoryPublicId),
         tierPublicId: emptyToNull(fields.tierPublicId),
-        recurrencePublicId
+        recurrencePublicId: emptyToNull(fields.recurrencePublicId)
     };
 }
 
@@ -203,13 +200,9 @@ function recurrencePayloadFields(
     type: TransactionType,
     recurrencePublicId: string | null
 ): Pick<UpdateTransactionPayload, 'recurringExpensePublicId' | 'recurringIncomePublicId'> {
-    if (type === 'depense') {
-        return { recurringExpensePublicId: recurrencePublicId, recurringIncomePublicId: null };
-    }
-    if (type === 'revenu') {
-        return { recurringExpensePublicId: null, recurringIncomePublicId: recurrencePublicId };
-    }
-    return { recurringExpensePublicId: null, recurringIncomePublicId: null };
+    return type === 'revenu'
+        ? { recurringExpensePublicId: null, recurringIncomePublicId: recurrencePublicId }
+        : { recurringExpensePublicId: recurrencePublicId, recurringIncomePublicId: null };
 }
 
 function involvedFormAccountIds(fields: TransactionFormFields): string[] {

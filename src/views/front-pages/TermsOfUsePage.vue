@@ -133,7 +133,9 @@ const showLegalNotice = isLegalNoticePageEnabled();
                         choisissez ce que vous partagez.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Vous êtes responsable de ce que vous partagez. Les informations chiffrées par le Coffre ne sont jamais partagées.
+                        Vous êtes responsable de ce que vous partagez. Les informations chiffrées par le Coffre ne sont jamais partagées
+                        avec vos amis. Ce que vous mettez en commun avec votre foyer est enregistré sans le chiffrement du Coffre, pour que
+                        chaque membre puisse le lire.
                     </p>
                 </section>
 

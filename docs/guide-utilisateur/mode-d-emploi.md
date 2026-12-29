@@ -602,7 +602,7 @@ Chaque ligne indique sa source. Le « Cumul depuis janvier » additionne les res
 2. **Revenus, Prévoyance, Santé, Famille, Déductions, Fortune, Dettes** :
     - un montant pour le canton et un pour la Confédération, avec un raccourci « même montant » ;
     - le montant de l'an dernier est rappelé.
-3. **Pièces** : la liste des pièces attendues, à joindre une à une. L'application vous propose aussi les justificatifs déjà présents dans vos transactions.
+3. **Pièces** : la liste des pièces attendues, à joindre une à une. L'application vous propose aussi les justificatifs déjà présents dans vos transactions. Cliquez sur le nom d'une pièce rangée pour l'ouvrir.
 4. **Paiements** : les tranches d'impôt, à marquer comme payées ou à rapprocher d'un paiement réel. Une fois la déclaration déposée, enregistrez ici la **décision de taxation**. **Lire le PDF de la décision** remplit les cases vides depuis le PDF reçu de l'administration (pas un scan) : la lecture se fait sur votre appareil, relisez puis enregistrez.
 
 **Exporter :** un récapitulatif PDF à recopier, les justificatifs en ZIP, un tableur CSV ou un fichier de données.
@@ -792,7 +792,7 @@ Ils se trouvent dans **Paramètres › Calendrier** : affichage, création, sold
     - dans **Découvrir**, tapez au moins 2 caractères, puis **Ajouter**. Vous pouvez joindre un message ;
     - ou scannez son **QR code**, ou montrez-lui le vôtre (icône caméra, ou **Ajouter un ami via QR**).
 - Un **surnom** n'est visible que par vous.
-- **Retirer** met fin à l'amitié. **Bloquer** empêche la personne de vous recontacter.
+- **Retirer** met fin à l'amitié. **Bloquer** empêche la personne de vous recontacter. Dans les deux cas, les calendriers partagés entre vous se ferment.
 
 Un ami peut recevoir le partage d'un compte, d'un calendrier ou une invitation à votre foyer.
 
@@ -814,7 +814,7 @@ Un foyer réunit jusqu'à 5 personnes qui partagent leur quotidien, propriétair
 
 **En commun :** des comptes, des budgets mensuels et des objectifs visibles par tous les membres.
 
-- **Mettre en commun** un de vos comptes le transforme en compte du foyer.
+- **Mettre en commun** un de vos comptes le transforme en compte du foyer. Son IBAN, son numéro et les pièces jointes de ses opérations deviennent lisibles par tous les membres, sans la protection du Coffre. Si le Coffre les protège, ouvrez-le d'abord sur cet appareil.
 - Dans **Réseau › Partages**, le propriétaire ou un admin peut le **Retirer** : il redevient personnel, chez la personne qui l'avait mis en commun, avec ses transactions et les récurrences communes payées ou reçues sur ce compte. L'appli les nomme avant de confirmer. La dissolution du foyer fait de même.
 - Le propriétaire et les admins peuvent aussi créer des catégories, des tiers et des règles **communs au foyer** (option à la création). Sur un compte commun, seuls ceux-là sont proposés, à tous les membres.
 - Les échéances communes (récurrences, objectifs, dettes, contrats…) s'affichent dans le calendrier de chaque membre, avec leurs rappels.
@@ -824,7 +824,8 @@ Un foyer réunit jusqu'à 5 personnes qui partagent leur quotidien, propriétair
 **Rôles :**
 
 - le propriétaire nomme des **admins** ;
-- le propriétaire et les admins peuvent exclure un membre.
+- le propriétaire et les admins peuvent exclure un membre. Le code ne lui permet plus de revenir : il lui faut une invitation à son nom ;
+- seuls le propriétaire et les admins modifient ou suppriment ce qui est commun (tiers, catégories, budgets, objectifs, biens…). Tous les membres le voient et ouvrent ses justificatifs.
 
 **Partir :**
 
@@ -943,6 +944,8 @@ Le Coffre chiffre certaines informations **dans votre navigateur**, avant qu'ell
 | Selon votre offre : notes, informations des tiers, adresses, justificatifs PDF et certains champs de la déclaration d'impôts |                                       |
 
 - Les champs du Coffre ne sont jamais partagés avec vos amis. Sur un compte partagé, ils s'affichent **Chiffré par le propriétaire**.
+- **Ce qui est en commun n'est pas protégé par le Coffre.** Les champs d'un compte, d'un tiers ou d'un bien du foyer, le nom d'un fichier du dossier du foyer et une déclaration d'impôts commune sont enregistrés en clair, pour que chacun puisse les lire.
+- **Les pièces jointes d'un élément du foyer non plus**, nom et contenu : bien, tiers, récurrence, crédit ou opération d'un compte commun. De même pour les pièces d'une déclaration d'impôts commune, que seuls ses deux adultes ouvrent, même après un refus ou un départ du foyer. Un fichier du Coffre que vous y joignez est ouvert pour ces personnes, et le reste même si vous le détachez ensuite. Si le Coffre est fermé, ouvrez-le d'abord sur cet appareil.
 - Une valeur qui ne peut pas être ouverte sur l'appareil s'affiche **Illisible**.
 
 ### 17.2 L'activer

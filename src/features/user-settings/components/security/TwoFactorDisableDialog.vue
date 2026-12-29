@@ -50,7 +50,7 @@ async function disable(submittedCode?: string) {
     if (loading.value) return;
     loading.value = true;
     try {
-        await withStepUpRetry((stepUp) => auth.disableTwoFactor(otp, stepUp));
+        await withStepUpRetry((stepUp) => auth.disableTwoFactor(otp, stepUp), otp);
         open.value = false;
         emit('disabled');
     } catch (e: unknown) {

@@ -28,6 +28,8 @@ export type FileDto = {
     isFamily?: boolean;
     /** L'auteur ou un responsable peut retirer ou modifier un fichier du dossier. */
     canWithdraw?: boolean;
+    /** Pièce d'un élément du foyer : tout membre l'ouvre, son nom et sa description restent en clair. */
+    isHouseholdPiece?: boolean;
 };
 
 export type FileContentLocation = 'online' | 'local_only';

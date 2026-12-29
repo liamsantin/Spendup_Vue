@@ -211,7 +211,7 @@ watch(searchOpen, (open) => {
                 {{ t('assetsPage.actions.back') }}
             </button>
             <button
-                v-if="!notFound && detailAsset && detailAsset.type !== 'immobilier'"
+                v-if="!notFound && detailAsset && detailAsset.type !== 'immobilier' && detailAsset.canManage !== false"
                 type="button"
                 class="su-btn su-btn--ink"
                 :disabled="store.acting"

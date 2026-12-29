@@ -7,6 +7,7 @@ import { displayFileName } from '@/features/files/file-name-display';
 import { PaperclipIcon, XIcon } from 'vue-tabler-icons';
 import AttachmentActions from '@/features/transactions/components/forms/AttachmentActions.vue';
 import { fileSizeParts } from '@/features/files/format';
+import { useVaultStore } from '@/features/vault/stores/vault-store';
 import type { FileDto } from '@/features/files/types';
 import { TRANSACTION_FILES_MAX, type TransactionFile } from '@/features/transactions/types';
 
@@ -21,12 +22,15 @@ const props = withDefaults(
         max?: number;
         /** Boutons posés ailleurs (barre en haut à droite d’un onglet, voir `AttachmentActions`). */
         hideActions?: boolean;
+        /** Élément du foyer : ses pièces se lisent à plusieurs, sans le chiffrement du Coffre. */
+        household?: boolean;
     }>(),
     {
         uploading: false,
         acting: false,
         max: TRANSACTION_FILES_MAX,
-        hideActions: false
+        hideActions: false,
+        household: false
     }
 );
 
@@ -38,6 +42,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const vault = useVaultStore();
 
 const busy = computed(() => props.uploading || props.acting);
 
@@ -50,6 +55,9 @@ function sizeLabel(bytes: number) {
 <template>
     <section class="tx-files">
         <p class="tx-files__hint">{{ t('transactionsPage.form.attachments.hint', { max }) }}</p>
+        <p v-if="household && canEdit && vault.exists" class="tx-files__hint" data-test="household-files-note">
+            {{ t('transactionsPage.form.attachments.household') }}
+        </p>
 
         <ul v-if="files.length" class="tx-files__list">
             <li v-for="file in files" :key="file.publicId" class="tx-files__chip">

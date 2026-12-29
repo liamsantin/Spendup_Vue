@@ -200,6 +200,27 @@ describe('dashboard : affichage éditorial', () => {
         expect(selectMonthBudgets([row(9000, 36000, 'annuel', null), row(1500, 3000, 'mensuel', null)])?.budgets[0].limitAmount).toBe(3000);
     });
 
+    it('budget du mois : le report de la période précédente compte, une sous-catégorie déjà dans son parent non', () => {
+        const row = (spentAmount: number, limitAmount: number, categoryPublicId: string | null, availableAmount = limitAmount) => ({
+            isActive: true,
+            isCurrent: true,
+            currency: 'CHF',
+            periode: 'mensuel',
+            spentAmount,
+            limitAmount,
+            availableAmount,
+            categoryPublicId
+        });
+        // 1 000 de limite + 300 reportés, 1 100 dépensés : 85 %, il reste 200.
+        expect(summarizeBudgets([row(1100, 1000, null, 1300)])).toMatchObject({ limit: 1300, remaining: 200, percent: 85 });
+        // « Alimentation » (600 / 800) comprend déjà « Restaurants » (250 / 300).
+        const parentOf = (id: string) => (id === 'resto' ? 'food' : null);
+        const budgets = [row(600, 800, 'food'), row(250, 300, 'resto'), row(50, 100, 'fun')];
+        expect(summarizeBudgets(budgets, 'CHF', parentOf)).toMatchObject({ spent: 650, limit: 900 });
+        // sans budget sur le parent, la sous-catégorie compte seule
+        expect(summarizeBudgets(budgets.slice(1), 'CHF', parentOf)).toMatchObject({ spent: 300, limit: 400 });
+    });
+
     it('budget du mois sans global : seuls les mensuels, dans une seule devise (V5.3)', () => {
         const row = (spentAmount: number, limitAmount: number, periode: string, currency = 'CHF') => ({
             isActive: true,

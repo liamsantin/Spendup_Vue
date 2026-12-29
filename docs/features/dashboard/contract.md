@@ -22,6 +22,7 @@ Lecture seule : comptes, transactions, fichiers (`usage`), amis, notifications, 
 ## Invariants
 
 - Raccourcis de la colonne droite = modules **live** (dont `budgets` et `goals`).
+- Carte budgets et page Budgets : le total du mois compte le montant disponible (`availableAmount`, report compris) et n’additionne pas un budget dont la catégorie parente a déjà un budget mensuel dans la même somme (`selectMonthBudgets`).
 - `defaultDashboardView` reste dans **user-settings** : `overview` (ordre par défaut), `budget` (carte budgets dans la colonne principale), `transactions` (transactions récentes en tête de la colonne principale).
 - Masquage `hideSensitiveAmounts` centralisé dans `formatAccountBalance` / `formatAmountNumber` / `splitAmountParts` (`features/accounts/format.ts`) : toutes les pages qui passent par ces formats sont masquées (`••••`).
 - « Aujourd’hui » (mois en cours, échéances, carte calendrier) calculé dans le fuseau des réglages (`todayInTimeZone` / `useTodayYmd`).

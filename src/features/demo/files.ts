@@ -2,6 +2,7 @@ import { FILE_KIND_MIME, kindOfMime } from '@/features/files/kinds';
 import { FILE_QUOTA_EXCEEDED_MESSAGE, type FileDto, type FileUsage, type UpdateFileRequest } from '@/features/files/types';
 import { AppError } from '@/utils/errors/app-error';
 import { createPublicId, demoDb } from '@/features/demo/db';
+import { buildPdf } from '@/features/demo/pdf';
 
 /** Plafond de la démo : assez pour tester l’ajout, pas un vrai quota. */
 export const DEMO_FILE_MAX = 3;
@@ -72,6 +73,11 @@ export function findDemoFile(publicId: string): FileDto {
 }
 
 export function demoFileContent(publicId: string): Blob {
+    // justificatif d'une transaction d'exemple : il n'est pas dans la bibliothèque, son PDF est écrit à la demande
+    const source = demoDb().transactions.find((tx) => tx.files.some((file) => file.publicId === publicId));
+    if (source && !demoDb().fileBlobs[publicId]) {
+        return buildPdf([source.label, source.operationDate.split('-').reverse().join('.'), '', 'Document d’exemple de la démo Spend.Up.']);
+    }
     findDemoFile(publicId);
     const blob = demoDb().fileBlobs[publicId];
     if (!blob) throw new AppError('Fichier introuvable.', 404);

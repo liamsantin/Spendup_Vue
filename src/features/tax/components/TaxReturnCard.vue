@@ -23,6 +23,10 @@ import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 const props = defineProps<{
     item: TaxReturnListItem;
     saving: boolean;
+    /** Dossier commun figé ou pas encore accepté : ouvrir et exporter seulement. */
+    readonly?: boolean;
+    /** Seul le responsable qui l'a ouvert supprime un dossier commun, et jamais une fois figé. */
+    removable: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -44,7 +48,8 @@ function fillRatio(filled: number, total: number): string {
 }
 
 /** L'année suivante s'ouvre au plus tard l'année civile qui la précède. */
-const canCreateNext = computed(() => props.item.year + 1 <= new Date().getFullYear() + 1);
+/** Un dossier commun ne se recopie pas. */
+const canCreateNext = computed(() => !props.item.joint && props.item.year + 1 <= new Date().getFullYear() + 1);
 
 function onActivate(event: MouseEvent) {
     if (props.saving) return;
@@ -78,56 +83,62 @@ function onActivate(event: MouseEvent) {
                             <span class="su-menu-item__icon"><ArrowRightIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('taxPage.actions.nextYear', { year: item.year + 1 }) }}</span>
                         </button>
-                        <div class="tax-actions-menu__sep" role="separator" />
-                        <button v-if="!item.locked" type="button" class="su-menu-item" :disabled="saving" @click="emit('file')">
-                            <span class="su-menu-item__icon"><CircleCheckIcon :size="18" stroke-width="1.6" /></span>
-                            <span class="su-menu-item__title">{{ t('taxPage.actions.file') }}</span>
-                        </button>
-                        <button
-                            v-else-if="!['taxee', 'soldee', 'contestee'].includes(item.status)"
-                            type="button"
-                            class="su-menu-item"
-                            :disabled="saving"
-                            @click="emit('unfile')"
-                        >
-                            <span class="su-menu-item__icon"><ArrowBackUpIcon :size="18" stroke-width="1.6" /></span>
-                            <span class="su-menu-item__title">{{ t('taxPage.actions.unfile') }}</span>
-                        </button>
-                        <button
-                            v-if="!item.locked && item.status !== 'preteARecopier'"
-                            type="button"
-                            class="su-menu-item"
-                            :disabled="saving"
-                            @click="emit('status', 'preteARecopier')"
-                        >
-                            <span class="su-menu-item__icon"><ProgressCheckIcon :size="18" stroke-width="1.6" /></span>
-                            <span class="su-menu-item__title">{{ t('taxPage.actions.ready') }}</span>
-                        </button>
-                        <button
-                            v-if="!item.locked && item.status !== 'enCours'"
-                            type="button"
-                            class="su-menu-item"
-                            :disabled="saving"
-                            @click="emit('status', 'enCours')"
-                        >
-                            <span class="su-menu-item__icon"><PlayerPlayIcon :size="18" stroke-width="1.6" /></span>
-                            <span class="su-menu-item__title">{{ t('taxPage.actions.resume') }}</span>
-                        </button>
-                        <button
-                            v-if="item.status !== 'archivee'"
-                            type="button"
-                            class="su-menu-item"
-                            :disabled="saving"
-                            @click="emit('status', 'archivee')"
-                        >
-                            <span class="su-menu-item__icon"><ArchiveIcon :size="18" stroke-width="1.6" /></span>
-                            <span class="su-menu-item__title">{{ t('taxPage.actions.archive') }}</span>
-                        </button>
-                        <div class="tax-actions-menu__sep" role="separator" />
-                        <button type="button" class="su-menu-item tax-actions-menu__delete" :disabled="saving" @click="emit('remove')">
-                            <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
-                            <span class="su-menu-item__title">{{ t('taxPage.actions.delete') }}</span>
-                        </button>
+                        <template v-if="!readonly">
+                            <div class="tax-actions-menu__sep" role="separator" />
+                            <button v-if="!item.locked" type="button" class="su-menu-item" :disabled="saving" @click="emit('file')">
+                                <span class="su-menu-item__icon"><CircleCheckIcon :size="18" stroke-width="1.6" /></span>
+                                <span class="su-menu-item__title">{{ t('taxPage.actions.file') }}</span>
+                            </button>
+                            <button
+                                v-else-if="!['taxee', 'soldee', 'contestee'].includes(item.status)"
+                                type="button"
+                                class="su-menu-item"
+                                :disabled="saving"
+                                @click="emit('unfile')"
+                            >
+                                <span class="su-menu-item__icon"><ArrowBackUpIcon :size="18" stroke-width="1.6" /></span>
+                                <span class="su-menu-item__title">{{ t('taxPage.actions.unfile') }}</span>
+                            </button>
+                            <button
+                                v-if="!item.locked && item.status !== 'preteARecopier'"
+                                type="button"
+                                class="su-menu-item"
+                                :disabled="saving"
+                                @click="emit('status', 'preteARecopier')"
+                            >
+                                <span class="su-menu-item__icon"><ProgressCheckIcon :size="18" stroke-width="1.6" /></span>
+                                <span class="su-menu-item__title">{{ t('taxPage.actions.ready') }}</span>
+                            </button>
+                            <button
+                                v-if="!item.locked && item.status !== 'enCours'"
+                                type="button"
+                                class="su-menu-item"
+                                :disabled="saving"
+                                @click="emit('status', 'enCours')"
+                            >
+                                <span class="su-menu-item__icon"><PlayerPlayIcon :size="18" stroke-width="1.6" /></span>
+                                <span class="su-menu-item__title">{{ t('taxPage.actions.resume') }}</span>
+                            </button>
+                            <button
+                                v-if="item.status !== 'archivee'"
+                                type="button"
+                                class="su-menu-item"
+                                :disabled="saving"
+                                @click="emit('status', 'archivee')"
+                            >
+                                <span class="su-menu-item__icon"><ArchiveIcon :size="18" stroke-width="1.6" /></span>
+                                <span class="su-menu-item__title">{{ t('taxPage.actions.archive') }}</span>
+                            </button>
+                        </template>
+                        <template v-if="removable">
+                            <div class="tax-actions-menu__sep" role="separator" />
+                            <button type="button" class="su-menu-item tax-actions-menu__delete" :disabled="saving" @click="emit('remove')">
+                                <span class="su-menu-item__icon su-menu-item__icon--danger"
+                                    ><TrashIcon :size="18" stroke-width="1.6"
+                                /></span>
+                                <span class="su-menu-item__title">{{ t('taxPage.actions.delete') }}</span>
+                            </button>
+                        </template>
                     </AppSheet>
                 </AppMenu>
             </div>

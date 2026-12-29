@@ -1,7 +1,8 @@
 import { parseAccountAmount } from '@/features/accounts/format';
 
+/** Montant d'un filtre : apostrophes et espaces de milliers acceptés, `null` si vide, illisible ou négatif. */
 export function parseAmountFilter(value: string | null | undefined): number | null {
-    const amount = parseAccountAmount(value);
+    const amount = parseAccountAmount(value?.replace(/[’'\s]/g, ''));
     if (amount == null || amount < 0) return null;
     return amount;
 }

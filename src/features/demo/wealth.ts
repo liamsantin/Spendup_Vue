@@ -1,4 +1,10 @@
-import type { RealEstateCharge, RealEstateMaintenance, RealEstateUnit } from '@/features/real-estate/types';
+import type {
+    RealEstateCharge,
+    RealEstateDocument,
+    RealEstateMaintenance,
+    RealEstateRental,
+    RealEstateUnit
+} from '@/features/real-estate/types';
 import type { Instrument, InvestmentOperation, Position, PositionsResult } from '@/features/investments/types';
 import type { Liability } from '@/features/liabilities/types';
 import type { PersonalLoan } from '@/features/personal-loans/types';
@@ -8,6 +14,8 @@ import { createPublicId, currencyOr, demoDb, localYmd, pageOf } from '@/features
 import { demoConvertedTotals } from '@/features/demo/exchange-rates';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 import { recordDemoDebtSignal } from '@/features/demo/exchanges';
+import { todayYmd } from '@/features/demo/recurring';
+import { duesOf } from '@/features/demo/recurring-links';
 
 function round(value: number): number {
     return Math.round(value * 100) / 100;
@@ -26,6 +34,8 @@ export function seedWealth(): {
     realEstateUnits: Record<string, RealEstateUnit[]>;
     realEstateCharges: Record<string, RealEstateCharge[]>;
     realEstateMaintenance: Record<string, RealEstateMaintenance[]>;
+    realEstateDocuments: Record<string, RealEstateDocument[]>;
+    realEstateRentals: Record<string, RealEstateRental[]>;
 } {
     const createdAt = '2026-11-14T09:00:00.000Z';
     const nesn: Instrument = {
@@ -242,16 +252,57 @@ export function seedWealth(): {
                     updatedAt: null
                 }
             ]
-        }
+        },
+        realEstateDocuments: {},
+        realEstateRentals: {}
     };
 }
 
-export function refreshLiability(item: Liability): Liability {
+/**
+ * Passif de la démo. Relié à sa mensualité, son restant se calcule comme dans l'API : le restant enregistré, moins les
+ * échéances payées depuis le jour de sa saisie (date de paiement, pas date prévue).
+ */
+export type DemoLiability = Liability & { storedRemaining?: number; repaymentFromDate?: string };
+
+/** Capital remboursé par les échéances payées : toute l'échéance, ou la seule part d'amortissement saisie. */
+function repaidByDues(item: DemoLiability): number {
+    const from = item.repaymentFromDate;
+    return (duesOf(demoDb(), 'expense')[item.recurringExpensePublicId ?? ''] ?? [])
+        .filter((due) => due.status === 'payee' && (!from || (due.paymentDate ?? due.scheduledAt) >= from))
+        .reduce((sum, due) => {
+            const amount = due.actualAmount ?? 0;
+            return sum + Math.min(amount, item.amortizationPerDue ?? amount);
+        }, 0);
+}
+
+/** Restant saisi : c'est lui qui s'affiche, les échéances déjà payées aujourd'hui n'y touchent pas. */
+function setRemaining(item: DemoLiability, remaining: number): void {
+    item.repaymentFromDate = todayYmd();
+    item.remainingAmount = round(remaining);
+    item.storedRemaining = round(remaining + repaidByDues(item));
+}
+
+/** La charge liée n'existe plus : le restant affiché reste acquis. */
+export function detachExpense(recurringExpensePublicId: string): void {
+    for (const item of demoDb().liabilities) {
+        if (item.recurringExpensePublicId !== recurringExpensePublicId) continue;
+        refreshLiability(item);
+        item.recurringExpensePublicId = null;
+        setRemaining(item, item.remainingAmount);
+    }
+}
+
+export function refreshLiability(item: DemoLiability): Liability {
+    if (item.recurringExpensePublicId) {
+        item.storedRemaining ??= item.remainingAmount;
+        item.remainingAmount = round(Math.max(0, item.storedRemaining - repaidByDues(item)));
+    }
+    const expense = demoDb().recurringExpenses.find((row) => row.publicId === item.recurringExpensePublicId);
+    item.recurringExpenseName = expense?.name ?? null;
     item.repaidAmount = round(item.initialAmount - item.remainingAmount);
     item.percentRepaid = item.initialAmount > 0 ? round((item.repaidAmount / item.initialAmount) * 100) : 0;
     if (item.status !== 'annule') item.status = item.remainingAmount <= 0 ? 'rembourse' : 'active';
-    const tier = item.lenderTierPublicId ? demoDb().tiers.find((row) => row.publicId === item.lenderTierPublicId) : null;
-    item.lenderTierName = tier?.name ?? item.lenderTierName;
+    item.lenderTierName = tierName(item.lenderTierPublicId);
     return item;
 }
 
@@ -276,33 +327,53 @@ export function refreshShared(item: SharedDebt): SharedDebt {
     return item;
 }
 
-export function positionsFor(accountPublicId: string): PositionsResult {
-    const db = demoDb();
+/** Quantités et prix unitaires : huit décimales, comme l'API. */
+function round8(value: number): number {
+    return Math.round(value * 1e8) / 1e8;
+}
+
+/**
+ * Rejoue les opérations d'un compte, par date puis dans l'ordre de saisie (la dernière saisie est en tête de liste).
+ * Vendre plus que détenu est refusé, à la date où cela arrive.
+ */
+function replay(operations: readonly InvestmentOperation[]): Map<string, { quantity: number; cost: number }> {
     const totals = new Map<string, { quantity: number; cost: number }>();
-    const ops = db.operations
-        .filter((op) => op.accountPublicId === accountPublicId)
-        .slice()
-        .sort((a, b) => a.operationDate.localeCompare(b.operationDate));
+    const ops = [...operations].reverse().sort((a, b) => a.operationDate.localeCompare(b.operationDate));
     for (const op of ops) {
         const row = totals.get(op.instrument.publicId) ?? { quantity: 0, cost: 0 };
         const quantity = op.quantity ?? 0;
-        const total = op.totalAmount ?? quantity * (op.unitPrice ?? 0);
         if (op.type === 'achat' || op.type === 'depot') {
-            row.quantity += quantity;
-            row.cost += total;
+            row.quantity = round8(row.quantity + quantity);
+            row.cost += quantity * (op.unitPrice ?? 0);
         } else if (op.type === 'vente' || op.type === 'retrait') {
-            const average = row.quantity > 0 ? row.cost / row.quantity : 0;
-            row.quantity -= quantity;
-            row.cost -= average * quantity;
+            if (quantity > row.quantity) {
+                const day = op.operationDate.split('-').reverse().join('.');
+                throw new AppError(`Quantité insuffisante au ${day} : la position passerait en négatif.`, 400);
+            }
+            row.cost -= row.quantity > 0 ? (row.cost / row.quantity) * quantity : 0;
+            row.quantity = round8(row.quantity - quantity);
+            if (!row.quantity) row.cost = 0;
         }
         totals.set(op.instrument.publicId, row);
     }
+    return totals;
+}
+
+/** Enregistre les opérations si aucune position d'un compte n'y passe en négatif. */
+function saveOperations(accountPublicId: string, operations: InvestmentOperation[]): void {
+    replay(operations.filter((op) => op.accountPublicId === accountPublicId));
+    demoDb().operations = operations;
+}
+
+export function positionsFor(accountPublicId: string): PositionsResult {
+    const db = demoDb();
+    const totals = replay(db.operations.filter((op) => op.accountPublicId === accountPublicId));
     const items: Position[] = [];
     for (const [id, row] of totals) {
         if (row.quantity <= 0) continue;
         const instrument = db.instruments.find((item) => item.publicId === id);
         if (!instrument) continue;
-        const averagePrice = round(row.cost / row.quantity);
+        const averagePrice = round8(row.cost / row.quantity);
         const price = instrument.lastPrice ?? averagePrice;
         const marketValue = round(row.quantity * price);
         const costBasis = round(row.cost);
@@ -318,30 +389,26 @@ export function positionsFor(accountPublicId: string): PositionsResult {
             updatedAt: instrument.updatedAt
         });
     }
-    const totalCostBasis = round(items.reduce((sum, item) => sum + item.costBasis, 0));
-    const totalMarketValue = round(items.reduce((sum, item) => sum + item.marketValue, 0));
+    items.sort((a, b) => a.instrument.symbol.localeCompare(b.instrument.symbol));
+    // des francs et des dollars ne s'additionnent pas
+    const mixedCurrencies = new Set(items.map((item) => item.instrument.currency)).size > 1;
+    const total = (field: 'costBasis' | 'marketValue' | 'unrealizedGain') =>
+        mixedCurrencies ? null : round(items.reduce((sum, item) => sum + item[field], 0));
     return {
         items,
         totalCount: items.length,
-        totalCostBasis,
-        totalMarketValue,
-        totalUnrealizedGain: round(totalMarketValue - totalCostBasis),
-        mixedCurrencies: false
+        totalCostBasis: total('costBasis'),
+        totalMarketValue: total('marketValue'),
+        totalUnrealizedGain: total('unrealizedGain'),
+        mixedCurrencies
     };
 }
 
-/** Hypothèques en cours d'un bien, dans sa devise, et cours des autres devises comprises. */
+/** Passifs en cours liés à un bien, dans sa devise, et cours des autres devises comprises. */
 export function mortgageOf(asset: { publicId: string; currency: string }) {
-    const rows = demoDb().liabilities.filter(
-        (item) => item.assetPublicId === asset.publicId && item.type === 'hypotheque' && item.status === 'active'
-    );
+    const rows = demoDb().liabilities.filter((item) => item.assetPublicId === asset.publicId && item.status === 'active');
     const { sum, converted } = demoConvertedTotals(rows, asset.currency, localYmd(new Date()));
     return { remaining: sum(rows, (item) => item.remainingAmount), converted };
-}
-
-export function bucketOf<T>(record: Record<string, T[]>, assetId: string): T[] {
-    record[assetId] ??= [];
-    return record[assetId];
 }
 
 export function newId(): string {
@@ -397,7 +464,7 @@ function counterpartOf(userPublicId: string) {
     };
 }
 
-/** Routes patrimoine : dettes, placements, immobilier. `null` si le chemin n’est pas concerné. */
+/** Routes patrimoine : dettes, placements. `null` si le chemin n’est pas concerné. */
 export function routeWealth(method: string, path: string, query: URLSearchParams, body: unknown): WealthResult {
     const db = demoDb();
     if (path === '/api/liabilities' && method === 'GET') {
@@ -518,21 +585,13 @@ export function routeWealth(method: string, path: string, query: URLSearchParams
     if (operation && method === 'GET') return ok(findOperation(operation.id, operation.operationId));
     if (operation && method === 'PUT') return ok(updateOperation(operation.id, operation.operationId, body));
     if (operation && method === 'DELETE') {
-        db.operations = db.operations.filter((item) => item.publicId !== operation.operationId);
+        saveOperations(
+            operation.id,
+            db.operations.filter((item) => item.publicId !== operation.operationId)
+        );
         return noContent();
     }
 
-    const estate = match(path, '/api/assets/:id/real-estate/:resource');
-    if (estate && method === 'GET')
-        return ok({ items: estateList(estate.id, estate.resource), totalCount: estateList(estate.id, estate.resource).length });
-    if (estate && method === 'POST') return ok(createEstate(estate.id, estate.resource, body));
-    const estateItem = match(path, '/api/assets/:id/real-estate/:resource/:itemId');
-    if (estateItem && method === 'GET') return ok(findEstate(estateItem.id, estateItem.resource, estateItem.itemId));
-    if (estateItem && method === 'PUT') return ok(updateEstate(estateItem.id, estateItem.resource, estateItem.itemId, body));
-    if (estateItem && method === 'DELETE') {
-        removeEstate(estateItem.id, estateItem.resource, estateItem.itemId);
-        return noContent();
-    }
     return null;
 }
 
@@ -546,11 +605,26 @@ function asRecord(body: unknown): Record<string, unknown> {
     return body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
 }
 
+/** Charge qui rembourse le passif : dans sa devise, et liée à lui seul. */
+function linkedExpense(id: unknown, currency: string, liabilityId?: string): string | null {
+    if (!id) return null;
+    const expense = demoDb().recurringExpenses.find((row) => row.publicId === id);
+    if (!expense) notFound('Charge récurrente introuvable.');
+    if (expense.currency !== currency) {
+        throw new AppError(`Cette charge est payée en ${expense.currency} : elle ne peut pas rembourser un passif en ${currency}.`, 400);
+    }
+    if (demoDb().liabilities.some((row) => row.recurringExpensePublicId === id && row.publicId !== liabilityId)) {
+        throw new AppError('Cette charge récurrente est déjà liée à un autre passif.', 400);
+    }
+    return expense.publicId;
+}
+
 function createLiability(body: unknown) {
     const raw = asRecord(body);
     const initial = Number(raw.initialAmount) || 0;
     const remaining = raw.remainingAmount == null ? initial : Number(raw.remainingAmount);
-    const created: Liability = refreshLiability({
+    const currency = (raw.currency as Liability['currency']) ?? 'CHF';
+    const created: DemoLiability = {
         publicId: newId(),
         name: String(raw.name ?? ''),
         type: (raw.type as Liability['type']) ?? 'other',
@@ -561,7 +635,7 @@ function createLiability(body: unknown) {
         remainingAmount: remaining,
         repaidAmount: 0,
         percentRepaid: 0,
-        currency: (raw.currency as Liability['currency']) ?? 'CHF',
+        currency,
         interestRate: (raw.interestRate as number | null) ?? null,
         startDate: (raw.startDate as string | null) ?? null,
         plannedEndDate: (raw.plannedEndDate as string | null) ?? null,
@@ -569,39 +643,43 @@ function createLiability(body: unknown) {
         createdAt: stamp(),
         updatedAt: null,
         residualValue: (raw.residualValue as number | null) ?? null,
-        recurringExpensePublicId: (raw.recurringExpensePublicId as string | null) ?? null,
+        recurringExpensePublicId: linkedExpense(raw.recurringExpensePublicId, currency),
         recurringExpenseName: null,
         amortizationPerDue: (raw.amortizationPerDue as number | null) ?? null,
         isFamily: raw.family === true
-    });
+    };
+    setRemaining(created, remaining);
     demoDb().liabilities.unshift(created);
-    return created;
+    return refreshLiability(created);
 }
 
 function updateLiability(id: string, body: unknown) {
-    const item = findLiability(id);
+    const item: DemoLiability = findLiability(id);
     const raw = asRecord(body);
+    const expenseId = linkedExpense(raw.recurringExpensePublicId, item.currency, id);
+    const remaining = Number(raw.remainingAmount ?? item.remainingAmount);
+    // le restant reçu est celui affiché : inchangé, sa saisie et sa date restent en place
+    const entered = remaining !== item.remainingAmount || expenseId !== item.recurringExpensePublicId;
     item.name = String(raw.name ?? item.name);
     item.type = (raw.type as Liability['type']) ?? item.type;
     item.initialAmount = Number(raw.initialAmount ?? item.initialAmount);
-    item.remainingAmount = Number(raw.remainingAmount ?? item.remainingAmount);
-    item.currency = (raw.currency as Liability['currency']) ?? item.currency;
     item.interestRate = (raw.interestRate as number | null) ?? null;
     item.startDate = (raw.startDate as string | null) ?? null;
     item.plannedEndDate = (raw.plannedEndDate as string | null) ?? null;
     item.lenderTierPublicId = (raw.lenderTierPublicId as string | null) ?? null;
     item.assetPublicId = (raw.assetPublicId as string | null) ?? null;
     item.residualValue = (raw.residualValue as number | null) ?? null;
-    item.recurringExpensePublicId = (raw.recurringExpensePublicId as string | null) ?? null;
+    item.recurringExpensePublicId = expenseId;
     item.amortizationPerDue = (raw.amortizationPerDue as number | null) ?? null;
-    if (raw.status === 'annule') item.status = 'annule';
+    if (entered) setRemaining(item, remaining);
+    item.status = raw.status === 'annule' ? 'annule' : 'active';
     item.updatedAt = stamp();
     return refreshLiability(item);
 }
 
 function setLiabilityRemaining(id: string, body: unknown) {
     const item = findLiability(id);
-    item.remainingAmount = Number(asRecord(body).remainingAmount) || 0;
+    setRemaining(item, Number(asRecord(body).remainingAmount) || 0);
     item.updatedAt = stamp();
     return refreshLiability(item);
 }
@@ -646,11 +724,11 @@ function updateLoan(id: string, body: unknown) {
     item.label = (raw.label as string | null) ?? null;
     item.initialAmount = Number(raw.initialAmount ?? item.initialAmount);
     item.remainingAmount = Number(raw.remainingAmount ?? item.remainingAmount);
-    item.startDate = (raw.startDate as string | null) ?? item.startDate;
+    item.startDate = (raw.startDate as string | null) ?? null;
     item.plannedEndDate = (raw.plannedEndDate as string | null) ?? null;
     item.currency = (raw.currency as PersonalLoan['currency']) ?? item.currency;
-    item.notes = (raw.notes as string | null) ?? item.notes;
-    if (raw.status === 'annule') item.status = 'annule';
+    item.notes = (raw.notes as string | null) || null;
+    item.status = raw.status === 'annule' ? 'annule' : 'active';
     item.updatedAt = stamp();
     return refreshLoan(item);
 }
@@ -855,6 +933,7 @@ function listOperations(accountId: string, query: URLSearchParams) {
         .filter((item) => !type || item.type === type)
         .filter((item) => !from || item.operationDate >= from)
         .filter((item) => !to || item.operationDate <= to)
+        .sort((a, b) => b.operationDate.localeCompare(a.operationDate))
         .map((item) => ({ ...item, instrument: findInstrument(item.instrument.publicId) }));
 }
 
@@ -865,88 +944,43 @@ function findOperation(accountId: string, operationId: string) {
     return item;
 }
 
-function createOperation(accountId: string, body: unknown) {
+/** Champs saisis d'une opération ; sans total saisi, quantité × prix. */
+function operationFields(body: unknown) {
     const raw = asRecord(body);
     const instrument = findInstrument(String(raw.instrumentPublicId ?? ''));
+    const quantity = raw.quantity == null ? null : Number(raw.quantity);
+    const unitPrice = raw.unitPrice == null ? null : Number(raw.unitPrice);
+    return {
+        instrument,
+        type: (raw.type as InvestmentOperation['type']) ?? 'achat',
+        operationDate: String(raw.operationDate ?? todayYmd()),
+        quantity,
+        unitPrice,
+        totalAmount: raw.totalAmount == null ? round((quantity ?? 0) * (unitPrice ?? 0)) : Number(raw.totalAmount),
+        currency: instrument.currency,
+        transactionPublicId: (raw.transactionPublicId as string | null) ?? null,
+        notes: (raw.notes as string | null) || null
+    };
+}
+
+function createOperation(accountId: string, body: unknown) {
     const created: InvestmentOperation = {
         publicId: newId(),
         accountPublicId: accountId,
-        instrument,
-        type: (raw.type as InvestmentOperation['type']) ?? 'achat',
-        operationDate: String(raw.operationDate ?? new Date().toISOString().slice(0, 10)),
-        quantity: raw.quantity == null ? null : Number(raw.quantity),
-        unitPrice: raw.unitPrice == null ? null : Number(raw.unitPrice),
-        totalAmount: raw.totalAmount == null ? null : Number(raw.totalAmount),
-        currency: instrument.currency,
-        transactionPublicId: (raw.transactionPublicId as string | null) ?? null,
-        notes: (raw.notes as string | null) ?? null,
+        ...operationFields(body),
         createdAt: stamp(),
         updatedAt: null
     };
-    demoDb().operations.unshift(created);
+    saveOperations(accountId, [created, ...demoDb().operations]);
     return created;
 }
 
 function updateOperation(accountId: string, operationId: string, body: unknown) {
-    const item = findOperation(accountId, operationId);
-    const raw = asRecord(body);
-    if (raw.instrumentPublicId) item.instrument = findInstrument(String(raw.instrumentPublicId));
-    if (raw.type) item.type = raw.type as InvestmentOperation['type'];
-    if (raw.operationDate) item.operationDate = String(raw.operationDate);
-    if (raw.quantity != null) item.quantity = Number(raw.quantity);
-    if (raw.unitPrice != null) item.unitPrice = Number(raw.unitPrice);
-    if (raw.totalAmount != null) item.totalAmount = Number(raw.totalAmount);
-    item.notes = (raw.notes as string | null) ?? item.notes;
-    item.updatedAt = stamp();
-    return item;
-}
-
-function estateBucket(assetId: string, resource: string): unknown[] {
-    const db = demoDb();
-    if (resource === 'units') return bucketOf(db.realEstateUnits, assetId);
-    if (resource === 'charges') return bucketOf(db.realEstateCharges, assetId);
-    if (resource === 'maintenance') return bucketOf(db.realEstateMaintenance, assetId);
-    return [];
-}
-
-function estateList(assetId: string, resource: string) {
-    return estateBucket(assetId, resource);
-}
-
-function createEstate(assetId: string, resource: string, body: unknown) {
-    const raw = asRecord(body);
-    const bucket = estateBucket(assetId, resource);
-    const created = {
-        ...raw,
-        publicId: newId(),
-        currency: 'CHF',
-        tierName: tierName((raw.tierPublicId as string | null) ?? null),
-        providerTierName: tierName((raw.providerTierPublicId as string | null) ?? null),
-        monthlyEquivalent: raw.periodicity === 'mensuel' ? Number(raw.amount) || 0 : 0,
-        isCurrent: true,
-        isOccupied: false,
-        createdAt: stamp(),
-        updatedAt: null
-    };
-    bucket.unshift(created);
-    return created;
-}
-
-function findEstate(assetId: string, resource: string, itemId: string) {
-    const item = estateBucket(assetId, resource).find((row) => (row as { publicId?: string }).publicId === itemId);
-    if (!item) notFound('Élément introuvable.');
-    return item;
-}
-
-function updateEstate(assetId: string, resource: string, itemId: string, body: unknown) {
-    const current = findEstate(assetId, resource, itemId) as Record<string, unknown>;
-    Object.assign(current, asRecord(body), { updatedAt: stamp(), publicId: itemId });
-    return current;
-}
-
-function removeEstate(assetId: string, resource: string, itemId: string) {
-    const bucket = estateBucket(assetId, resource);
-    const index = bucket.findIndex((row) => (row as { publicId?: string }).publicId === itemId);
-    if (index < 0) notFound('Élément introuvable.');
-    bucket.splice(index, 1);
+    const current = findOperation(accountId, operationId);
+    const updated: InvestmentOperation = { ...current, ...operationFields(body), updatedAt: stamp() };
+    saveOperations(
+        accountId,
+        demoDb().operations.map((row) => (row === current ? updated : row))
+    );
+    return updated;
 }

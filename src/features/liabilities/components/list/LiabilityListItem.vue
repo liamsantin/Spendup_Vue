@@ -13,6 +13,7 @@ import {
     formatPercentRepaid,
     liabilityBarWidth
 } from '@/features/liabilities/format';
+import { useFamilyManagement } from '@/features/family/sharing';
 import type { Liability } from '@/features/liabilities/types';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
@@ -32,6 +33,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
+const { canManage } = useFamilyManagement();
 
 const money = (amount: number) => formatLiabilityAmount(amount, props.liability.currency, locale.value);
 
@@ -82,7 +84,7 @@ function onActivate(event: MouseEvent) {
     >
         <div class="liability-card__head">
             <p class="liability-card__percent">{{ t('liabilitiesPage.list.repaidPercent', { percent: percentText }) }}</p>
-            <div class="liability-card__actions" @click.stop>
+            <div v-if="canManage(liability)" class="liability-card__actions" @click.stop>
                 <AppMenu location="bottom end" :offset="4">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')">

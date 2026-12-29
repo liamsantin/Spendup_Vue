@@ -30,6 +30,8 @@ const fieldId = useId();
 
 const props = defineProps<{
     publicId: string;
+    /** Dossier commun figé ou pas encore accepté : aucune action d'écriture proposée. */
+    readonly?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -198,12 +200,12 @@ watch(() => props.publicId, load);
                 <ul v-if="item.transactions.length" class="tax-pillar3a__list">
                     <li v-for="tx in item.transactions" :key="tx.publicId">
                         {{ tx.label }} · {{ formatDate(tx.date) }} · {{ money(tx.amount) }}
-                        <button type="button" class="su-btn" :disabled="saving" @click="unlink(item, tx.publicId)">
+                        <button v-if="!readonly" type="button" class="su-btn" :disabled="saving" @click="unlink(item, tx.publicId)">
                             {{ t('taxPage.installments.unlink') }}
                         </button>
                     </li>
                 </ul>
-                <div v-if="candidateItems.length && item.status !== 'paid'" class="tax-form__field">
+                <div v-if="!readonly && candidateItems.length && item.status !== 'paid'" class="tax-form__field">
                     <AppSelectField
                         v-model="picked[item.publicId]"
                         :items="candidateItems"
@@ -218,7 +220,7 @@ watch(() => props.publicId, load);
                     </button>
                 </div>
                 <p
-                    v-if="proposals[item.publicId] && picked[item.publicId] === proposals[item.publicId]"
+                    v-if="!readonly && proposals[item.publicId] && picked[item.publicId] === proposals[item.publicId]"
                     class="tax-fiche__detail"
                     data-test="tax-installment-proposed"
                 >
@@ -227,7 +229,7 @@ watch(() => props.publicId, load);
             </div>
             <p class="tax-fiche__amount">{{ money(item.paidAmount) }} / {{ money(item.amount) }}</p>
             <button
-                v-if="item.status !== 'paid' && !item.transactions.length"
+                v-if="!readonly && item.status !== 'paid' && !item.transactions.length"
                 type="button"
                 class="su-btn"
                 :disabled="saving"
@@ -236,7 +238,7 @@ watch(() => props.publicId, load);
                 {{ t('taxPage.installments.markPaid') }}
             </button>
             <button
-                v-else-if="!item.transactions.length && item.paidAmount > 0"
+                v-else-if="!readonly && !item.transactions.length && item.paidAmount > 0"
                 type="button"
                 class="su-btn"
                 :disabled="saving"
@@ -244,10 +246,12 @@ watch(() => props.publicId, load);
             >
                 {{ t('taxPage.installments.clearPaid') }}
             </button>
-            <button type="button" class="su-btn" :disabled="saving" @click="remove(item)">{{ t('taxPage.installments.remove') }}</button>
+            <button v-if="!readonly" type="button" class="su-btn" :disabled="saving" @click="remove(item)">
+                {{ t('taxPage.installments.remove') }}
+            </button>
         </article>
 
-        <form class="tax-form" @submit.prevent="add">
+        <form v-if="!readonly" class="tax-form" @submit.prevent="add">
             <div class="tax-form__row">
                 <label :for="`${fieldId}-competence-label`" class="tax-form__label">{{ t('taxPage.installments.competenceLabel') }}</label>
                 <div class="tax-form__field">

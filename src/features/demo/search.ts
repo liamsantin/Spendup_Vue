@@ -48,7 +48,8 @@ function rowsOf(type: SearchType): Row[] {
                     publicId: account.publicId,
                     title: account.name,
                     subtitle: account.institutionName,
-                    amount: account.currentBalance,
+                    // le solde ne sort pas dans la recherche, comme dans l'API
+                    amount: null,
                     currency: account.currency
                 },
                 text: join(account.name, account.institutionName)

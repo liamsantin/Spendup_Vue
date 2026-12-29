@@ -30,7 +30,7 @@ test('Ctrl+K retrouve une transaction et ouvre sa fenêtre, au clavier', async (
     while ((await first.getAttribute('aria-selected')) !== 'true') await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
 
-    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Modifier la transaction' })).toBeVisible();
     await expect(page).toHaveURL(/\/transactions$/);
 });
 

@@ -83,13 +83,17 @@ const liveAsset = computed(() => {
     return store.findByPublicId(id) ?? editAsset.value;
 });
 
-/* ── épargne adossée : comptes actifs dont l’utilisateur est propriétaire ── */
+/* ── épargne adossée : ses propres comptes actifs, ou ceux du foyer qu’on peut modifier pour un bien du foyer ── */
 
 const linkableAccounts = computed(() =>
-    accountsStore.accounts.filter(
-        (item) =>
-            item.isOwned && item.isActive && item.myRole === 'owner' && (form.family ? item.isFamily === true : item.isFamily !== true)
-    )
+    accountsStore.accounts.filter((item) => {
+        if (!item.isActive) return false;
+        // devise figée à la création : seul un compte de cette devise peut encore être lié
+        if (liveAsset.value && item.currency !== liveAsset.value.currency) return false;
+        return form.family
+            ? item.isFamily === true && item.myRole !== 'viewer'
+            : item.isFamily !== true && item.isOwned && item.myRole === 'owner';
+    })
 );
 
 function setFamilyShared(value: boolean) {
@@ -120,15 +124,25 @@ const accountItems = computed(() => {
 /** Valeur masquée : épargne liée à un compte (la valeur saisie serait ignorée par l’API). */
 const valueFromAccount = computed(() => form.type === 'compteEpargne' && !!form.savingsAccount.accountPublicId.trim());
 
+/** Devise du compte lié à la création : l’épargne la prend, comme son solde. */
+const accountCurrency = computed(() => {
+    if (isEdit.value || !valueFromAccount.value) return null;
+    const currency = accountsStore.accounts.find((item) => item.publicId === form.savingsAccount.accountPublicId)?.currency;
+    return isAssetCurrency(currency) ? currency : null;
+});
+watch(accountCurrency, (currency) => {
+    if (currency) form.currency = currency;
+});
+
 /* ── en-tête et onglets ── */
 
 const typeLocked = computed(() => isEdit.value || !!props.lockedType);
 
-const currencyHint = computed(() =>
-    isEdit.value
-        ? t('assetsPage.form.currencyLockedHint')
-        : t('assetsPage.form.currencyDefaultHint', { currency: settings.current.defaultCurrency })
-);
+const currencyHint = computed(() => {
+    if (isEdit.value) return t('assetsPage.form.currencyLockedHint');
+    if (accountCurrency.value) return t('assetsPage.form.currencyFromAccountHint');
+    return t('assetsPage.form.currencyDefaultHint', { currency: settings.current.defaultCurrency });
+});
 
 const modalTitle = computed(() =>
     isEdit.value ? liveAsset.value?.name || t('assetsPage.form.editTitle') : t('assetsPage.form.createTitle')
@@ -326,6 +340,7 @@ async function onSave() {
             :form="form"
             :is-edit="isEdit"
             :type-locked="typeLocked"
+            :currency-locked="!!accountCurrency"
             :allow-real-estate="lockedType === 'immobilier'"
             :value-from-account="valueFromAccount"
             :account-items="accountItems"

@@ -184,6 +184,10 @@ const sourceAccountId = computed(() => form.accountPublicId || form.counterparty
 const sourceAccount = computed(() => accountsStore.accounts.find((a) => a.publicId === sourceAccountId.value) ?? null);
 /** Compte commun : l'opération ne prend que les catégories et tiers du foyer. */
 const familyOnly = computed(() => sourceAccount.value?.isFamily === true);
+/** Un des deux comptes est commun : les membres du foyer ouvrent les pièces de l'opération, elles partent en clair. */
+const householdFiles = computed(
+    () => familyOnly.value || accountsStore.accounts.some((a) => a.publicId === form.counterpartyAccountPublicId && a.isFamily === true)
+);
 
 const counterpartyItems = computed(() => {
     if (isEdit.value && editTransaction.value) {
@@ -582,11 +586,13 @@ function syncRecurrenceSelection() {
         return;
     }
     if (!form.recurrencePublicId) return;
-    // contrôle sur les modèles du compte, pas sur `recurrenceItems` qui garde toujours la valeur choisie en repli
-    // (pour l'afficher) : sinon une récurrence du compte A restait liée après le passage au compte B
-    if (!recurrenceTemplatesForForm().some((item) => item.publicId === form.recurrencePublicId)) {
-        form.recurrencePublicId = '';
-    }
+    // une récurrence du compte A ne reste pas liée après le passage au compte B ; pas encore chargée, elle est gardée
+    // (« Ajouter » depuis sa fiche) et l'API contrôle son compte
+    const kind = form.type === 'revenu' ? 'income' : 'expense';
+    const template =
+        (kind === 'income' ? recurringStore.incomes : recurringStore.expenses).find((item) => item.publicId === form.recurrencePublicId) ??
+        recurringStore.getDetail(kind, form.recurrencePublicId);
+    if (template && template.accountPublicId !== form.accountPublicId) form.recurrencePublicId = '';
 }
 
 function syncSavingsGoalSelection() {
@@ -768,7 +774,7 @@ async function onUploadAttachment(picked: File) {
     }
     uploadingFile.value = true;
     try {
-        const uploaded = await filesStore.uploadFile(file);
+        const uploaded = await filesStore.uploadFile(file, undefined, { household: householdFiles.value });
         if (isEdit.value && editTransaction.value) {
             const updated = await store.attachTransactionFile(editTransaction.value.publicId, uploaded.publicId);
             editTransaction.value = updated;
@@ -1156,6 +1162,7 @@ function onOpenAttachment(file: TransactionFile) {
                     :files="attachedFiles"
                     :library="filesStore.items"
                     :can-edit="canEditFiles"
+                    :household="householdFiles"
                     :uploading="uploadingFile"
                     :acting="store.acting"
                     @upload="onUploadAttachment"

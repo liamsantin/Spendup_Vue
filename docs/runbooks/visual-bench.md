@@ -137,6 +137,12 @@ npm run test:visual
   aides « ? » du glossaire, l'accueil guidé et l'import de données. Chaque écart regardé, tous voulus. Puis 16 parcours
   refaits le même jour : bloc « Commun au foyer » des formulaires de tiers et de règle, texte du résumé dans les réglages
   du calendrier.
+- Toute l'app relue, le 2026-12-28 : 60 parcours refaits (données de la démo : échéances payées, synthèse d'un bien,
+  placements triés, patrimoine ; compte figé d'une récurrence déjà réglée). La démo n'a plus d'échéance en retard : le
+  parcours « Lier » délie d'abord une opération. L'aide des revenus (impôts) bouge parfois d'un pixel, 2 passages sur 8
+  à 1280 px et 3 sur 6 à 320 px, sans changement de l'app : relancer ce test, ne pas refaire sa référence.
+- Menu fermé sous 768 px (bug n° 230), le 2026-12-28 : le bloc `dialog "Menu"` est retiré des 1 281 instantanés ARIA où le menu est
+  fermé, sans repasser par Playwright ; les 11 où il est ouvert le gardent. Aucune image ne change.
 - Références refaites avec `missing` : rien n'échoue, même un audit axe qui se dégrade. Relire `git diff` sur les
   `*-axe.json` et les `.aria.yml` avant de committer (une cible trop petite trouvée ainsi le 2026-12-26).
 - Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc

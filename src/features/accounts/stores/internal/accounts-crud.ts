@@ -216,12 +216,13 @@ export function createAccountsCrud(state: AccountsState) {
 
     /**
      * Coffre ouvert et champs du socle saisis : le client choisit le `publicId`, chiffre avec cet AAD et
-     * envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Sinon, POST en clair.
+     * envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Sinon, ou pour un compte du
+     * foyer que chaque membre doit pouvoir lire, POST en clair.
      * @param payload Payload de création en clair.
      * @returns Le compte créé, champs déchiffrés.
      */
     async function createAccountWithVault(payload: CreateAccountPayload): Promise<Account> {
-        if (!hasSensitiveCreateFields(payload) || !(await isVaultActiveForWrites())) {
+        if (payload.family || !hasSensitiveCreateFields(payload) || !(await isVaultActiveForWrites())) {
             return prepareAccount(await accountsApi.create(payload));
         }
         const created = await withFreshPublicId(async (publicId) => {
@@ -244,8 +245,8 @@ export function createAccountsCrud(state: AccountsState) {
             const local = requireLocalAccount(accounts.value, selectedAccount.value, publicId);
             assertAccountAllowed(canEditAccount(local));
             const sanitized = sanitizeUpdateAccountPayload(local, payload);
-            // Un editor n’a pas la clé du propriétaire : il écrit en clair, comme avant.
-            const body = local.isOwned ? await encryptAccountPayload(publicId, sanitized) : sanitized;
+            // Un editor n’a pas la clé du propriétaire, et un compte du foyer se lit à plusieurs : en clair.
+            const body = local.isOwned && !local.isFamily ? await encryptAccountPayload(publicId, sanitized) : sanitized;
             const account = await prepareAccount(await accountsApi.update(publicId, body));
             upsertAccount(account);
             bumpDetailData(publicId);

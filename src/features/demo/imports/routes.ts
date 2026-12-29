@@ -1062,16 +1062,16 @@ function applyBulk(
 // --- Aperçu, validation, annulation ------------------------------------------------------------
 
 /** Solde de clôture d'un CSV : dernière opération datée ; un export du plus récent au plus ancien met la plus récente en haut. */
-function lastLineBalance(job: DemoImportJob): number | null {
+function lastLineBalance(job: DemoImportJob): { balance: number; date: string } | null {
     const withBalance = job.lines.filter((line) => line.balance != null && line.operationDate).sort((a, b) => a.lineNumber - b.lineNumber);
     if (!withBalance.length) return null;
     const newestFirst = (withBalance[0].operationDate as string) > (withBalance.at(-1)?.operationDate as string);
     const lastDate = withBalance
         .map((line) => line.operationDate as string)
         .sort()
-        .at(-1);
+        .at(-1) as string;
     const sameDay = withBalance.filter((line) => line.operationDate === lastDate);
-    return (newestFirst ? sameDay[0] : sameDay.at(-1))?.balance ?? null;
+    return { balance: (newestFirst ? sameDay[0] : sameDay.at(-1))?.balance as number, date: lastDate };
 }
 
 function preview(job: DemoImportJob): ImportPreview {
@@ -1089,22 +1089,21 @@ function preview(job: DemoImportJob): ImportPreview {
     const before = account.currentBalance;
     const after = before == null ? null : roundCents(before + totalCredit - totalDebit);
 
-    // Un relevé camt date son solde de clôture : la comparaison se fait ce jour-là, pas avec le solde d'aujourd'hui.
+    // Solde de clôture daté par le relevé camt, sinon par la dernière opération : la comparaison se fait ce jour-là, pas avec
+    // le solde d'aujourd'hui.
     const { closingBalance = null, closingDate = null } = job.import.analysis.statement ?? {};
-    const dated = closingBalance != null && closingDate != null;
-    const bankClosing = dated ? closingBalance : lastLineBalance(job);
+    const closing = closingBalance != null && closingDate != null ? { balance: closingBalance, date: closingDate } : lastLineBalance(job);
     const atClosing =
-        dated && before != null
+        closing && before != null
             ? toCreate
-                  .filter((line) => line.operationDate && line.operationDate <= closingDate)
-                  .reduce((sum, line) => roundCents(sum + (line.amount ?? 0)), balanceAt(demoDb(), account, closingDate))
+                  .filter((line) => line.operationDate && line.operationDate <= closing.date)
+                  .reduce((sum, line) => roundCents(sum + (line.amount ?? 0)), balanceAt(demoDb(), account, closing.date))
             : null;
 
     let balanceDifference: number | null = null;
     let balanceCheck: ImportPreview['balanceCheck'] = 'unavailable';
-    const compared = dated ? atClosing : after;
-    if (bankClosing != null && compared != null) {
-        balanceDifference = roundCents(bankClosing - compared);
+    if (closing && atClosing != null) {
+        balanceDifference = roundCents(closing.balance - atClosing);
         balanceCheck = balanceDifference === 0 ? 'match' : 'mismatch';
     }
 
@@ -1117,10 +1116,10 @@ function preview(job: DemoImportJob): ImportPreview {
         periodTo: dates.at(-1) ?? null,
         balanceBefore: before,
         balanceAfter: after,
-        bankClosingBalance: bankClosing,
+        bankClosingBalance: closing?.balance ?? null,
         balanceCheck,
         balanceDifference,
-        bankClosingDate: dated ? closingDate : null,
+        bankClosingDate: closing?.date ?? null,
         balanceAtClosing: atClosing
     };
 }

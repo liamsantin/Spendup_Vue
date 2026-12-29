@@ -47,6 +47,7 @@ import TaxSalaryCertificateRead from '@/features/tax/components/TaxSalaryCertifi
 import TaxAttestationRead from '@/features/tax/components/TaxAttestationRead.vue';
 import { ATTESTATION_TARGETS } from '@/features/tax/attestation';
 import TaxReadProposals from '@/features/tax/components/TaxReadProposals.vue';
+import TransactionFilePreviewModal from '@/features/transactions/components/modals/TransactionFilePreviewModal.vue';
 import TaxReturnCard from '@/features/tax/components/TaxReturnCard.vue';
 import TaxSubtotals from '@/features/tax/components/TaxSubtotals.vue';
 import TaxSuggestionList from '@/features/tax/components/TaxSuggestionList.vue';
@@ -63,7 +64,7 @@ import type { ReadLine, TotalCheck } from '@/features/tax/reader/types';
 import { buildTaxGroups, type TaxGroup } from '@/features/tax/steps';
 import { formatTaxDate, parseTaxAmount } from '@/features/tax/format';
 import { dismissGuided, isGuidedDismissed } from '@/features/tax/guided-totals';
-import { isAwaitingJoint, isJointFrozen } from '@/features/tax/joint';
+import { canRemoveJoint, isAwaitingJoint, isJointFrozen, isJointReadonly } from '@/features/tax/joint';
 import { TAX_BASE, taxDetailPath, taxPublicIdFromPath } from '@/features/tax/paths';
 import type {
     TaxCompetence,
@@ -297,11 +298,6 @@ const ficheKinds = computed((): TaxEntryKind[] => {
     return [];
 });
 
-function parseFicheAmount(raw: string): number | null {
-    const value = parseTaxAmount(raw);
-    return value === null || Number.isNaN(value) ? null : value;
-}
-
 const validateLabel = computed(() => {
     const id = step.value;
     const key = `taxPage.validate.${id}`;
@@ -454,7 +450,7 @@ async function createReturn(payload: TaxCreatePayload) {
         const hasIdentity = !payload.joint && (Object.values(payload.person1).some(Boolean) || payload.couple);
         if (hasIdentity) {
             const base = created.declaration;
-            await taxApi.update(base.publicId, {
+            await taxApi.update(base, {
                 canton: base.canton,
                 couple: payload.couple,
                 status: base.status,
@@ -483,6 +479,10 @@ const awaitingJoint = computed(
 const detailAwaiting = computed(() =>
     declaration.value ? isAwaitingJoint(declaration.value.joint, declaration.value.partnerPublicId, myPublicId.value) : false
 );
+/** Dossier commun figé, ou en attente de ma réponse : lecture seule. */
+const readOnly = computed(() => isJointReadonly(declaration.value?.joint, declaration.value?.partnerPublicId, myPublicId.value));
+const editable = computed(() => !!declaration.value && !declaration.value.locked && !readOnly.value);
+const removable = computed(() => canRemoveJoint(declaration.value?.joint, declaration.value?.partnerPublicId, myPublicId.value));
 const detailJointNote = computed(() => {
     const joint = declaration.value?.joint;
     if (!joint || detailAwaiting.value) return '';
@@ -539,7 +539,7 @@ async function saveHeader(submissionDate?: string): Promise<boolean> {
     saving.value = true;
     error.value = '';
     try {
-        const detail = await taxApi.update(current.publicId, {
+        const detail = await taxApi.update(current, {
             canton: header.value.canton,
             couple: header.value.couple,
             status: header.value.status,
@@ -877,7 +877,7 @@ async function onAttachUpload(picked: File) {
     attaching.value = true;
     error.value = '';
     try {
-        const uploaded = await filesStore.uploadFile(file);
+        const uploaded = await filesStore.uploadFile(file, undefined, { household: Boolean(declaration.value?.joint) });
         await attachFile(uploaded.publicId);
     } catch (e) {
         const message = getErrorMessage(AppError.fromUnknown(e));
@@ -898,6 +898,15 @@ async function onAttachMany(files: FileDto[]) {
     } finally {
         saving.value = false;
     }
+}
+
+/** Pièce ouverte dans le lecteur : d'une ligne, ou d'un document de l'administration. */
+const previewFile = ref<{ publicId: string; nameOriginal: string } | null>(null);
+const previewOpen = ref(false);
+
+function openDocument(document: { filePublicId: string; fileName: string }) {
+    previewFile.value = { publicId: document.filePublicId, nameOriginal: document.fileName };
+    previewOpen.value = true;
 }
 
 async function detachDocument(documentPublicId: string) {
@@ -944,8 +953,8 @@ async function addFiche(kind: TaxEntryKind, draft: TaxFicheDraft): Promise<boole
             person: person.value,
             title: draft.title,
             detail: draft.detail.trim() || null,
-            amount: parseFicheAmount(draft.amount),
-            secondaryAmount: parseFicheAmount(draft.secondary)
+            amount: parseTaxAmount(draft.amount),
+            secondaryAmount: parseTaxAmount(draft.secondary)
         });
         apply(detail);
         return true;
@@ -1062,6 +1071,9 @@ const nextYearOpen = computed({
 
 /** L'année suivante s'ouvre au plus tard l'année civile qui la précède. */
 const canCreateNextYear = (year: number) => year + 1 <= new Date().getFullYear() + 1;
+
+/** Un dossier commun ne se recopie pas : l'année suivante se rouvre à deux. */
+const canOpenNextYear = computed(() => !!declaration.value && !declaration.value.joint && canCreateNextYear(declaration.value.year));
 
 function askNextYear(target: { publicId: string; year: number }) {
     if (saving.value) return;
@@ -1181,7 +1193,7 @@ async function setReturnStatus(item: { publicId: string }, status: TaxStatus, su
     error.value = '';
     try {
         const detail = await taxApi.get(item.publicId);
-        await taxApi.update(item.publicId, {
+        await taxApi.update(detail, {
             canton: detail.canton,
             couple: detail.couple,
             status,
@@ -1240,7 +1252,7 @@ const guidedTick = ref(0);
 const showGuided = computed(() => {
     const current = declaration.value;
     void guidedTick.value;
-    if (!current || current.locked || filledCount.value > 0 || readItems.value.length) return false;
+    if (!current || !editable.value || filledCount.value > 0 || readItems.value.length) return false;
     return !isGuidedDismissed(current.publicId);
 });
 const guidedUnreadImport = computed(() => Boolean(declaration.value && isImportedReturn(declaration.value.publicId) && !readReport.value));
@@ -1391,6 +1403,8 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                 :key="item.publicId"
                 :item="item"
                 :saving="saving"
+                :readonly="isJointReadonly(item.joint, item.partnerPublicId, myPublicId)"
+                :removable="canRemoveJoint(item.joint, item.partnerPublicId, myPublicId)"
                 @open="openReturn(item.publicId)"
                 @export="askExport(item)"
                 @next="askNextYear(item)"
@@ -1436,7 +1450,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                 {{ t('taxPage.back') }}
             </button>
             <button
-                v-if="!declaration.locked"
+                v-if="editable"
                 type="button"
                 class="su-btn su-btn--ink"
                 :disabled="saving"
@@ -1446,7 +1460,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                 {{ t('taxPage.actions.file') }}
             </button>
             <button
-                v-else-if="!ASSESSED_STATUSES.includes(declaration.status)"
+                v-else-if="!readOnly && !ASSESSED_STATUSES.includes(declaration.status)"
                 type="button"
                 class="su-btn"
                 :disabled="saving"
@@ -1459,7 +1473,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                 <DownloadIcon :size="18" stroke-width="1.6" />
                 {{ t('taxPage.actions.export') }}
             </button>
-            <AppMenu location="bottom end" :offset="4">
+            <AppMenu v-if="removable || canOpenNextYear" location="bottom end" :offset="4">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-btn" :disabled="saving" :aria-label="t('common.more')">
                         <DotsIcon :size="18" stroke-width="1.75" />
@@ -1467,7 +1481,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                 </template>
                 <AppSheet class="su-menu tax-actions-menu">
                     <button
-                        v-if="canCreateNextYear(declaration.year)"
+                        v-if="canOpenNextYear"
                         type="button"
                         class="su-menu-item"
                         :disabled="saving"
@@ -1476,8 +1490,9 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                         <span class="su-menu-item__icon"><ArrowRightIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('taxPage.actions.nextYear', { year: declaration.year + 1 }) }}</span>
                     </button>
-                    <div v-if="canCreateNextYear(declaration.year)" class="tax-actions-menu__sep" role="separator" />
+                    <div v-if="removable && canOpenNextYear" class="tax-actions-menu__sep" role="separator" />
                     <button
+                        v-if="removable"
                         type="button"
                         class="su-menu-item tax-actions-menu__delete"
                         :disabled="saving"
@@ -1523,6 +1538,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
             :canton-items="cantonItems"
             :status-items="statusItems"
             :canton-locked="filledCount > 0"
+            :readonly="readOnly"
             @submit="validateCurrentStep"
         />
 
@@ -1577,7 +1593,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         </p>
 
         <TaxReadProposals
-            v-if="stepRead.length && !declaration.locked"
+            v-if="stepRead.length && editable"
             :items="stepRead"
             :saving="saving"
             :can-show="Boolean(readFile)"
@@ -1587,7 +1603,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         />
 
         <TaxSalaryCertificateRead
-            v-if="!declaration.locked && currentGroup?.lines.some((line) => line.code === 'income.employed')"
+            v-if="editable && currentGroup?.lines.some((line) => line.code === 'income.employed')"
             :person="person === '2' ? '2' : '1'"
             :lines="declaration.sections.flatMap((section) => section.lines)"
             :year="declaration.year"
@@ -1596,7 +1612,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         />
 
         <TaxAttestationRead
-            v-if="!declaration.locked && currentGroup?.lines.some((line) => attestationCodes.has(line.code))"
+            v-if="editable && currentGroup?.lines.some((line) => attestationCodes.has(line.code))"
             :person="person === '2' ? '2' : '1'"
             :lines="declaration.sections.flatMap((section) => section.lines)"
             :year="declaration.year"
@@ -1615,7 +1631,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         <TaxMedicalSection v-if="medical && currentGroup?.lines.some((line) => line.code === 'deduction.healthGross')" :data="medical" />
 
         <TaxSuggestionList
-            v-if="stepSuggestions.length && !declaration.locked"
+            v-if="stepSuggestions.length && editable"
             :items="stepSuggestions"
             :saving="saving"
             @accept="acceptSuggestion"
@@ -1626,30 +1642,39 @@ async function submitCorrection(payload: TaxCorrectPayload) {
             v-if="step === PIECES"
             :items="declaration.checklist"
             :saving="saving"
+            :readonly="readOnly"
             @toggle="toggleChecklist"
             @generate="generateChecklist"
         />
 
-        <TaxInstallmentsSection v-if="step === PAYMENTS" :public-id="declaration.publicId" @changed="loadReminders(declaration.publicId)" />
+        <TaxInstallmentsSection
+            v-if="step === PAYMENTS"
+            :public-id="declaration.publicId"
+            :readonly="readOnly"
+            @changed="loadReminders(declaration.publicId)"
+        />
 
         <TaxAssessmentsSection
             v-if="step === PAYMENTS"
             :public-id="declaration.publicId"
             :filed="declaration.locked"
+            :readonly="readOnly"
             :year="declaration.year"
             :lines="paymentLines"
+            :joint="Boolean(declaration.joint)"
             @changed="reloadDeclaration"
+            @open="openDocument"
         />
 
         <TaxRemindersSection
-            v-if="preparationReminders.length && (step === SITUATION || step === PIECES) && !declaration.locked"
+            v-if="preparationReminders.length && (step === SITUATION || step === PIECES) && editable"
             :items="preparationReminders"
         />
 
         <TaxRemindersSection v-if="deadlineReminders.length && step === PAYMENTS" :items="deadlineReminders" />
 
         <TaxDocumentCandidates
-            v-if="stepDocumentCandidates.length && !declaration.locked"
+            v-if="stepDocumentCandidates.length && editable"
             :items="stepDocumentCandidates"
             :saving="saving"
             @file="fileCandidate"
@@ -1666,6 +1691,9 @@ async function submitCorrection(payload: TaxCorrectPayload) {
             :library="filesStore.items"
             :uploading="attaching"
             :saving="saving"
+            :readonly="readOnly"
+            :joint="Boolean(declaration.joint)"
+            @open="openDocument"
             @detach="detachDocument"
             @upload="onAttachUpload"
             @pick-many="onAttachMany"
@@ -1679,6 +1707,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
             :person="person"
             :saving="saving"
             :can-report="!declaration.locked"
+            :readonly="readOnly"
             :add="addFiche"
             @remove="removeFiche"
             @report="reportFiches"
@@ -1696,6 +1725,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                 :previous="previousFor(line)"
                 :saving="saving"
                 :locked="declaration.locked"
+                :readonly="readOnly"
                 :corrections="correctionsFor(line)"
                 @draft="(competence, value) => setDraft(line, competence, value)"
                 @commit="(competence) => commitAmount(line, competence, shownAmount(line, competence))"
@@ -1705,7 +1735,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         </section>
 
         <div class="tax-step-foot">
-            <button type="button" class="su-btn su-btn--ink" :disabled="saving" @click="validateCurrentStep">
+            <button v-if="!readOnly" type="button" class="su-btn su-btn--ink" :disabled="saving" @click="validateCurrentStep">
                 {{ validateLabel }}
             </button>
             <p v-if="isStepDone(step)" class="tax-step-foot__done">
@@ -1716,6 +1746,8 @@ async function submitCorrection(payload: TaxCorrectPayload) {
     </AppPageShell>
 
     <TaxExportModal v-model="exportOpen" :saving="saving" :year="exportTarget?.year ?? 0" @choose="chooseExport" />
+
+    <TransactionFilePreviewModal v-model="previewOpen" :file="previewFile" />
 
     <DocumentZoneModal v-model="zoneOpen" :file-public-id="readFile" :boxes="zoneItem?.boxes ?? []" :title="zoneItem?.label ?? ''" />
 

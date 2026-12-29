@@ -19,9 +19,16 @@ import TransactionFormModal from '@/features/transactions/components/modals/Tran
 import { transactionsApi } from '@/features/transactions/api';
 import type { Transaction } from '@/features/transactions/types';
 
-const props = defineProps<{
-    assetPublicId: string;
-}>();
+const props = withDefaults(
+    defineProps<{
+        assetPublicId: string;
+        /** Faux : les pièces de l’actif se lisent, sans ajout ni retrait. */
+        canEdit?: boolean;
+        /** Bien du foyer : ses pièces partent en clair. */
+        household?: boolean;
+    }>(),
+    { canEdit: true, household: false }
+);
 
 /** Plafond de l’API (`AttachmentParent.MaxFilesPerAsset`). */
 const ASSET_FILES_MAX = 50;
@@ -79,7 +86,7 @@ watch(() => props.assetPublicId, loadTransactions, { immediate: true });
 </script>
 
 <template>
-    <EntityAttachmentsPanel :source="source" :title="t('assetsPage.detail.attachments.onAsset')">
+    <EntityAttachmentsPanel :source="source" :title="t('assetsPage.detail.attachments.onAsset')" :can-edit="canEdit" :household="household">
         <template #default="{ openFile }">
             <section class="entity-attachments__block">
                 <h2 class="entity-attachments__title">{{ t('assetsPage.detail.attachments.onTransactions') }}</h2>

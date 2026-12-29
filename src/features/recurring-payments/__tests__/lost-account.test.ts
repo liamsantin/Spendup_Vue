@@ -4,8 +4,8 @@ import { createTestPinia } from '@/test/pinia';
 import type { Account } from '@/features/accounts/types';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import RecurringTemplateFormModal from '@/features/recurring-payments/components/modals/RecurringTemplateFormModal.vue';
-import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
-import type { RecurringDue, RecurringExpense } from '@/features/recurring-payments/types';
+import { recurringExpensesApi } from '@/features/recurring-payments/api';
+import type { RecurringDueList, RecurringExpense } from '@/features/recurring-payments/types';
 
 vi.mock('vue-i18n', async (importOriginal) => ({
     ...(await importOriginal<typeof import('vue-i18n')>()),
@@ -35,9 +35,9 @@ async function locks(accountPublicId: string, targetAccountPublicId: string | nu
         files: [],
         upcomingDues: []
     } as unknown as RecurringExpense;
-    vi.spyOn(useRecurringPaymentsStore(), 'loadDues').mockResolvedValue([
-        { publicId: 'DUE', status: 'payee', transactionPublicId: 'TX' } as RecurringDue
-    ]);
+    vi.spyOn(recurringExpensesApi, 'listDues').mockResolvedValue({
+        items: [{ publicId: 'DUE', status: 'payee', transactionPublicId: 'TX' }]
+    } as RecurringDueList);
     const wrapper = shallowMount(RecurringTemplateFormModal, { props: { modelValue: false, template } });
     await wrapper.setProps({ modelValue: true });
     await flushPromises();

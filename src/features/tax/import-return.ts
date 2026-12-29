@@ -70,7 +70,7 @@ export async function importTaxPdf({ file, year, canton, name, t, locale }: Impo
                 // Des montants pour la personne 2 : le couple doit être ouvert pour pouvoir les accepter.
                 if (report.suggestions.some((item) => item.person === '2')) {
                     const base = created.declaration;
-                    await taxApi.update(createdId, {
+                    await taxApi.update(base, {
                         canton: base.canton,
                         couple: true,
                         status: base.status,

@@ -29,11 +29,15 @@ GET liste (`isActive`, `accountPublicId`, `from`/`to` sur **`nextDueDate`**) · 
 
 Même CRUD + dues/confirm/skip/**link**. **Pas** de `/files`. Skip → `annule`. Confirm → TX `type: "revenu"`, due `encaisse`. Link → rattache une TX manuelle existante (pas de nouvelle TX).
 
+`GET /{id}/dues` : `order=desc` lit la plus récente d’abord (défaut croissant). La fiche charge ainsi ses échéances, à venir comprises, puis « Charger plus » (`loadMoreDues`) ajoute les plus anciennes ; une échéance encore ouverte de `upcomingDues` reste affichée et liable même hors des pages chargées.
+
 **Piège liste** : `GET` liste ne remplit **pas** `upcomingDues`. Calendrier : fetch les deux listes puis `/{id}/dues?from=&to=` si besoin de toutes les occurrences.
 
 ### Link due (V1+)
 
 `POST …/dues/{duePublicId}/link` body `{ transactionPublicId }`. Due **ouverte**, TX **manuelle** du bon type sur le **même compte**, pas déjà liée. Effet : due `payee`/`encaisse`, TX `source: "recurrence"`, `actualAmount` / date = TX.
+
+Une transaction se lie aussi depuis son formulaire (`recurringExpensePublicId` / `recurringIncomePublicId`, voir `features/transactions/contract.md`). Après un ajout, une modification ou un « Délier » dans l’onglet Transactions, `LinkedTransactionsPanel` émet `changed` et la fiche recharge son détail et ses échéances. Le sélecteur « Lier » lit sa propre liste, jamais celle du store.
 
 ### Suggestions `/api/recurring-suggestions`
 
@@ -66,6 +70,7 @@ Confirmable : prévu / généré-pending / retard. Retard recalculé à la lectu
 - Soft-delete template : dues non payées + PDF template disparaissent ; TX déjà créées restent.
 - Delete TX née d’une due : la due **revient** prévue/retard → UI ne doit pas rester « payée » orpheline.
 - Compte figé après 1re due payée/encaissée : changer `accountPublicId` → 400. Exception : une récurrence dont le compte n’est plus visible (mis en commun sans elle, partage d’un ami terminé) reste modifiable et supprimable (`canEditRecurring`), et le formulaire laisse choisir un autre compte, dans la même devise.
+- Totaux (par nature, par mois, par an, par jour) : montant de la prochaine échéance (`recurringCurrentAmount`), converti au cours du jour dans une seule devise (`useRecurringTotals`) ; sans cours connu, le montant est écrit à côté du total.
 - Compte archivé : lecture OK ; create/update cible et confirm → 400.
 - Confirmer à une date d’une période pointée et verrouillée → `409 PERIOD_LOCKED` : `RecurringDueConfirmModal` demande (`usePeriodUnlock`), puis renvoie la même échéance avec `unlockPeriod: true`. Voir `features/accounts/contract.md`.
 - PUT : envoyer **tout** l’état (y compris `isActive`). Omettre `isActive` n’est pas un no-op côté API.

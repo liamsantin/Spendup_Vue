@@ -15,10 +15,15 @@ import RealEstateMaintenanceFormModal from '@/features/real-estate/components/mo
 import RealEstatePanelFrame from '@/features/real-estate/components/panels/RealEstatePanelFrame.vue';
 import RealEstateRowMenu from '@/features/real-estate/components/panels/RealEstateRowMenu.vue';
 
-const props = defineProps<{
-    assetPublicId: string;
-    currency: string;
-}>();
+const props = withDefaults(
+    defineProps<{
+        assetPublicId: string;
+        currency: string;
+        /** Faux : lecture seule (bien du foyer, simple membre). */
+        canManage?: boolean;
+    }>(),
+    { canManage: true }
+);
 
 const { t, locale } = useI18n();
 const settings = useUserSettingsStore();
@@ -65,6 +70,7 @@ watch(
         :empty-text="t('realEstatePage.maintenance.empty')"
         :error="errorText"
         :disabled="store.acting"
+        :can-add="canManage"
         @add="panel.openCreate"
         @dismiss="panel.dismissError"
     >
@@ -99,7 +105,12 @@ watch(
                         <template v-else>{{ empty }}</template>
                     </td>
                     <td class="is-actions">
-                        <RealEstateRowMenu :disabled="store.acting" @edit="panel.openEdit(item)" @delete="panel.requestDelete(item)" />
+                        <RealEstateRowMenu
+                            v-if="canManage"
+                            :disabled="store.acting"
+                            @edit="panel.openEdit(item)"
+                            @delete="panel.requestDelete(item)"
+                        />
                     </td>
                 </tr>
             </tbody>

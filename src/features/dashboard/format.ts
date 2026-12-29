@@ -1,5 +1,6 @@
 import { isBalanceHidden } from '@/features/accounts/format';
 import type { Account, Currency } from '@/features/accounts/types';
+import { budgetAvailable } from '@/features/budgets/format';
 import { addDaysToYmd, daysBetweenYmd, financialMonthOf, financialMonthRange, shiftMonthKey } from '@/features/dashboard/financial-month';
 
 export type CurrencyTotal = {
@@ -253,6 +254,7 @@ type BudgetLike = {
     currency: string;
     spentAmount: number;
     limitAmount: number;
+    availableAmount?: number;
     periode?: string;
     categoryPublicId?: string | null;
 };
@@ -271,11 +273,13 @@ export type MonthBudgetSelection<T> = {
  * pris seul, sans y ajouter les budgets par catégorie (double comptage). Sans budget global, seuls
  * les budgets mensuels sont additionnés, dans une seule devise (celle de l’utilisateur si elle est
  * présente, sinon la plus représentée par plafond) : un annuel ou un hebdomadaire ne se compare pas
- * à un mois.
+ * à un mois. Un budget dont la catégorie parente a aussi son budget dans cette somme est écarté : le parent
+ * compte déjà les dépenses de ses sous-catégories.
  */
 export function selectMonthBudgets<T extends BudgetLike>(
     budgets: readonly T[],
-    preferredCurrency?: string | null
+    preferredCurrency?: string | null,
+    parentOf: (categoryPublicId: string) => string | null | undefined = () => null
 ): MonthBudgetSelection<T> | null {
     const current = budgets.filter((budget) => budget.isActive && budget.isCurrent);
     const globals = current.filter((budget) => !budget.categoryPublicId);
@@ -290,7 +294,13 @@ export function selectMonthBudgets<T extends BudgetLike>(
         preferredCurrency && limits.has(preferredCurrency)
             ? preferredCurrency
             : [...limits.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
-    return { budgets: monthly.filter((budget) => budget.currency === currency), currency, aggregate: true };
+    const scoped = monthly.filter((budget) => budget.currency === currency);
+    const budgeted = new Set(scoped.map((budget) => budget.categoryPublicId));
+    const outermost = scoped.filter((budget) => {
+        const parent = budget.categoryPublicId ? parentOf(budget.categoryPublicId) : null;
+        return !parent || !budgeted.has(parent);
+    });
+    return { budgets: outermost, currency, aggregate: true };
 }
 
 export type BudgetsSummary = {
@@ -305,15 +315,20 @@ export type BudgetsSummary = {
 };
 
 /**
- * « Budget du mois » du tableau de bord, sur la sélection de {@link selectMonthBudgets}.
+ * « Budget du mois » du tableau de bord, sur la sélection de {@link selectMonthBudgets}. Le plafond comprend le report
+ * de la période précédente, comme sur la page Budgets.
  * `null` s’il n’y a ni budget global ni budget mensuel en cours.
  */
-export function summarizeBudgets(budgets: readonly BudgetLike[], preferredCurrency?: string | null): BudgetsSummary | null {
-    const selection = selectMonthBudgets(budgets, preferredCurrency);
+export function summarizeBudgets(
+    budgets: readonly BudgetLike[],
+    preferredCurrency?: string | null,
+    parentOf?: (categoryPublicId: string) => string | null | undefined
+): BudgetsSummary | null {
+    const selection = selectMonthBudgets(budgets, preferredCurrency, parentOf);
     if (!selection) return null;
     const { currency } = selection;
     const spent = selection.budgets.reduce((sum, budget) => sum + Math.max(0, budget.spentAmount), 0);
-    const limit = selection.budgets.reduce((sum, budget) => sum + Math.max(0, budget.limitAmount), 0);
+    const limit = selection.budgets.reduce((sum, budget) => sum + budgetAvailable(budget), 0);
     const percent = limit > 0 ? Math.round((spent / limit) * 100) : 0;
     const segments = Math.min(BUDGET_GAUGE_SEGMENTS, Math.max(0, Math.round((percent / 100) * BUDGET_GAUGE_SEGMENTS)));
     return { currency, spent, limit, remaining: limit - spent, percent, segments };

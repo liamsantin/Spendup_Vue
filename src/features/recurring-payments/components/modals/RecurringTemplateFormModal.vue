@@ -35,6 +35,7 @@ import { canWriteRecurringOnAccount } from '@/features/recurring-payments/rights
 import { isDueSettled, isExpenseTemplate, todayLocalYmd } from '@/features/recurring-payments/format';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
+import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
 import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
 import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
@@ -56,11 +57,10 @@ import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 import {
     RECURRING_EXPENSE_FREQUENCIES,
-    RECURRING_EXPENSE_SETTLED_DUE_STATUS,
     RECURRING_EXPENSE_TYPES,
     RECURRING_INCOME_FREQUENCIES,
-    RECURRING_INCOME_SETTLED_DUE_STATUS,
     RECURRING_INCOME_TYPES,
+    RECURRING_SETTLED_DUE_STATUSES,
     type RecurringExpense,
     type RecurringExpenseType,
     type RecurringIncome,
@@ -402,13 +402,14 @@ function setFamilyShared(value: boolean) {
     form.tierPublicId = '';
 }
 
+/** Une échéance réglée fige le compte. Lue à part : la liste du store est celle de l'onglet Échéances. */
 async function detectSettled(kind: RecurringKind, publicId: string) {
+    const api = kind === 'expense' ? recurringExpensesApi : recurringIncomesApi;
     try {
-        const dues = await store.loadDues(kind, publicId, {
-            status: kind === 'expense' ? RECURRING_EXPENSE_SETTLED_DUE_STATUS : RECURRING_INCOME_SETTLED_DUE_STATUS,
-            pageSize: 1
-        });
-        settled.value = dues.some((due) => isDueSettled(due, kind));
+        const pages = await Promise.all(
+            RECURRING_SETTLED_DUE_STATUSES[kind].map((status) => api.listDues(publicId, { status, pageSize: 1 }))
+        );
+        settled.value = pages.some((page) => page.items.some((due) => isDueSettled(due, kind)));
     } catch {
         settled.value = false;
     }

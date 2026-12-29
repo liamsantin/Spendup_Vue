@@ -234,6 +234,8 @@ export type SendExchangeRequest =
           recipientUserPublicId: string;
           kind: 'file';
           filePublicId: string;
+          /** Nom lisible, repris quand le nom enregistré est chiffré par le Coffre (le serveur ne peut pas le lire). */
+          fileName?: string | null;
           note?: string | null;
       }
     | {

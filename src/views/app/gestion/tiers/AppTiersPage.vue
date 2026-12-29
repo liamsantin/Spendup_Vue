@@ -29,9 +29,11 @@ import type { TierNature } from '@/features/tiers/types';
 import TierCreateMenu from '@/features/tiers/components/TierCreateMenu.vue';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import TierDetail, { type TierDetailTab } from '@/features/tiers/components/TierDetail.vue';
+import { useFamilyManagement } from '@/features/family/sharing';
 import { TIER_NATURE_ICONS, TIER_NATURE_TONES } from '@/features/tiers/natureUi';
 import { TIERS_PATH, tierPublicIdFromPath } from '@/features/tiers/paths';
 const { t } = useI18n();
+const { canManage } = useFamilyManagement();
 const route = useRoute();
 const router = useRouter();
 const store = useTiersStore();
@@ -179,7 +181,7 @@ useCreateFromQuery(onCreate, () => !store.acting && !!directoryRef.value);
                 {{ t('common.back') }}
             </button>
             <button
-                v-if="!notFound && detailTier"
+                v-if="!notFound && detailTier && canManage(detailTier)"
                 type="button"
                 class="su-btn su-btn--ink"
                 :disabled="store.acting"

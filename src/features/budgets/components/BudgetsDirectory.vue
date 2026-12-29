@@ -23,6 +23,7 @@ import {
 import { selectMonthBudgets } from '@/features/dashboard/format';
 import { useUserSettingsStore } from '@/features/user-settings';
 import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
+import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { BUDGET_NAME_MAX, type Budget, type BudgetPeriode } from '@/features/budgets/types';
 import BudgetListItem from '@/features/budgets/components/list/BudgetListItem.vue';
 import BudgetFormModal from '@/features/budgets/components/modals/BudgetFormModal.vue';
@@ -32,6 +33,7 @@ const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const store = useBudgetsStore();
+const categoriesStore = useCategoriesStore();
 const settings = useUserSettingsStore();
 
 const createOpen = ref(false);
@@ -89,7 +91,11 @@ const GAUGE_SEGMENTS = 20;
  * la liste affichée : un filtre de la page ne change pas le budget du mois.
  */
 const overview = computed(() => {
-    const selection = selectMonthBudgets(store.allKnownItems(), settings.current.defaultCurrency);
+    const selection = selectMonthBudgets(
+        store.allKnownItems(),
+        settings.current.defaultCurrency,
+        (id) => categoriesStore.findByPublicId(id)?.parentPublicId
+    );
     if (!selection) return null;
     const { currency, budgets: scoped } = selection;
     if (!selection.aggregate) {

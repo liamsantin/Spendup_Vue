@@ -1,3 +1,4 @@
+import { attachReadable } from '@/features/files/household-pieces';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type {
     TaxEntryKind,
@@ -85,9 +86,12 @@ export const taxApi = {
         return readable(fetchWrapper.get(`/api/tax-returns/${encodeURIComponent(publicId)}`));
     },
 
-    /** Les champs du Coffre (n° AVS, noms, notes…) partent chiffrés quand le Coffre est ouvert. */
-    async update(publicId: string, body: UpdateTaxReturnPayload) {
-        const sent = await encryptTaxUpdate(publicId, body);
+    /**
+     * Les champs du Coffre (n° AVS, noms, notes…) partent chiffrés quand le Coffre est ouvert, sauf ceux d'une déclaration
+     * commune : les deux adultes la lisent, même refusée ou figée.
+     */
+    async update({ publicId, joint }: Pick<TaxReturn, 'publicId' | 'joint'>, body: UpdateTaxReturnPayload) {
+        const sent = joint ? body : await encryptTaxUpdate(publicId, body);
         return readable(fetchWrapper.put(`/api/tax-returns/${encodeURIComponent(publicId)}`, sent));
     },
 
@@ -185,14 +189,19 @@ export const taxApi = {
     },
 
     createAssessment(publicId: string, body: TaxAssessmentPayload) {
-        return fetchWrapper.post(`/api/tax-returns/${encodeURIComponent(publicId)}/assessments`, body) as Promise<TaxAssessments>;
+        return attachReadable(
+            () => fetchWrapper.post(`/api/tax-returns/${encodeURIComponent(publicId)}/assessments`, body) as Promise<TaxAssessments>
+        );
     },
 
     updateAssessment(publicId: string, assessmentPublicId: string, body: TaxAssessmentPayload) {
-        return fetchWrapper.put(
-            `/api/tax-returns/${encodeURIComponent(publicId)}/assessments/${encodeURIComponent(assessmentPublicId)}`,
-            body
-        ) as Promise<TaxAssessments>;
+        return attachReadable(
+            () =>
+                fetchWrapper.put(
+                    `/api/tax-returns/${encodeURIComponent(publicId)}/assessments/${encodeURIComponent(assessmentPublicId)}`,
+                    body
+                ) as Promise<TaxAssessments>
+        );
     },
 
     deleteAssessment(publicId: string, assessmentPublicId: string) {
@@ -285,12 +294,15 @@ export const taxApi = {
         return readable(fetchWrapper.post(`/api/tax-returns/${encodeURIComponent(publicId)}/checklist/generate`, {}));
     },
 
+    /** Sur une déclaration commune, un fichier du Coffre est d'abord ouvert : l'autre adulte lit les pièces. */
     attachDocument(publicId: string, filePublicId: string, lineCode: string | null) {
         return readable(
-            fetchWrapper.post(`/api/tax-returns/${encodeURIComponent(publicId)}/documents`, {
-                filePublicId,
-                lineCode
-            })
+            attachReadable(() =>
+                fetchWrapper.post(`/api/tax-returns/${encodeURIComponent(publicId)}/documents`, {
+                    filePublicId,
+                    lineCode
+                })
+            )
         );
     },
 

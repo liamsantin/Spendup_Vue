@@ -54,6 +54,7 @@ import {
 import SharedDebtDetail from '@/features/shared-debts/components/SharedDebtDetail.vue';
 import { entityAttachmentSource } from '@/features/attachments/api';
 import EntityAttachmentsPanel from '@/features/attachments/components/EntityAttachmentsPanel.vue';
+import { useFamilyManagement } from '@/features/family/sharing';
 import LinkedTransactionsPanel from '@/features/transactions/components/LinkedTransactionsPanel.vue';
 import { transactionFormFieldsWithoutRecurrence } from '@/features/transactions/link-asset';
 import SharedDebtsPanel from '@/features/shared-debts/components/SharedDebtsPanel.vue';
@@ -81,6 +82,7 @@ const router = useRouter();
 const liabilitiesStore = useLiabilitiesStore();
 const loansStore = usePersonalLoansStore();
 const sharedStore = useSharedDebtsStore();
+const { canManage } = useFamilyManagement();
 const panelRef = ref<{ openCreate: () => void } | null>(null);
 const detailRef = ref<{
     openEdit: () => void;
@@ -168,7 +170,7 @@ const detailNotFound = computed(() => {
 
 const showEdit = computed(() => {
     if (notFound.value) return false;
-    if (detailKind.value === 'liabilities') return !!detailLiability.value;
+    if (detailKind.value === 'liabilities') return !!detailLiability.value && canManage(detailLiability.value);
     if (detailKind.value === 'loans') return !!detailLoan.value;
     return !!detailShared.value && canEditSharedDebt(detailShared.value);
 });
@@ -413,7 +415,7 @@ onUnmounted(() => {
                 {{ t('sharedDebtsPage.actions.cancel') }}
             </button>
             <button
-                v-if="detailLiability && detailLiability.status !== 'annule'"
+                v-if="detailLiability && detailLiability.status !== 'annule' && canManage(detailLiability)"
                 type="button"
                 class="su-btn"
                 :disabled="liabilitiesStore.acting"
@@ -492,6 +494,8 @@ onUnmounted(() => {
                 v-if="activeDetailTab === 'attachments' && attachmentSource"
                 class="debts-page__attachments"
                 :source="attachmentSource"
+                :can-edit="canManage(detailLiability)"
+                :household="detailLiability?.isFamily === true"
             />
         </template>
     </AppPageShell>

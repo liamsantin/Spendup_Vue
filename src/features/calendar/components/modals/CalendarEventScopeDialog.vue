@@ -11,6 +11,8 @@ const props = defineProps<{
     mode: 'save' | 'delete';
     /** Faux quand la répétition a changé : une seule occurrence ne peut pas la porter. */
     allowOccurrence: boolean;
+    /** Événement ouvert sans date connue (lien, invitation) : rien ne situe « cet événement » ni « les suivants ». */
+    seriesOnly?: boolean;
     loading?: boolean;
 }>();
 
@@ -28,8 +30,9 @@ const open = computed({
 
 const scope = ref<CalendarEventScope>('occurrence');
 
+const scopes = computed<CalendarEventScope[]>(() => (props.seriesOnly ? ['series'] : ['occurrence', 'following', 'series']));
 const items = computed(() =>
-    (['occurrence', 'following', 'series'] as CalendarEventScope[]).map((value) => ({
+    scopes.value.map((value) => ({
         value,
         title: t(`calendarPage.scope.${value}`),
         disabled: value === 'occurrence' && !props.allowOccurrence
@@ -37,7 +40,7 @@ const items = computed(() =>
 );
 
 watch(open, (value) => {
-    if (value) scope.value = props.allowOccurrence ? 'occurrence' : 'following';
+    if (value) scope.value = props.seriesOnly ? 'series' : props.allowOccurrence ? 'occurrence' : 'following';
 });
 </script>
 
@@ -52,7 +55,7 @@ watch(open, (value) => {
     >
         <template #header-extra>
             <AppRadioButton v-model="scope" :items="items" class="cal-scope" />
-            <p v-if="!allowOccurrence" class="cal-scope__hint">{{ t('calendarPage.scope.occurrenceLocked') }}</p>
+            <p v-if="!allowOccurrence && !seriesOnly" class="cal-scope__hint">{{ t('calendarPage.scope.occurrenceLocked') }}</p>
         </template>
     </AppConfirmationModal>
 </template>

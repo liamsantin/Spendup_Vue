@@ -41,7 +41,7 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 const settings = useUserSettingsStore();
-const { store, fieldErrors, localError, currency, units, unitItems, clearErrors, applyPayloadError, applyError, ensureUnits } =
+const { store, fieldErrors, localError, currency, family, units, unitItems, clearErrors, applyPayloadError, applyError, ensureUnits } =
     useRealEstateForm(() => props.assetPublicId);
 
 const form = reactive<RealEstateRentalFormFields>(emptyRentalFormFields());
@@ -63,9 +63,13 @@ const statusItems = computed(() => [
 
 const incomeItems = computed(() => {
     const none = { title: t('realEstatePage.form.rental.noIncome'), value: '' };
-    const list = store.recurringIncomes.map((income) => ({ title: income.name, value: income.publicId }));
+    const list = store.recurringIncomes
+        .filter((income) => (income.isFamily === true) === family.value)
+        .map((income) => ({ title: income.name, value: income.publicId }));
     const current = form.recurringIncomePublicId;
-    if (current && !list.some((item) => item.value === current)) list.unshift({ title: current, value: current });
+    if (current && !list.some((item) => item.value === current)) {
+        list.unshift({ title: store.recurringIncomes.find((income) => income.publicId === current)?.name ?? current, value: current });
+    }
     return [none, ...list];
 });
 
@@ -99,7 +103,8 @@ watch(
         clearErrors();
         Object.assign(form, props.rental ? rentalToFormFields(props.rental) : emptyRentalFormFields({ today: today.value }));
         ensureUnits();
-        void store.loadRecurringIncomes().catch(() => undefined);
+        // toujours relus : un revenu créé depuis la dernière ouverture doit être proposé
+        void store.loadRecurringIncomes(true).catch(() => undefined);
     }
 );
 
@@ -146,6 +151,7 @@ async function onSave() {
             >
                 <TierPicker
                     v-model="form.tenantTierPublicId"
+                    :family="family"
                     :label="t('realEstatePage.form.fields.tenant')"
                     :none-label="t('realEstatePage.form.rental.noTenant')"
                     :fallback-label="rental?.tenantName ?? undefined"

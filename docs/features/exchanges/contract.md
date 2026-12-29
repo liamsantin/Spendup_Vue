@@ -30,6 +30,8 @@ Entrée : `kind` (`file`, `tier`, `categoryTemplate`, `budgetTemplate`, `importT
 Phase 8 (2026-12-11) :
 
 - Envoi (`POST /api/exchanges`) : un identifiant par nature (`importTemplatePublicId`, `categorizationRulePublicIds` ≤ 20, `recurringExpensePublicId`, `transactionPublicId` + `shareAmount` + `dueDate`, `savingsGoalPublicId`, `tagPublicIds` ≤ 50, `contractPublicId`) ou `toolResult` (`tool`, `title`, `params`, `results`, 16 lignes au plus).
+- Part d’une dépense (`shareAmount`) : saisie lue strictement, séparateur de milliers accepté (« 1'250.50 ») ; un texte qui n’est pas un montant bloque l’envoi.
+- Fichier : `filePublicId` + `fileName`, le nom lisible (déchiffré par le navigateur). Le serveur le reprend quand le nom enregistré est chiffré par le Coffre, et refuse un nom chiffré sans lui ; Coffre fermé, un fichier au nom chiffré n’est pas proposé.
 - Acceptation : une charge récurrente exige `accountPublicId` (compte personnel) et accepte `startDate` → `ExchangeRecurringAcceptModal`. Les autres natures s’acceptent sans choix.
 - `toolResult` : statut `sent`, rien à accepter, accusé possible ; bouton `ExchangeToolShareButton` sur les intérêts composés, le simulateur de remboursement et le comparateur LAMal (montants en clair, le masquage ne vaut que pour l’écran).
 - Contrat : pas d’envoi tant que le module Contrats n’existe pas.

@@ -85,6 +85,29 @@ describe('step-up', () => {
         expect(execute).toHaveBeenLastCalledWith({ password: 'Secret123' });
     });
 
+    it('code 2FA déjà saisi : il sert de preuve, le dialogue ne demande que le reste', async () => {
+        const required = (requiresPassword: boolean) =>
+            new ApiError('Preuve requise', 403, STEP_UP_REQUIRED_CODE, {
+                requiresPassword,
+                requiresOtp: true,
+                requiresGoogleIdToken: false,
+                acceptedMethods: []
+            });
+        const store = useStepUpStore();
+        const execute = vi.fn().mockRejectedValueOnce(required(true)).mockResolvedValueOnce('ok');
+        const result = withStepUpRetry(execute, '123456');
+        await Promise.resolve();
+        expect(store.details).toMatchObject({ requiresPassword: true, requiresOtp: false });
+        store.confirm({ password: 'Secret123' });
+        await expect(result).resolves.toBe('ok');
+        expect(execute).toHaveBeenLastCalledWith({ password: 'Secret123', otp: '123456' });
+
+        const otpOnly = vi.fn().mockRejectedValueOnce(required(false)).mockResolvedValueOnce('ok');
+        await expect(withStepUpRetry(otpOnly, '123456')).resolves.toBe('ok');
+        expect(otpOnly).toHaveBeenLastCalledWith({ otp: '123456' });
+        expect(store.open).toBe(false);
+    });
+
     it('withStepUpRetry annule si dialogue fermé', async () => {
         const execute = vi.fn().mockRejectedValueOnce(
             new ApiError('Preuve requise', 403, STEP_UP_REQUIRED_CODE, {

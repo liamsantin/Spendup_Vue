@@ -1,3 +1,4 @@
+import { attachReadable } from '@/features/files/household-pieces';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import {
     RENTAL_STATUSES,
@@ -101,7 +102,7 @@ export const realEstateApi = {
         return fetchWrapper.get(item(assetPublicId, 'documents', publicId)) as Promise<RealEstateDocument>;
     },
     createDocument(assetPublicId: string, body: CreateRealEstateDocumentPayload) {
-        return fetchWrapper.post(base(assetPublicId, 'documents'), body) as Promise<RealEstateDocument>;
+        return attachReadable(() => fetchWrapper.post(base(assetPublicId, 'documents'), body) as Promise<RealEstateDocument>);
     },
     updateDocument(assetPublicId: string, publicId: string, body: UpdateRealEstateDocumentPayload) {
         return fetchWrapper.put(item(assetPublicId, 'documents', publicId), body) as Promise<RealEstateDocument>;

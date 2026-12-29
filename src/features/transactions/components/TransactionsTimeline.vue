@@ -132,6 +132,11 @@ const shareOpen = computed({
 });
 const deleteTarget = ref<Transaction | null>(null);
 const selectedIds = defineModel<string[]>('selectedIds', { default: () => [] });
+
+const emit = defineEmits<{
+    /** Transaction ajoutée ou modifiée depuis la liste : la fiche recharge ce qui en dépend. */
+    saved: [];
+}>();
 const unlinkTarget = ref<Transaction | null>(null);
 const localError = ref<string | null>(null);
 
@@ -737,11 +742,13 @@ async function confirmDelete() {
             :default-asset-public-id="filterAssetId"
             :default-tier-public-id="lockedFilters?.tier"
             :default-category-public-id="lockedFilters?.category"
+            @saved="emit('saved')"
         />
         <TransactionFormModal
             v-model="editOpen"
             :transaction="editTarget"
             :show-unlink-from-budget="showUnlinkInForm"
+            @saved="emit('saved')"
             @unlink="onUnlinkFromForm"
         />
 

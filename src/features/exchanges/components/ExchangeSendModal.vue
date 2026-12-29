@@ -18,6 +18,7 @@ import { familyApi } from '@/features/family';
 import { buildDebtorChoices } from '@/features/shared-debts/debtors';
 import { filesApi } from '@/features/files/api';
 import { FILE_PAGE_SIZE_MAX, type FileDto } from '@/features/files/types';
+import { decryptFileFields } from '@/features/files/vault-fields';
 import { tiersApi } from '@/features/tiers/api';
 import { TIER_PAGE_SIZE_MAX, type Tier } from '@/features/tiers/types';
 import { isCipher } from '@/features/vault/crypto';
@@ -30,12 +31,13 @@ import { recurringExpensesApi } from '@/features/recurring-payments/api';
 import { RECURRING_PAGE_SIZE_MAX } from '@/features/recurring-payments/types';
 import { readAllPages } from '@/utils/helpers/paging';
 import { transactionsApi } from '@/features/transactions/api';
+import { parseSplitAmount } from '@/features/transactions/split';
 import { savingsGoalsApi } from '@/features/savings-goals/api';
 import { contractsApi } from '@/features/contracts/api';
 import { tagsApi } from '@/features/tags/api';
 import { formatSharedDebtAmount } from '@/features/shared-debts/format';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
-import { isSendableFile } from '@/features/exchanges/format';
+import { canSendFile } from '@/features/exchanges/format';
 import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
 import {
     EXCHANGE_BUDGET_LINES_MAX,
@@ -176,7 +178,8 @@ async function loadFiles() {
     if (filesLoaded) return;
     // toutes les pages du dossier personnel (au-delà des 200 premiers)
     const files = await readAllPages((page) => filesApi.list({ page, pageSize: FILE_PAGE_SIZE_MAX }));
-    fileItems.value = files.filter(isSendableFile).map((file) => ({ title: file.nameOriginal, value: file.publicId }));
+    const readable = await Promise.all(files.map(decryptFileFields));
+    fileItems.value = readable.filter(canSendFile).map((file) => ({ title: file.nameOriginal, value: file.publicId }));
     filesLoaded = true;
 }
 
@@ -360,13 +363,12 @@ const expenseItems = computed<Choice[]>(() =>
     }))
 );
 const selectedExpense = computed(() => props.expense ?? expenses.value.find((x) => x.publicId === expensePublicId.value) ?? null);
-const shareValue = computed(() => Number.parseFloat(shareAmount.value.replace(',', '.')));
+/** Lecture stricte (« 1'250.50 » accepté) : `null` si la saisie n’est pas un montant, et l’envoi est refusé. */
+const shareValue = computed(() => parseSplitAmount(shareAmount.value));
 const shareInvalid = computed(
     () =>
         !!shareAmount.value &&
-        (!Number.isFinite(shareValue.value) ||
-            shareValue.value <= 0 ||
-            (!!selectedExpense.value && shareValue.value > selectedExpense.value.amount))
+        (shareValue.value === null || shareValue.value <= 0 || (!!selectedExpense.value && shareValue.value > selectedExpense.value.amount))
 );
 watch(expensePublicId, (value, previous) => {
     if (props.expense || !value || value === previous) return;
@@ -413,6 +415,12 @@ function toggleBudget(publicId: string, checked: boolean) {
     budgetPublicIds.value = checked ? [...others, publicId] : others;
 }
 
+/** Nom lisible du fichier choisi, envoyé avec lui : le serveur ne sait pas lire un nom chiffré par le Coffre. */
+const fileName = computed(() => {
+    const name = props.file?.nameOriginal ?? fileItems.value.find((item) => item.value === filePublicId.value)?.title ?? null;
+    return isCipher(name) ? null : name;
+});
+
 function buildRequest(): SendExchangeRequest {
     const common = { recipientUserPublicId: recipient.value, note: note.value.trim() || null };
     switch (kind.value) {
@@ -433,7 +441,7 @@ function buildRequest(): SendExchangeRequest {
                 ...common,
                 kind: 'expenseShare',
                 transactionPublicId: expensePublicId.value,
-                shareAmount: shareValue.value,
+                shareAmount: shareValue.value!,
                 dueDate: dueDate.value || null
             };
         case 'savingsGoal':
@@ -445,7 +453,7 @@ function buildRequest(): SendExchangeRequest {
         case 'contract':
             return { ...common, kind: 'contract', contractPublicId: contractPublicId.value };
         default:
-            return { ...common, kind: 'file', filePublicId: filePublicId.value };
+            return { ...common, kind: 'file', filePublicId: filePublicId.value, fileName: fileName.value };
     }
 }
 const canSend = computed(() => !!recipient.value && hasObject.value && !noteTooLong.value && !sending.value);

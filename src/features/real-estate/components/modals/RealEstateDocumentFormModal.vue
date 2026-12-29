@@ -15,6 +15,8 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { fileSizeParts } from '@/features/files/format';
 import { useFilesStore } from '@/features/files/stores/files-store';
+import { useAssetsStore } from '@/features/assets/stores/assets-store';
+import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { FILE_UPLOAD_ACCEPT } from '@/features/files/kinds';
 import { prepareUploadFile } from '@/features/files/validate-upload';
 import { useRealEstateForm } from '@/features/real-estate/composables/useRealEstateForm';
@@ -44,6 +46,8 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 const filesStore = useFilesStore();
+const assetsStore = useAssetsStore();
+const vault = useVaultStore();
 const { store, fieldErrors, localError, unitItems, clearErrors, applyPayloadError, applyError, ensureUnits } = useRealEstateForm(
     () => props.assetPublicId
 );
@@ -59,6 +63,13 @@ const open = computed({
 });
 
 const isEdit = computed(() => !!props.document);
+/** Bien du foyer : le document s'ouvre à plusieurs, il part en clair. */
+const household = computed(() => assetsStore.findByPublicId(props.assetPublicId)?.isFamily === true);
+const fileHint = computed(() =>
+    [t('realEstatePage.form.document.fileHint'), household.value && vault.exists ? t('transactionsPage.form.attachments.household') : '']
+        .filter(Boolean)
+        .join(' ')
+);
 const busy = computed(() => store.acting || uploading.value);
 const canSave = computed(() => !props.document || isDocumentFormDirty(props.document, form));
 const typeItems = computed(() => DOCUMENT_TYPES.map((value) => ({ title: t(`realEstatePage.documentTypes.${value}`), value })));
@@ -110,9 +121,13 @@ async function onFileSelected(event: Event) {
     uploading.value = true;
     uploadProgress.value = 0;
     try {
-        const created = await filesStore.uploadFile(check.file, (percent) => {
-            uploadProgress.value = percent;
-        });
+        const created = await filesStore.uploadFile(
+            check.file,
+            (percent) => {
+                uploadProgress.value = percent;
+            },
+            { household: household.value }
+        );
         form.filePublicId = created.publicId;
     } catch (e: unknown) {
         filesStore.clearError();
@@ -171,7 +186,7 @@ async function onSave() {
                 :label="t('realEstatePage.form.fields.file')"
                 required
                 :error="fieldErrors.filePublicId"
-                :hint="t('realEstatePage.form.document.fileHint')"
+                :hint="fileHint"
             >
                 <div class="re-doc-picker">
                     <AppSelect

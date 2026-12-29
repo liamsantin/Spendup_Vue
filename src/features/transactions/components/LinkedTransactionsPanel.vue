@@ -80,21 +80,23 @@ async function confirmUnlink() {
     if (!toFields || !selected.value.length) return;
     unlinking.value = true;
     localError.value = null;
+    let done = 0;
     try {
         for (const item of selected.value) {
             const fields = toFields(item);
             if (!fields) continue;
             await transactionsStore.updateTransaction(item.publicId, fields);
+            done += 1;
         }
         selectedIds.value = [];
         confirmOpen.value = false;
-        emit('changed');
     } catch (e: unknown) {
         const err = AppError.fromUnknown(e);
         localError.value = err.status === 404 ? t('transactionsPage.errors.notFound') : getErrorMessage(e);
         confirmOpen.value = false;
     } finally {
         unlinking.value = false;
+        if (done) emit('changed');
     }
 }
 </script>
@@ -125,6 +127,7 @@ async function confirmUnlink() {
                 :locked-filters="lockedFilters"
                 :create-defaults="createDefaults"
                 :selectable="bySelection"
+                @saved="emit('changed')"
             />
         </div>
         <AppConfirmationModal

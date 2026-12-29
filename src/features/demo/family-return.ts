@@ -8,6 +8,7 @@ import type { Budget } from '@/features/budgets/types';
 import { findCategoryInTree } from '@/features/categories/format';
 import { createPublicId, demoDb, refreshBudgets, refreshGoals } from '@/features/demo/db';
 import type { SavingsGoal } from '@/features/savings-goals/types';
+import { detachExpense } from '@/features/demo/wealth';
 import { movementCurrency } from '@/features/transactions/format';
 import type { Transaction, TransactionMovement } from '@/features/transactions/types';
 import { AppError } from '@/utils/errors/app-error';
@@ -145,9 +146,7 @@ export function returnAccount(id: string): Account {
     }
 
     const gone = new Set([...expenses, ...incomes].map((item) => item.publicId));
-    for (const liability of db.liabilities) {
-        if (liability.recurringExpensePublicId && gone.has(liability.recurringExpensePublicId)) liability.recurringExpensePublicId = null;
-    }
+    for (const publicId of gone) detachExpense(publicId);
     for (const contract of db.contracts) {
         contract.expensePublicIds = contract.expensePublicIds.filter((item) => !gone.has(item));
         contract.incomePublicIds = contract.incomePublicIds.filter((item) => !gone.has(item));

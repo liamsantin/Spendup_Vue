@@ -112,6 +112,40 @@ describe('relevé de compte en PDF (phase 6)', () => {
         ]);
     });
 
+    it('ignore un report ou un total seulement si tout le libellé en est un', () => {
+        const labels = [
+            'Solde au 30 novembre 2026',
+            'Saldo per 30.11.26',
+            'Übertrag Seite 2',
+            'Total du mois',
+            'Totalenergies Lausanne',
+            'Übertrag auf Konto Sparen',
+            'Total Station Service',
+            'Summerfest Zürich'
+        ];
+        const reading = readStatementPages([
+            page([
+                [
+                    [40, 'Date'],
+                    [110, 'Texte'],
+                    [400, 'Débit'],
+                    [500, 'Crédit']
+                ],
+                ...labels.map((label, index): [number, string][] => [
+                    [40, `${String(index + 1).padStart(2, '0')}.12.2026`],
+                    [110, label],
+                    [400, '80.00']
+                ])
+            ])
+        ]);
+        expect(reading.rows.map((row) => [row.label, row.doubtful])).toEqual([
+            ['Totalenergies Lausanne', false],
+            ['Übertrag auf Konto Sparen', true],
+            ['Total Station Service', true],
+            ['Summerfest Zürich', false]
+        ]);
+    });
+
     it('relevé de carte : montant sans signe = achat, « CR » = crédit ; numéro de carte masqué', () => {
         const reading = readStatementPages([
             page([

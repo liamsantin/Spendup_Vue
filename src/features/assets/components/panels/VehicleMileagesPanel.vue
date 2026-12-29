@@ -40,6 +40,7 @@ const deleteTarget = ref<VehicleMileage | null>(null);
 
 const today = useTodayYmd(() => settings.current.timezone);
 const items = computed(() => store.mileagesFor(props.asset.publicId));
+const canManage = computed(() => props.asset.canManage !== false);
 
 const deleteOpen = computed({
     get: () => !!deleteTarget.value,
@@ -132,7 +133,7 @@ function sourceLabel(item: VehicleMileage): string {
 
         <div class="asset-subpanel__head">
             <p class="asset-subpanel__hint">{{ t('assetsPage.mileages.hint') }}</p>
-            <button type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="openCreate">
+            <button v-if="canManage" type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="openCreate">
                 <PlusIcon :size="16" stroke-width="1.6" />
                 {{ t('assetsPage.actions.add') }}
             </button>
@@ -157,6 +158,7 @@ function sourceLabel(item: VehicleMileage): string {
                         <td class="asset-subpanel__muted">{{ sourceLabel(item) }}</td>
                         <td class="asset-subpanel__actions-col">
                             <button
+                                v-if="canManage"
                                 type="button"
                                 class="su-orb"
                                 :disabled="store.acting"

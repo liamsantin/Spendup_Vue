@@ -3707,6 +3707,7 @@
             },
             "attachments": {
                 "hint": "PDF oder Foto, maximal {max}. Lösen löscht die Datei nicht aus Ihrer Bibliothek.",
+                "household": "Element des Haushalts: Alle Mitglieder können die Belege öffnen; sie werden ohne den Schutz des Tresors gespeichert.",
                 "empty": "Keine Belege.",
                 "upload": "PDF oder Foto hochladen",
                 "uploading": "Wird gesendet…",
@@ -4618,21 +4619,21 @@
             "moveTitle": "Eines Ihrer Konten zum gemeinsamen Konto machen",
             "moveLabel": "Konto",
             "move": "Gemeinsam nutzen",
-            "moveHint": "Es wird ein Haushaltskonto. Jede Wiederholung, die es verwendet, wird übernommen oder gelöst. Ein mit einem Freund geteiltes oder mit einem Sparziel oder einem Vermögenswert verknüpftes Konto wird abgelehnt.",
+            "moveHint": "Es wird ein Haushaltskonto. Jede Wiederholung, die es verwendet, wird übernommen oder gelöst. IBAN, Nummer und die Belege seiner Buchungen werden für den Haushalt lesbar, ohne den Schutz des Tresors. Ein mit einem Freund geteiltes oder mit einem Sparziel oder einem Vermögenswert verknüpftes Konto wird abgelehnt.",
             "convert": "In den Haushalt übernehmen",
             "detach": "Lösen"
         },
         "sharing": {
             "label": "Gemeinsam im Haushalt «{family}»",
             "hint": {
-                "account": "Konto des Haushalts: Alle Mitglieder erfassen darauf Transaktionen. Nie Hauptkonto, in der Währung des Haushalts.",
+                "account": "Konto des Haushalts: Alle Mitglieder erfassen darauf Transaktionen. Nie Hauptkonto, in der Währung des Haushalts. IBAN und Nummer sind für den Haushalt lesbar, ohne den Schutz des Tresors.",
                 "budget": "Umfasst alle Ausgaben der gemeinsamen Konten, ohne Kategorie.",
                 "goal": "Für alle Mitglieder sichtbar; nur mit einem gemeinsamen Konto verknüpfbar.",
                 "category": "Haushaltskategorie: dieselbe Einordnung für alle Mitglieder. Standardmässig aus.",
-                "tier": "Haushaltspartner, zusätzlich zu Ihren eigenen.",
+                "tier": "Haushaltspartner, zusätzlich zu Ihren eigenen. Kontaktdaten sind für den Haushalt lesbar, ohne den Schutz des Tresors.",
                 "rule": "Die Regel gilt nur für Haushaltskonten.",
                 "recurrence": "Miete, Lohn oder Versicherung des Haushalts, auf einem Haushaltskonto. Standardmäßig aus.",
-                "asset": "Vermögenswert oder Wohnung des Haushalts. Ein Sparkonto nur mit einem Haushaltskonto. Standardmäßig aus.",
+                "asset": "Vermögenswert oder Wohnung des Haushalts. Ein Sparkonto nur mit einem Haushaltskonto. Adresse, Kennzeichen und Notizen sind für den Haushalt lesbar, ohne den Schutz des Tresors. Standardmäßig aus.",
                 "liability": "Kredit oder Hypothek des Haushalts, an einen Haushaltsvermögenswert gebunden. Standardmäßig aus.",
                 "contract": "Haushaltsvertrag (Miete, Hausratversicherung), mit Haushaltsausgaben verknüpft. Standardmässig aus."
             }
@@ -5184,7 +5185,7 @@
         "vault": {
             "title": "Tresor",
             "subtitle": "Ihre IBAN, Kontonummern, Kennzeichen und Seriennummern werden in Ihrem Browser verschlüsselt.",
-            "description": "Der Server speichert diese Felder nur verschlüsselt, mit einem Schlüssel, den er nicht besitzt: Selbst der Betreiber kann sie nicht lesen. Ihr Passwort öffnet den Tresor bei jeder Anmeldung; sonst ist nichts zu tun.",
+            "description": "Der Server speichert diese Felder nur verschlüsselt, mit einem Schlüssel, den er nicht besitzt: Selbst der Betreiber kann sie nicht lesen. Einzige Ausnahme: Was Sie mit Ihrem Haushalt teilen, auch eine gemeinsame Steuererklärung, wird im Klartext gespeichert, damit alle es lesen können. Ihr Passwort öffnet den Tresor bei jeder Anmeldung; sonst ist nichts zu tun.",
             "status": {
                 "active": "Tresor aktiv",
                 "migrating": "Verschlüsselung läuft · {count} Element(e) verbleibend",
@@ -6712,6 +6713,7 @@
             "estimatedValueHint": "Mit diesem Wert wird eine Bewertung mit heutigem Datum gespeichert.",
             "currencyDefaultHint": "Standard: {currency}. Die Währung kann später nicht mehr geändert werden.",
             "currencyLockedHint": "Die Währung eines Vermögenswerts kann nicht geändert werden.",
+            "currencyFromAccountHint": "Währung des verknüpften Kontos. Sie kann später nicht mehr geändert werden.",
             "typeLockedHint": "Die Art eines Vermögenswerts kann nicht geändert werden.",
             "soldHint": "Ein veräusserter Vermögenswert bleibt in der Liste «Veräussert», zählt aber nicht mehr zum Nettovermögen.",
             "accountHint": "Aktive Konten, deren Inhaber Sie sind. Der Wert des Vermögenswerts folgt ihrem Saldo.",
@@ -8174,13 +8176,14 @@
         },
         "joint": {
             "label": "Gemeinsame Erklärung",
-            "hint": "Ein anderer Erwachsener des Haushalts muss annehmen. Vorher werden seine Konten nicht gelesen.",
+            "hint": "Ein anderer Erwachsener des Haushalts muss annehmen. Vorher werden seine Konten nicht gelesen. Namen, AHV-Nummern, Notizen und Belege sind für beide lesbar, ohne den Schutz des Tresors.",
             "partner": "Zweite erwachsene Person",
             "banner": "Ihnen wird eine gemeinsame Erklärung für {year} ({canton}) vorgeschlagen.",
             "accept": "Annehmen",
             "refuse": "Ablehnen",
             "waiting": "Warten auf die andere erwachsene Person.",
-            "frozen": "Diese gemeinsame Erklärung ist eingefroren. Sie wird nicht kopiert."
+            "frozen": "Diese gemeinsame Erklärung ist eingefroren. Sie wird nicht kopiert.",
+            "files": "Gemeinsame Erklärung: Die andere erwachsene Person kann die Belege öffnen. Sie werden ohne den Schutz des Tresors gespeichert."
         },
         "importExisting": "Bestehende Steuererklärung importieren",
         "actions": {
@@ -8547,7 +8550,7 @@
         },
         "accept": "Übernehmen",
         "documentsTitle": "Belege",
-        "documentGone": "{name}: Datei zusammen mit dem Konto der Person gelöscht, die sie abgelegt hatte.",
+        "documentGone": "{name}: Datei von der Person gelöscht, die sie abgelegt hatte.",
         "attach": "Datei anhängen",
         "line": "Zeile",
         "importStatement": "eCH-0196-Auszug importieren",
@@ -8703,7 +8706,7 @@
             "detected": "{count} Betrag erkannt, im entsprechenden Tab zu bestätigen. | {count} Beträge erkannt, in den entsprechenden Tabs zu bestätigen.",
             "spouse": "Ehepartner",
             "acceptSelected": "Auswahl übernehmen ({count})",
-            "unmapped": "{count} gelesene Zeile ohne Entsprechung in der Anwendung",
+            "unmapped": "{count} gelesene Zeile ohne Entsprechung in der Anwendung | {count} gelesene Zeilen ohne Entsprechung in der Anwendung",
             "code": "Code {code}, S. {page}",
             "split": "{verified} durch ein Total geprüft, {toCheck} zu prüfen.",
             "wrongForm": "Dieses PDF ist ein Formular {formCanton} {formYear}, die Steuererklärung ist {canton} {year}. Nichts gilt als geprüft.",

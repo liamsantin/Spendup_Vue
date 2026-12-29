@@ -7,7 +7,7 @@ import FileSyncBadge from '@/features/files/components/sync/FileSyncBadge.vue';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { fileSizeParts, formatDocumentDate, formatInstant } from '@/features/files/format';
 import type { FileDto } from '@/features/files/types';
-import { isSendableFile } from '@/features/exchanges/format';
+import { canSendFile } from '@/features/exchanges/format';
 import { isCipher } from '@/features/vault/crypto';
 
 const props = defineProps<{
@@ -107,7 +107,7 @@ function onDoubleClick(event: MouseEvent) {
                     <DownloadIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
-                    v-if="!elsewhere && isSendableFile(file)"
+                    v-if="!elsewhere && canSendFile(file)"
                     type="button"
                     class="su-orb"
                     :disabled="acting"

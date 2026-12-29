@@ -167,7 +167,10 @@ function originalKey(evt: CalendarEvent, start: Date): string {
     return evt.isFullDay ? `${ymdOf(start)}T00:00:00Z` : `${start.toISOString().slice(0, 19)}Z`;
 }
 
-/** Occurrences de l'événement qui touchent [from, to] (dates incluses). */
+/**
+ * Occurrences de l'événement qui touchent [from, to] (dates incluses), par début. Une occurrence déplacée se montre à sa nouvelle
+ * date, même si sa date d'origine est après `to`, tant que la règle donne encore celle-ci.
+ */
 export function expandDemoEvent(evt: DemoCalendarEvent, from: string, to: string): CalendarOccurrence[] {
     const rule = evt.recurrenceRule ? ruleParts(evt.recurrenceRule) : null;
     const count = rule?.get('COUNT') ? Number(rule.get('COUNT')) : null;
@@ -177,14 +180,19 @@ export function expandDemoEvent(evt: DemoCalendarEvent, from: string, to: string
         : 0;
     const durationMs = evt.isFullDay ? 0 : Date.parse(evt.endUtc ?? evt.startUtc!) - Date.parse(evt.startUtc!);
 
+    const lastMoved = Object.keys(evt.exceptions)
+        .filter((key) => evt.exceptions[key].startUtc || evt.exceptions[key].startDate)
+        .sort()
+        .at(-1);
+
     const items: CalendarOccurrence[] = [];
     let n = 0;
     for (const start of starts(evt)) {
         n += 1;
         if (count != null && n > count) break;
         if (until && start > until) break;
-        if (ymdOf(start) > to) break;
         const key = originalKey(evt, start);
+        if (ymdOf(start) > to && (!lastMoved || key > lastMoved)) break;
         const override = evt.exceptions[key];
         if (override?.cancelled) continue;
         const startDate = evt.isFullDay ? ymdOf(start) : null;
@@ -205,11 +213,14 @@ export function expandDemoEvent(evt: DemoCalendarEvent, from: string, to: string
             color: null,
             isRecurring: !!evt.recurrenceRule,
             isModified: !!override,
+            lieu: override?.lieu ?? evt.lieu,
+            description: override?.description ?? evt.description,
             sharedBy: null
         };
         if (occurrenceDays(occurrence).some((day) => day >= from && day <= to)) items.push(occurrence);
     }
-    return items;
+    const startOf = (item: CalendarOccurrence) => Date.parse((item.startUtc ?? item.startDate)!);
+    return items.sort((a, b) => startOf(a) - startOf(b));
 }
 
 export function toEventResponse(evt: DemoCalendarEvent): CalendarEvent {
@@ -277,12 +288,86 @@ function stripLimits(rule: string): string {
         .join(';');
 }
 
-/** Règle arrêtée juste avant l'occurrence `occurrenceStart`. */
+/**
+ * Règle arrêtée à la veille de l'occurrence `occurrenceStart`, 23:59:59 à l'heure locale : avancer ensuite l'heure de la série
+ * ne fait pas revenir l'occurrence coupée.
+ */
 function untilBefore(evt: DemoCalendarEvent, occurrenceStart: string): string {
+    const start = new Date(occurrenceStart);
     const until = evt.isFullDay
         ? addDaysYmd(occurrenceStart.slice(0, 10), -1).replaceAll('-', '')
-        : utcStamp(new Date(Date.parse(occurrenceStart) - 1000));
+        : utcStamp(new Date(start.getFullYear(), start.getMonth(), start.getDate(), 0, 0, -1));
     return `${stripLimits(evt.recurrenceRule!)};UNTIL=${until}`;
+}
+
+/**
+ * Règle de la suite d'une série coupée à `from` : elle s'arrête où la série s'arrêtait. UNTIL ne change pas ; un COUNT inchangé perd
+ * les occurrences restées dans la première partie.
+ */
+function keepEnd(rule: string, evt: DemoCalendarEvent, from: string): string {
+    const total = ruleParts(rule).get('COUNT');
+    if (!total || ruleParts(evt.recurrenceRule!).get('COUNT') !== total) return rule;
+    let before = 0;
+    for (const start of starts(evt)) {
+        if (originalKey(evt, start) >= from) break;
+        before += 1;
+    }
+    const left = Math.max(1, Number(total) - before);
+    return rule
+        .split(';')
+        .map((part) => (/^COUNT=/i.test(part) ? `COUNT=${left}` : part))
+        .join(';');
+}
+
+/** Date et heure locales sur une échelle sans changement d'heure. */
+const wallClock = (at: Date) => Date.UTC(at.getFullYear(), at.getMonth(), at.getDate(), at.getHours(), at.getMinutes());
+
+function fromWallClock(value: number): Date {
+    const at = new Date(value);
+    return new Date(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate(), at.getUTCHours(), at.getUTCMinutes());
+}
+
+/** Plus petit écart entre deux occurrences de la série. */
+function smallestGap(evt: CalendarEvent): number {
+    let gap = Infinity;
+    let previous: number | null = null;
+    let n = 0;
+    for (const start of starts(evt)) {
+        const current = wallClock(start);
+        if (previous != null) gap = Math.min(gap, current - previous);
+        previous = current;
+        if (++n >= 60) break;
+    }
+    return gap;
+}
+
+/**
+ * Exceptions d'une série passée de `before` à `after` : leur repère d'origine suit le décalage. Une occurrence déplacée à la main
+ * garde son horaire. Au-delà d'une occurrence d'écart, seule l'heure suit.
+ */
+function followSeries(exceptions: Record<string, Override>, before: CalendarEvent, after: CalendarEvent): Record<string, Override> {
+    let delta = wallClock(seriesStart(after)) - wallClock(seriesStart(before));
+    if (!delta) return exceptions;
+    if (Math.abs(delta) >= smallestGap(before)) {
+        if (before.isFullDay) return exceptions;
+        const timeOfDay = (evt: CalendarEvent) => wallClock(seriesStart(evt)) % 86_400_000;
+        delta = timeOfDay(after) - timeOfDay(before);
+    }
+    const followed: Record<string, Override> = {};
+    for (const [key, override] of Object.entries(exceptions)) {
+        const original = before.isFullDay ? parseYmd(key.slice(0, 10)) : new Date(key);
+        const start = fromWallClock(wallClock(original) + delta);
+        const moved = { ...override };
+        if (before.isFullDay && override.startDate === ymdOf(original)) {
+            moved.startDate = ymdOf(start);
+            if (override.endDate) moved.endDate = addDaysYmd(override.endDate, Math.round(delta / 86_400_000));
+        } else if (override.startUtc && Date.parse(override.startUtc) === original.getTime()) {
+            moved.startUtc = start.toISOString();
+            if (override.endUtc) moved.endUtc = new Date(start.getTime() + Date.parse(override.endUtc) - original.getTime()).toISOString();
+        }
+        followed[originalKey(before, start)] = moved;
+    }
+    return followed;
 }
 
 function applySeries(evt: DemoCalendarEvent, body: UpdateCalendarEventPayload) {
@@ -310,16 +395,17 @@ export function updateDemoEvent(
     ensureVersion(evt, body.rowVersion);
     const scope: CalendarEventScope = body.scope ?? 'series';
     let result = evt;
+    if (scope !== 'series' && !body.occurrenceStart) throw new AppError('occurrenceStart est obligatoire pour cette portée.', 400);
 
     if (scope === 'occurrence') {
         requireRecurring(evt);
-        const key = body.occurrenceStart;
-        if (!key) throw new AppError('occurrenceStart est obligatoire pour cette portée.', 400);
+        const key = body.occurrenceStart!;
         const override = (evt.exceptions[key] ??= {});
         override.cancelled = false;
         if (body.title !== undefined) override.title = requireTitle(body.title);
-        if (body.description !== undefined) override.description = emptyToNull(body.description);
-        if (body.lieu !== undefined) override.lieu = emptyToNull(body.lieu);
+        // vidé pour cette occurrence : texte vide, nul reprendrait celui de la série
+        if (body.description !== undefined) override.description = emptyToNull(body.description) ?? '';
+        if (body.lieu !== undefined) override.lieu = emptyToNull(body.lieu) ?? '';
         if (body.startUtc) override.startUtc = body.startUtc;
         if (body.endUtc) override.endUtc = body.endUtc;
         if (body.startDate) override.startDate = body.startDate;
@@ -338,25 +424,24 @@ export function updateDemoEvent(
             next.endUtc = body.endUtc ?? new Date(Date.parse(next.startUtc) + duration).toISOString();
             next.timezone = body.timezone ?? evt.timezone;
         }
-        next.recurrenceRule =
-            body.recurrenceRule === undefined
-                ? evt
-                      .recurrenceRule!.split(';')
-                      .filter((part) => !/^COUNT=/i.test(part))
-                      .join(';')
-                : emptyToNull(body.recurrenceRule);
+        const rule = body.recurrenceRule === undefined ? evt.recurrenceRule : emptyToNull(body.recurrenceRule);
+        next.recurrenceRule = rule && keepEnd(rule, evt, from);
         if (body.title !== undefined) next.title = requireTitle(body.title);
         if (body.description !== undefined) next.description = emptyToNull(body.description);
         if (body.lieu !== undefined) next.lieu = emptyToNull(body.lieu);
+        const moved: Record<string, Override> = {};
         for (const key of Object.keys(evt.exceptions).filter((key) => key >= from)) {
-            next.exceptions[key] = evt.exceptions[key];
+            moved[key] = evt.exceptions[key];
             delete evt.exceptions[key];
         }
+        next.exceptions = followSeries(moved, { ...evt, startUtc: from, startDate: from.slice(0, 10) }, next);
         evt.recurrenceRule = untilBefore(evt, from);
         events.push(next);
         result = next;
     } else {
+        const before = { ...evt };
         applySeries(evt, body);
+        if (before.recurrenceRule) evt.exceptions = followSeries(evt.exceptions, before, evt);
     }
 
     if (body.reminders) result.reminders = cleanReminders(body.reminders);
