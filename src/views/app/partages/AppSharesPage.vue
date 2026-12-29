@@ -8,6 +8,9 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
+import { useNotificationsStore } from '@/features/notifications';
+import { useLiveReload } from '@/features/notifications/composables/useLiveReload';
+import { recurrencesOnAccount } from '@/features/recurring-payments/api';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 
 type AccountRow = {
@@ -31,18 +34,48 @@ type Line = {
     mine: boolean;
     href: string;
     withdraw?: () => Promise<void>;
+    /** Texte à confirmer avant le retrait ; par défaut, `confirmWithdraw`. */
+    warning?: () => Promise<string>;
     revoke?: () => Promise<void>;
     leave?: () => Promise<void>;
 };
 
 const { t } = useI18n();
 const router = useRouter();
+const notifications = useNotificationsStore();
 const loading = ref(true);
+const busy = ref(false);
 const error = ref<string | null>(null);
 const lines = ref<Line[]>([]);
 
 const mine = computed(() => lines.value.filter((line) => line.mine));
 const theirs = computed(() => lines.value.filter((line) => !line.mine));
+
+function roleLabel(role?: string): string {
+    return role ? t(`comptesPage.roles.${role}`) : '';
+}
+
+function describe(line: Line): string {
+    return [t(`sharesPage.kinds.${line.kind}`), line.withWhom, line.right].filter(Boolean).join(' · ');
+}
+
+/** L’API n’annonce un compte qu’aux autres : ici, on l’annonce soi-même aux listes de comptes et d’opérations déjà chargées. */
+async function withdrawAccount(accountPublicId: string) {
+    const { isOwned } = (await fetchWrapper.post(`/api/accounts/${accountPublicId}/personal`)) as AccountRow;
+    notifications.dispatchLocalAccountChanged({ change: isOwned ? 'transactionUpdated' : 'revoked', accountPublicId });
+}
+
+/** Les récurrences du compte partent avec lui : elles sont nommées avant de confirmer. */
+async function accountWarning(accountPublicId: string): Promise<string> {
+    const names = (await recurrencesOnAccount(accountPublicId)).map((item) => item.name);
+    const question = t('sharesPage.confirmWithdraw');
+    return names.length ? `${question}\n\n${t('sharesPage.withdrawRecurrences', { names: names.join(', ') })}` : question;
+}
+
+async function leaveAccount(accountPublicId: string) {
+    await fetchWrapper.post(`/api/accounts/${accountPublicId}/shares/leave`);
+    notifications.dispatchLocalAccountChanged({ change: 'revoked', accountPublicId });
+}
 
 async function load() {
     loading.value = true;
@@ -64,12 +97,11 @@ async function load() {
                     kind: 'account',
                     title: account.name,
                     withWhom: t('sharesPage.withFamily'),
-                    right: account.myRole ?? '',
+                    right: roleLabel(account.myRole),
                     mine: canWithdraw,
                     href: '/app/finances/comptes',
-                    withdraw: canWithdraw
-                        ? () => fetchWrapper.post(`/api/accounts/${account.publicId}/personal`) as Promise<void>
-                        : undefined
+                    withdraw: canWithdraw ? () => withdrawAccount(account.publicId) : undefined,
+                    warning: () => accountWarning(account.publicId)
                 });
                 continue;
             }
@@ -78,11 +110,11 @@ async function load() {
                     key: `lent-${account.publicId}`,
                     kind: 'friend',
                     title: account.name,
-                    withWhom: t('sharesPage.kinds.friend'),
-                    right: account.myRole ?? '',
+                    withWhom: '',
+                    right: roleLabel(account.myRole),
                     mine: false,
                     href: '/app/finances/comptes',
-                    leave: () => fetchWrapper.post(`/api/accounts/${account.publicId}/shares/leave`) as Promise<void>
+                    leave: () => leaveAccount(account.publicId)
                 });
                 continue;
             }
@@ -93,7 +125,7 @@ async function load() {
                     kind: 'friend',
                     title: account.name,
                     withWhom: t('sharesPage.withPerson', { name: share.displayName }),
-                    right: share.role,
+                    right: roleLabel(share.role),
                     mine: true,
                     href: '/app/finances/comptes',
                     revoke: () => fetchWrapper.delete(`/api/accounts/${account.publicId}/shares/${share.userPublicId}`) as Promise<void>
@@ -132,14 +164,26 @@ async function load() {
     }
 }
 
-async function act(run: () => Promise<void>, confirmText?: string) {
-    if (confirmText && !window.confirm(confirmText)) return;
+// Un autre membre partage ou reprend un élément.
+const reload = useLiveReload(load, [
+    notifications.subscribeToAccountChanged,
+    notifications.subscribeToBudgetChanged,
+    notifications.subscribeToSavingsGoalChanged
+]);
+
+async function act(run: () => Promise<void>, confirmText?: string | (() => Promise<string>)) {
+    if (busy.value) return;
+    busy.value = true;
     error.value = null;
     try {
+        const question = typeof confirmText === 'function' ? await confirmText() : confirmText;
+        if (question && !window.confirm(question)) return;
         await run();
-        await load();
+        await reload();
     } catch (e: unknown) {
         error.value = e instanceof Error ? e.message : String(e);
+    } finally {
+        busy.value = false;
     }
 }
 
@@ -151,7 +195,7 @@ onMounted(() => {
 <template>
     <AppPageShell :title="t('sharesPage.title')" :subtitle="t('sharesPage.subtitle')">
         <AppAlert v-if="error" type="error" class="su-alert" closable @dismiss="error = null">{{ error }}</AppAlert>
-        <p v-if="loading" class="shares-page__empty">…</p>
+        <p v-if="loading && lines.length === 0" class="shares-page__empty">…</p>
         <p v-else-if="lines.length === 0" class="shares-page__empty">{{ t('sharesPage.empty') }}</p>
         <template v-else>
             <section>
@@ -161,15 +205,22 @@ onMounted(() => {
                     <li v-for="line in mine" :key="line.key">
                         <button type="button" class="shares-page__open" @click="router.push(line.href)">
                             <strong>{{ line.title }}</strong>
-                            <span
-                                >{{ t(`sharesPage.kinds.${line.kind}`) }} · {{ line.withWhom
-                                }}<template v-if="line.right"> · {{ line.right }}</template></span
-                            >
+                            <span>{{ describe(line) }}</span>
                         </button>
-                        <button v-if="line.withdraw" type="button" @click="act(line.withdraw, t('sharesPage.confirmWithdraw'))">
+                        <button
+                            v-if="line.withdraw"
+                            type="button"
+                            :disabled="busy"
+                            @click="act(line.withdraw, line.warning ?? t('sharesPage.confirmWithdraw'))"
+                        >
                             {{ t('sharesPage.withdraw') }}
                         </button>
-                        <button v-if="line.revoke" type="button" @click="act(line.revoke, t('sharesPage.confirmWithdraw'))">
+                        <button
+                            v-if="line.revoke"
+                            type="button"
+                            :disabled="busy"
+                            @click="act(line.revoke, t('sharesPage.confirmWithdraw'))"
+                        >
                             {{ t('sharesPage.revoke') }}
                         </button>
                     </li>
@@ -182,12 +233,11 @@ onMounted(() => {
                     <li v-for="line in theirs" :key="line.key">
                         <button type="button" class="shares-page__open" @click="router.push(line.href)">
                             <strong>{{ line.title }}</strong>
-                            <span
-                                >{{ t(`sharesPage.kinds.${line.kind}`) }} · {{ line.withWhom
-                                }}<template v-if="line.right"> · {{ line.right }}</template></span
-                            >
+                            <span>{{ describe(line) }}</span>
                         </button>
-                        <button v-if="line.leave" type="button" @click="act(line.leave)">{{ t('sharesPage.leave') }}</button>
+                        <button v-if="line.leave" type="button" :disabled="busy" @click="act(line.leave)">
+                            {{ t('sharesPage.leave') }}
+                        </button>
                     </li>
                 </ul>
             </section>

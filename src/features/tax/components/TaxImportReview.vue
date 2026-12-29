@@ -73,7 +73,7 @@ function money(value: number) {
         </p>
 
         <details v-if="unmapped.length" class="tax-review__unmapped">
-            <summary>{{ t('taxPage.review.unmapped', { count: unmapped.length }) }}</summary>
+            <summary>{{ t('taxPage.review.unmapped', { count: unmapped.length }, unmapped.length) }}</summary>
             <ul class="tax-review__list">
                 <li v-for="line in unmapped" :key="`${line.code}|${line.person}`" class="tax-review__row">
                     <span class="tax-review__label">{{ line.label }}</span>

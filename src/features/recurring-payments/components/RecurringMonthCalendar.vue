@@ -9,6 +9,7 @@ defineOptions({ name: 'RecurringMonthCalendar' });
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { dayOfYmd, formatSignedPlannedAmount, isExpenseTemplate, todayLocalYmd } from '@/features/recurring-payments/format';
+import { recurringCurrentAmount } from '@/features/recurring-payments/price-changes';
 import type { RecurringExpense, RecurringIncome, RecurringKind } from '@/features/recurring-payments/types';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
@@ -45,7 +46,7 @@ const ticks = computed<Tick[]>(() => {
         const dues = item.upcomingDues?.length
             ? item.upcomingDues.map((due) => ({ id: due.publicId, date: due.scheduledAt, amount: due.plannedAmount }))
             : item.nextDueDate
-              ? [{ id: 'next', date: item.nextDueDate, amount: item.plannedAmount }]
+              ? [{ id: 'next', date: item.nextDueDate, amount: recurringCurrentAmount(item) }]
               : [];
         for (const due of dues) {
             if (!due.date.startsWith(monthPrefix.value)) continue;

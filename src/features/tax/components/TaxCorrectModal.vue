@@ -6,6 +6,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
+import { parseGuidedAmount } from '@/features/tax/guided-totals';
 import type { TaxCompetence, TaxLine } from '@/features/tax/types';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
@@ -55,12 +56,7 @@ watch(competence, () => {
     amount.value = textOf(currentAmount.value);
 });
 
-const parsed = computed<number | null | undefined>(() => {
-    const trimmed = amount.value.trim().replace(/\s/g, '').replace(/'/g, '').replace(',', '.');
-    if (trimmed === '') return null;
-    const value = Number(trimmed);
-    return Number.isFinite(value) && value >= 0 ? value : undefined;
-});
+const parsed = computed(() => parseGuidedAmount(amount.value));
 
 const canSubmit = computed(
     () => !props.saving && parsed.value !== undefined && parsed.value !== currentAmount.value && reason.value.trim().length > 0

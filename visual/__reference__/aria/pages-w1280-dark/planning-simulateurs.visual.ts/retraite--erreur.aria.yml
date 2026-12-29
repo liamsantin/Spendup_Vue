@@ -35,7 +35,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -81,12 +81,14 @@
   - text: CHF
   - paragraph: /Montant mensuel de votre extrait de compte AVS\. La 13e rente est ajoutée au calcul \(× \d+ \/ \d+\)\./
   - text: Votre certificat LPP indique
+  - 'button "Certificat de prévoyance : Document que votre caisse de pension vous remet chaque année pour résumer votre situation dans le 2e pilier."'
   - combobox "Votre certificat LPP indique": Une rente annuelle projetée
   - text: Rente LPP annuelle projetée
   - textbox "Rente LPP annuelle projetée": /\d+/
   - text: CHF
   - paragraph: Rente annuelle à l’âge de la retraite, selon votre certificat. Laissez vide si vous n’avez pas de LPP.
   - text: Capital 3e pilier a
+  - 'button "3e pilier (3a) : Épargne de retraite privée et facultative, déductible du revenu imposable jusqu’à un maximum annuel, mais en principe bloquée."'
   - textbox "Capital 3e pilier a": /\d+/
   - text: CHF
   - paragraph: Total de vos avoirs 3a, actuel ou projeté. Laissez vide si vous n’en avez pas.

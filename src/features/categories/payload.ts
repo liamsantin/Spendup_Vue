@@ -1,4 +1,5 @@
 import {
+    categoriesInScope,
     emptyToNull,
     findCategoryInTree,
     flattenCategories,
@@ -73,7 +74,7 @@ export function isDuplicateName(
 
 function commonFields(
     fields: CategoryFormFields,
-    roots: readonly Category[],
+    knownRoots: readonly Category[],
     options: { excludePublicId?: string | null } = {}
 ):
     | BuildCategoryPayloadFail
@@ -87,6 +88,10 @@ function commonFields(
           taxNature: string | null;
           spendingKind: SpendingKind | null;
       } {
+    // Parents et doublons se cherchent dans un seul plan : celui de la catégorie modifiée, sinon celui choisi à la création.
+    const edited = options.excludePublicId ? findCategoryInTree(knownRoots, options.excludePublicId) : null;
+    const roots = categoriesInScope(knownRoots, edited ? edited.isFamily === true : fields.family);
+
     if (!CATEGORY_TYPES.includes(fields.type)) {
         return fail('typeInvalid', 'type');
     }

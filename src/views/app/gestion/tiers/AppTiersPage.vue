@@ -7,6 +7,7 @@ import { ArrowLeftIcon, FileExportIcon, PencilIcon, PlusIcon, SendIcon } from 'v
 import AppBoard from '@/components/shared/board/AppBoard.vue';
 import AppBoardSearch from '@/components/shared/board/AppBoardSearch.vue';
 import { useBoardSearch } from '@/components/shared/board/useBoardSearch';
+import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
 import AppChoiceList from '@/components/shared/dropdown-filter/AppChoiceList.vue';
 import AppDropdownFilter from '@/components/shared/dropdown-filter/AppDropdownFilter.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
@@ -28,9 +29,11 @@ import type { TierNature } from '@/features/tiers/types';
 import TierCreateMenu from '@/features/tiers/components/TierCreateMenu.vue';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import TierDetail, { type TierDetailTab } from '@/features/tiers/components/TierDetail.vue';
+import { useFamilyManagement } from '@/features/family/sharing';
 import { TIER_NATURE_ICONS, TIER_NATURE_TONES } from '@/features/tiers/natureUi';
 import { TIERS_PATH, tierPublicIdFromPath } from '@/features/tiers/paths';
 const { t } = useI18n();
+const { canManage } = useFamilyManagement();
 const route = useRoute();
 const router = useRouter();
 const store = useTiersStore();
@@ -161,6 +164,8 @@ function onCreate(nature?: TierNature) {
     const resolved = nature ?? (isTierNature(filterNature.value) ? filterNature.value : null);
     directoryRef.value?.openCreate(resolved);
 }
+
+useCreateFromQuery(onCreate, () => !store.acting && !!directoryRef.value);
 </script>
 
 <template>
@@ -176,7 +181,7 @@ function onCreate(nature?: TierNature) {
                 {{ t('common.back') }}
             </button>
             <button
-                v-if="!notFound && detailTier"
+                v-if="!notFound && detailTier && canManage(detailTier)"
                 type="button"
                 class="su-btn su-btn--ink"
                 :disabled="store.acting"

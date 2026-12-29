@@ -2,6 +2,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { i18n } from '@/plugins/i18n';
 import { createTestPinia } from '@/test/pinia';
+import type { Family } from '@/features/family/types';
 import type { Tier, TierWritePayload } from '@/features/tiers/types';
 
 const api = vi.hoisted(() => ({ create: vi.fn(), update: vi.fn() }));
@@ -9,6 +10,7 @@ vi.mock('@/features/tiers/api', () => ({ tiersApi: api }));
 vi.mock('@/features/notifications', () => ({ useNotificationsStore: () => ({ subscribeToTierChanged: vi.fn() }) }));
 
 import TierFormModal from '@/features/tiers/components/modals/TierFormModal.vue';
+import { useFamilyStore } from '@/features/family/stores/family-store';
 
 /** Cadre de la modale réduit à ses emplacements ; les textes sont les vrais, une erreur de lecture vide le formulaire. */
 const stubs = {
@@ -115,6 +117,35 @@ describe('modale d’un tiers', () => {
         await wrapper.setProps({ modelValue: false });
         await open(wrapper);
         expect(['name', 'iban', 'email', 'phone', 'website', 'notes'].map((id) => value(wrapper, id))).toEqual(['', '', '', '', '', '']);
+    });
+
+    it('un responsable crée un tiers du foyer, un simple membre n’a pas l’option', async () => {
+        const family = useFamilyStore();
+        family.family = { name: 'Famille', permissions: { canManageResources: false } } as Family;
+        const wrapper = mountModal({ defaultNature: 'company' });
+        await open(wrapper);
+        const share = () => wrapper.find('[data-test="family-share-switch"]');
+        expect(share().exists()).toBe(false);
+
+        family.family = { name: 'Famille', permissions: { canManageResources: true } } as Family;
+        await flushPromises();
+        expect(share().text()).toContain('Tiers du foyer, en plus de vos tiers personnels.');
+        await wrapper.get('#tier-form-name').setValue('Régie du Lac');
+        await share().get('input').setValue(true);
+        await save(wrapper);
+        expect(api.create).toHaveBeenLastCalledWith(expect.objectContaining({ name: 'Régie du Lac', family: true }));
+
+        // la création suivante repart éteinte, sauf depuis un élément du foyer
+        for (const defaultFamily of [false, true]) {
+            await wrapper.setProps({ modelValue: false, defaultFamily });
+            await open(wrapper);
+            expect(share().get<HTMLInputElement>('input').element.checked).toBe(defaultFamily);
+        }
+
+        // un tiers existant ne change pas d'annuaire ici
+        const existing = mountModal({ tier: { ...association, isFamily: true } });
+        await open(existing);
+        expect(existing.find('[data-test="family-share-switch"]').exists()).toBe(false);
     });
 
     it('affiche l’exemple d’adresse et l’erreur d’une adresse invalide', async () => {

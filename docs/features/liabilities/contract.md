@@ -42,6 +42,7 @@ Inconnu, d’un autre utilisateur ou supprimé : **404** neutre (`Passif introuv
 - `initialAmount` > 0 ; `0 ≤ remainingAmount ≤ initialAmount`. Création : restant vide → `null` (= initial). PUT : restant obligatoire (vide → initial).
 - `interestRate` optionnel, 0–100, trois décimales max (`parseInterestRate`).
 - Dates `yyyy-MM-dd` ; `plannedEndDate ≥ startDate`.
+- Charge récurrente liée : seules celles de la devise du passif sont proposées (plus celle déjà liée) ; changer la devise vide une charge qui ne convient plus.
 - Devise optionnelle à la création (`null` = settings), figée ensuite : le PUT renvoie la devise stockée (`lockedCurrency`, sinon `currencyLocked`).
 - Statut dérivé : `rembourse` à restant nul, sinon `active`. L’interrupteur « Annulé » envoie `status: "annule"`, qui colle (même via `remaining-amount`).
 - Geste rapide `buildSetRemainingAmountPayload` : un seul champ, bornes 0–initial. Désactivé sur un passif annulé.

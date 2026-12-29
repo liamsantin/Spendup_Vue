@@ -54,7 +54,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -149,6 +149,7 @@
   - text: La devise ne peut plus être modifiée après la création du compte. Solde initial
   - spinbutton "Solde initial" [required]: /\d+\.\d+/
   - text: CHF IBAN
+  - 'button "IBAN : Numéro international d’un compte bancaire, à communiquer pour recevoir un paiement et à saisir pour en faire un."'
   - textbox "IBAN": /CH93 \d+ \d+ \d+ \d+ 7/
   - text: N° de compte
   - textbox "N° de compte"

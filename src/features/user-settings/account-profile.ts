@@ -1,4 +1,4 @@
-import type { UpdateProfilePayload } from '@/features/auth';
+import type { Me, UpdateProfilePayload } from '@/features/auth';
 
 export type ProfileSnapshot = {
     firstName: string | null;
@@ -35,6 +35,21 @@ export function buildProfilePayload(fields: {
         streetNumber: emptyToNull(fields.streetNumber),
         countryId: fields.countryId,
         canton: fields.countryId === null ? null : fields.canton
+    };
+}
+
+/** Profil actuel avec quelques champs changés : `PUT /profile` remplace tout, un champ absent serait vidé. */
+export function profilePayloadWith(user: Me, changes: Partial<UpdateProfilePayload>): UpdateProfilePayload {
+    return {
+        firstName: user.firstName,
+        name: user.name,
+        phone: user.phone,
+        birthDate: user.birthDate,
+        street: user.street,
+        streetNumber: user.streetNumber,
+        countryId: user.countryId,
+        canton: user.canton ?? null,
+        ...changes
     };
 }
 

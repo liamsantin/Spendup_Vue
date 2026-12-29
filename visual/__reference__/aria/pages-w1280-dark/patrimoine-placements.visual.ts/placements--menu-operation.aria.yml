@@ -51,7 +51,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -106,18 +106,6 @@
         - columnheader "+/− value"
         - columnheader "Actions"
     - rowgroup:
-      - row /NESN Nestlé Action \d+ \d+\.\d+ CHF \d+\.\d+ CHF \d+ déc\. \d+ 1’\d+\.\d+ CHF \+\d+\.\d+ CHF \+\d+\.\d+ % Mettre à jour le cours de NESN Modifier l’instrument NESN/:
-        - cell "NESN Nestlé Action"
-        - cell /\d+/
-        - cell /\d+\.\d+ CHF/
-        - cell /\d+\.\d+ CHF \d+ déc\. \d+/
-        - cell /1’\d+\.\d+ CHF/
-        - cell /\+\d+\.\d+ CHF \+\d+\.\d+ %/
-        - cell "Mettre à jour le cours de NESN Modifier l’instrument NESN":
-          - button "Mettre à jour le cours de NESN":
-            - img
-          - button "Modifier l’instrument NESN":
-            - img
       - row /CHSPI iShares Core SPI ETF \d+ \d+\.\d+ CHF \d+\.\d+ CHF \d+ déc\. \d+ 2’\d+\.\d+ CHF \+\d+\.\d+ CHF \+\d+\.\d+ % Mettre à jour le cours de CHSPI Modifier l’instrument CHSPI/:
         - cell "CHSPI iShares Core SPI ETF"
         - cell /\d+/
@@ -129,6 +117,18 @@
           - button "Mettre à jour le cours de CHSPI":
             - img
           - button "Modifier l’instrument CHSPI":
+            - img
+      - row /NESN Nestlé Action \d+ \d+\.\d+ CHF \d+\.\d+ CHF \d+ déc\. \d+ 1’\d+\.\d+ CHF \+\d+\.\d+ CHF \+\d+\.\d+ % Mettre à jour le cours de NESN Modifier l’instrument NESN/:
+        - cell "NESN Nestlé Action"
+        - cell /\d+/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF \d+ déc\. \d+/
+        - cell /1’\d+\.\d+ CHF/
+        - cell /\+\d+\.\d+ CHF \+\d+\.\d+ %/
+        - cell "Mettre à jour le cours de NESN Modifier l’instrument NESN":
+          - button "Mettre à jour le cours de NESN":
+            - img
+          - button "Modifier l’instrument NESN":
             - img
   - heading "Journal des opérations" [level=2]
   - text: 2 opérations
@@ -148,16 +148,6 @@
         - columnheader "Montant"
         - columnheader "Actions"
     - rowgroup:
-      - row /\d+ avr\. \d+ NESN Nestlé Achat \d+ \d+\.\d+ CHF −1’\d+\.\d+ CHF Actions sur l’opération NESN/:
-        - cell /\d+ avr\. \d+/
-        - cell "NESN Nestlé"
-        - cell "Achat"
-        - cell /\d+/
-        - cell /\d+\.\d+ CHF/
-        - cell /−1’\d+\.\d+ CHF/
-        - cell "Actions sur l’opération NESN":
-          - button "Actions sur l’opération NESN" [expanded]:
-            - img
       - row /2 juil\. \d+ CHSPI iShares Core SPI Achat \d+ \d+\.\d+ CHF −1’\d+\.\d+ CHF Actions sur l’opération CHSPI/:
         - cell /2 juil\. \d+/
         - cell "CHSPI iShares Core SPI"
@@ -167,6 +157,16 @@
         - cell /−1’\d+\.\d+ CHF/
         - cell "Actions sur l’opération CHSPI":
           - button "Actions sur l’opération CHSPI":
+            - img
+      - row /\d+ avr\. \d+ NESN Nestlé Achat \d+ \d+\.\d+ CHF −1’\d+\.\d+ CHF Actions sur l’opération NESN/:
+        - cell /\d+ avr\. \d+/
+        - cell "NESN Nestlé"
+        - cell "Achat"
+        - cell /\d+/
+        - cell /\d+\.\d+ CHF/
+        - cell /−1’\d+\.\d+ CHF/
+        - cell "Actions sur l’opération NESN":
+          - button "Actions sur l’opération NESN" [expanded]:
             - img
 - status
 - alert

@@ -6,6 +6,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { MailIcon, PencilIcon, PhoneIcon, TrashIcon, WorldIcon, DotsVerticalIcon } from 'vue-tabler-icons';
 import { useRowTap } from '@/components/shared/board/useRowTap';
+import { useFamilyManagement } from '@/features/family/sharing';
 import { TIER_NATURE_ICONS, tierNatureTileClass } from '@/features/tiers/natureUi';
 import type { Tier } from '@/features/tiers/types';
 import { isCipher } from '@/features/vault/crypto';
@@ -24,6 +25,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const { canManage } = useFamilyManagement();
 
 const natureIcon = computed(() => TIER_NATURE_ICONS[props.tier.nature]);
 const natureLabel = computed(() => t(`tiersPage.natures.${props.tier.nature}`));
@@ -144,7 +146,7 @@ const tap = useRowTap(
             </p>
         </div>
 
-        <div class="tier-row__actions" @click.stop>
+        <div v-if="canManage(tier)" class="tier-row__actions" @click.stop>
             <div class="tier-row__orbs">
                 <button
                     type="button"

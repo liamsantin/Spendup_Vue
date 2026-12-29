@@ -10,7 +10,8 @@ import { useTagsStore } from '@/features/tags/stores/tags-store';
 import RecurringMonthCalendar from '@/features/recurring-payments/components/RecurringMonthCalendar.vue';
 import RecurringTemplateFormModal from '@/features/recurring-payments/components/modals/RecurringTemplateFormModal.vue';
 import { RECURRENCES_PATHS, recurrenceDetailPath, recurrencesPathForTab } from '@/features/recurring-payments/paths';
-import { canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
+import { useFamilyManagement } from '@/features/family/sharing';
+import { canEditRecurring, canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
 import RecurringTemplateTable from '@/features/recurring-payments/components/list/RecurringTemplateTable.vue';
 import {
     TEMPLATE_SORT_DEFAULT,
@@ -42,7 +43,9 @@ import type {
     RecurringKind
 } from '@/features/recurring-payments/types';
 import { RECURRING_PAGE_SIZE_DEFAULT, RECURRING_PAGE_SIZE_MAX } from '@/features/recurring-payments/types';
-import { userCurrency } from '@/features/user-settings/display-preferences';
+import { recurringCurrentAmount } from '@/features/recurring-payments/price-changes';
+import { ConvertedTotalNote } from '@/features/exchange-rates';
+import { useRecurringTotals } from '@/features/recurring-payments/composables/useRecurringTotals';
 import { recurringAnnualAmount, recurringWatchAlerts } from '@/features/recurring-payments/watch';
 
 const props = withDefaults(
@@ -73,6 +76,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
+const { canManage } = useFamilyManagement();
 const route = useRoute();
 const router = useRouter();
 const accountsStore = useAccountsStore();
@@ -119,7 +123,7 @@ function visibleOf(list: readonly (RecurringExpense | RecurringIncome)[]) {
     const maxAmount = parseAmountFilter(props.maxAmount);
     return filtered.filter((item) => {
         if (accountId && item.accountPublicId !== accountId) return false;
-        return amountInFilterRange(item.plannedAmount, minAmount, maxAmount);
+        return amountInFilterRange(recurringCurrentAmount(item), minAmount, maxAmount);
     });
 }
 
@@ -138,9 +142,15 @@ const items = computed(() => {
     const found = needle ? scoped.filter((item) => matchesRecurringSearch(needle, item.name, accountName(item.accountPublicId))) : scoped;
     return sortTemplatesBy(found, props.sort);
 });
+
+const { currency, usedRates, totalLabel } = useRecurringTotals(() =>
+    items.value.map((item) => ({ amount: recurringCurrentAmount(item), currency: item.currency }))
+);
+const plainAmount = (amount: number, code: string) => formatPlannedAmount(amount, code, locale.value);
+
 /**
  * Chiffres clés : équivalent mensuel des récurrences actives affichées, par nature
- * (calculé côté client à partir des listes chargées, devise de la première ligne).
+ * (calculé côté client à partir des listes chargées, au tarif de la prochaine échéance).
  */
 const figs = computed(() => {
     const natures: RecurringNature[] =
@@ -156,12 +166,16 @@ const figs = computed(() => {
     };
     return natures.map((nature) => {
         const rows = items.value.filter((item) => item.isActive && recurringNature(item) === nature);
-        const total = rows.reduce((sum, item) => sum + item.plannedAmount * recurringMonthlyFactor(item.frequency), 0);
-        const currency = rows[0]?.currency ?? userCurrency();
         return {
             key: nature,
             label: labels[nature],
-            value: formatPlannedAmount(total, currency, locale.value),
+            value: totalLabel(
+                rows.map((item) => ({
+                    amount: recurringCurrentAmount(item) * recurringMonthlyFactor(item.frequency),
+                    currency: item.currency
+                })),
+                plainAmount
+            ),
             tone: nature === 'incomes' ? 'su-pos' : ''
         };
     });
@@ -187,10 +201,12 @@ const watchPanel = computed(() => {
             )
         }));
     if (!subscriptions.length && !flagged.length) return null;
-    const yearly = subscriptions.reduce((sum, item) => sum + recurringAnnualAmount(item), 0);
     return {
         count: subscriptions.length,
-        yearly: formatPlannedAmount(yearly, subscriptions[0]?.currency ?? userCurrency(), locale.value),
+        yearly: totalLabel(
+            subscriptions.map((item) => ({ amount: recurringAnnualAmount(item), currency: item.currency })),
+            plainAmount
+        ),
         flagged
     };
 });
@@ -210,7 +226,7 @@ const nextDues = computed(() =>
                 item,
                 kind,
                 date: formatShortDayMonth(item.nextDueDate, locale.value),
-                amount: formatSignedPlannedAmount(item.plannedAmount, kind, item.currency, locale.value)
+                amount: formatSignedPlannedAmount(recurringCurrentAmount(item), kind, item.currency, locale.value)
             };
         })
 );
@@ -343,7 +359,7 @@ function exportCsv() {
         frequencyLabel(item),
         accountName(item.accountPublicId),
         item.nextDueDate ?? '',
-        item.plannedAmount,
+        recurringCurrentAmount(item),
         item.isActive ? t('recurrencesPage.badges.active') : t('recurrencesPage.badges.paused')
     ]);
     downloadCsv('recurrences', header, rows);
@@ -353,9 +369,8 @@ const visibleCount = computed(() => items.value.length);
 
 defineExpose({ openCreate, exportCsv, visibleCount });
 
-function canWrite(accountPublicId: string) {
-    const account = accountsStore.accounts.find((item) => item.publicId === accountPublicId);
-    return account ? canWriteRecurringOnAccount(account) : false;
+function canWrite(item: { accountPublicId: string; isFamily?: boolean }) {
+    return canManage(item) && canEditRecurring(item.accountPublicId, accountsStore.accounts);
 }
 
 async function confirmDelete() {
@@ -422,6 +437,7 @@ function loadMore() {
                         :show-kind="!listingKind"
                         :acting="store.acting"
                         :can-write="canWrite"
+                        :total-label="totalLabel"
                         @open="openDetail"
                         @edit="editTarget = $event"
                         @delete="deleteTarget = $event"
@@ -441,6 +457,7 @@ function loadMore() {
                             </div>
                         </dl>
                         <p class="recurring-aside__note">{{ t('recurrencesPage.figs.note') }}</p>
+                        <ConvertedTotalNote :rates="usedRates" :currency="currency" />
                     </section>
 
                     <section v-if="watchPanel" class="recurring-aside__block">

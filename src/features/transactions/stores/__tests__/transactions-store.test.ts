@@ -210,7 +210,7 @@ describe('useTransactionsStore', () => {
 
         await store.deleteTransaction('tx-1', { unlockPeriod: true });
         expect(store.items).toHaveLength(0);
-        expect(api.remove).toHaveBeenCalledWith('tx-1', true);
+        expect(api.remove).toHaveBeenCalledWith('tx-1', true, expect.any(String));
     });
 
     it('envoie filePublicIds à la création puis attache / détache sans rafraîchir le solde', async () => {

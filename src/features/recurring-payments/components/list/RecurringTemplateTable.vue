@@ -14,7 +14,11 @@ import {
     type RecurringNature,
     type TemplateSort
 } from '@/features/recurring-payments/format';
+import type { useRecurringTotals } from '@/features/recurring-payments/composables/useRecurringTotals';
+import { recurringCurrentAmount } from '@/features/recurring-payments/price-changes';
 import type { RecurringExpense, RecurringIncome, RecurringKind } from '@/features/recurring-payments/types';
+
+type TotalLabel = ReturnType<typeof useRecurringTotals>['totalLabel'];
 
 const GROUP_ORDER: RecurringNature[] = ['incomes', 'fixed', 'subscriptions'];
 
@@ -24,7 +28,9 @@ const props = withDefaults(
         sort: TemplateSort;
         showKind?: boolean;
         acting?: boolean;
-        canWrite: (accountPublicId: string) => boolean;
+        canWrite: (item: RecurringExpense | RecurringIncome) => boolean;
+        /** Total de montants dans la devise de la page. */
+        totalLabel: TotalLabel;
     }>(),
     { showKind: false, acting: false }
 );
@@ -47,7 +53,7 @@ type Group = {
     label: string;
     kind: RecurringKind;
     items: (RecurringExpense | RecurringIncome)[];
-    /** Somme des montants planifiés affichés (devise de la première ligne). */
+    /** Somme des montants affichés, convertie dans la devise de la page. */
     total: string;
 };
 
@@ -63,14 +69,16 @@ const groups = computed<Group[]>(() => {
         const items = buckets.get(key);
         if (!items?.length) return [];
         const kind = kindOf(items[0]);
-        const total = items.reduce((sum, item) => sum + item.plannedAmount, 0);
         return [
             {
                 key,
                 label: t(`recurrencesPage.groups.${key}`),
                 kind,
                 items,
-                total: formatSignedPlannedAmount(total, kind, items[0].currency, locale.value)
+                total: props.totalLabel(
+                    items.map((item) => ({ amount: recurringCurrentAmount(item), currency: item.currency })),
+                    (amount, currency) => formatSignedPlannedAmount(amount, kind, currency, locale.value)
+                )
             }
         ];
     });
@@ -90,7 +98,7 @@ const groups = computed<Group[]>(() => {
                 :template="item"
                 :kind="kindOf(item)"
                 :show-kind="showKind"
-                :can-write="canWrite(item.accountPublicId)"
+                :can-write="canWrite(item)"
                 :acting="acting"
                 @open="emit('open', $event)"
                 @edit="emit('edit', $event)"

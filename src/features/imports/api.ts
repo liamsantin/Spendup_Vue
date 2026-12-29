@@ -62,6 +62,7 @@ export const importsApi = {
         if (payload.mapping) form.append('mapping', JSON.stringify(payload.mapping));
         if (payload.importTemplatePublicId) form.append('importTemplatePublicId', payload.importTemplatePublicId);
         if (payload.paymentMethodPublicId) form.append('paymentMethodPublicId', payload.paymentMethodPublicId);
+        if (payload.dataImportPublicId) form.append('dataImportPublicId', payload.dataImportPublicId);
         return fetchWrapper.postForm('/api/imports', form, options) as Promise<Import>;
     },
 

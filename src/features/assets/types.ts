@@ -168,6 +168,8 @@ export type Asset = {
     updatedAt: string | null;
     /** Bien du foyer. Absent sur les réponses antérieures : traité comme personnel. */
     isFamily?: boolean;
+    /** Droit de modifier le bien et ses sous-éléments ; faux pour un simple membre sur un bien du foyer. Absent = vrai. */
+    canManage?: boolean;
 };
 
 export type AssetsListResult = {

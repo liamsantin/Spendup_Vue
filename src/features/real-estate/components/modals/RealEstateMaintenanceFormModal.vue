@@ -36,9 +36,8 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 const settings = useUserSettingsStore();
-const { store, fieldErrors, localError, currency, unitItems, clearErrors, applyPayloadError, applyError, ensureUnits } = useRealEstateForm(
-    () => props.assetPublicId
-);
+const { store, fieldErrors, localError, currency, family, unitItems, clearErrors, applyPayloadError, applyError, ensureUnits } =
+    useRealEstateForm(() => props.assetPublicId);
 
 const form = reactive<RealEstateMaintenanceFormFields>(emptyMaintenanceFormFields());
 
@@ -165,6 +164,7 @@ async function onSave() {
             <RealEstateFormRow :label="t('realEstatePage.form.fields.provider')" :error="fieldErrors.providerTierPublicId">
                 <TierPicker
                     v-model="form.providerTierPublicId"
+                    :family="family"
                     :label="t('realEstatePage.form.fields.provider')"
                     :none-label="t('realEstatePage.form.noTier')"
                     :fallback-label="maintenance?.providerTierName ?? undefined"

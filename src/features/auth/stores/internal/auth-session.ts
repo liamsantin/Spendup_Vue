@@ -18,6 +18,10 @@ import { useStepUpStore } from '@/features/auth/stores/step-up-store';
 import { useNotificationsStore } from '@/features/notifications/stores/notifications-store';
 import { stopNotificationsHub } from '@/features/notifications/hub';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
+import { useFamilyStore } from '@/features/family/stores/family-store';
+import { useProjectionsStore } from '@/features/projections/stores/projections-store';
+import { resetCalendarPreferences } from '@/features/calendar/composables/useCalendarPreferences';
+import { resetFlowScope } from '@/features/dashboard/flow-scope';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
@@ -245,6 +249,10 @@ export function createAuthSession() {
         useSharedDebtsStore().reset();
         useExchangesStore().reset();
         useNetWorthStore().reset();
+        useProjectionsStore().reset();
+        useFamilyStore().reset();
+        resetFlowScope();
+        resetCalendarPreferences();
         useSidebarNavStore().reset();
         useVaultStore().lock();
     }

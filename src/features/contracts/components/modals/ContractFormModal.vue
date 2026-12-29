@@ -246,6 +246,7 @@ async function onSave() {
                     <TierPicker
                         :id="`${fieldId}-tier`"
                         v-model="form.tierPublicId"
+                        :family="form.family"
                         :label="t('contractsPage.form.fields.tier')"
                         :none-label="t('contractsPage.form.noTier')"
                         hide-details="auto"

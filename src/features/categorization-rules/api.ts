@@ -22,11 +22,11 @@ export const categorizationRulesApi = {
         return fetchWrapper.put(`${BASE}/${encodeURIComponent(publicId)}`, body) as Promise<CategorizationRule>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`${BASE}/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`${BASE}/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     },
 
-    apply(body: ApplyCategorizationRulesPayload) {
-        return fetchWrapper.post(`${BASE}/apply`, body) as Promise<ApplyCategorizationRulesResult>;
+    apply(body: ApplyCategorizationRulesPayload, undoId?: string) {
+        return fetchWrapper.post(`${BASE}/apply`, body, { undoId }) as Promise<ApplyCategorizationRulesResult>;
     }
 };

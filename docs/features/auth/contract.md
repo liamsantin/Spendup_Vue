@@ -554,7 +554,8 @@ Contrat API (réf. `Spendup_Api/.../feature-step-up.md`) :
 
 1. Appeler l’action.
 2. Si HTTP **403** + `code: "STEP_UP_REQUIRED"` → dialogue selon `details` (`requiresPassword` / `requiresOtp` / `requiresGoogleIdToken` / `requiresInfomaniak`). Google et Infomaniak demandés ensemble : l’un ou l’autre suffit.
-3. Relancer avec `"stepUp": { "password?", "otp?", "googleIdToken?", "infomaniak?" }` (le code Infomaniak est envoyé dès qu’il arrive : il expire vite).
+3. Relancer avec `"stepUp": { "password?", "otp?", "googleIdToken?", "infomaniak?" }` (le code Infomaniak est envoyé dès qu’il arrive : il expire vite). Mot de passe et code exigés ensemble : le dialogue demande et envoie les deux.
+4. Désactivation de la 2FA : le code saisi dans son écran sert aussi de `stepUp.otp` (`withStepUpRetry(action, code)`) ; le dialogue ne demande que le reste.
 
 Front : `withStepUpRetry` + `StepUpDialog` (monté dans `FullLayout`).  
 Endpoints branchés : change password/email, unlink Google, unlink Infomaniak, delete account, trust/revoke/revoke-all devices. Compte Infomaniak sans mot de passe : la suppression part sans preuve et le dialogue demande Infomaniak ; le changement d’e-mail affiche qu’il faut d’abord un mot de passe. `/me` renvoie `hasGoogle` et `hasInfomaniak` (`hasGoogle` n’était pas envoyé par l’API avant le 2026-12-03).

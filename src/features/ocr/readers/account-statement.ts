@@ -79,6 +79,36 @@ const SKIP_LABELS = [
     'totale'
 ];
 
+/** Mots admis après un libellé de report ou de total : liaison, période, renvoi de page, devise. */
+const PERIOD_WORDS = new Set([
+    ...'au du de la le a per vom von bis zum am im der al dal del di as at of on from to the'.split(' '),
+    ...'periode periodo period mois monat mese month page seite pagina chf eur usd gbp'.split(' '),
+    ...['fr', 'de', 'it', 'en'].flatMap((locale) =>
+        (['long', 'short'] as const).flatMap((month) =>
+            Array.from({ length: 12 }, (_, index) =>
+                normalizeText(new Intl.DateTimeFormat(locale, { month, timeZone: 'UTC' }).format(Date.UTC(2026, index, 1))).replace(
+                    /\W/g,
+                    ''
+                )
+            )
+        )
+    )
+]);
+
+/**
+ * `skip` : tout le libellé est un report ou un total, suivi au plus d'une date, d'une période ou d'une page. `like` : il
+ * commence comme un report ou un total (« Übertrag auf Konto », « Total Energies »), mais c'est peut-être une opération.
+ */
+function summaryLabel(text: string): 'skip' | 'like' | null {
+    const label = normalizeText(text)
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    const starts = SKIP_LABELS.filter((word) => label === word || label.startsWith(`${word} `));
+    if (!starts.length) return null;
+    const isPeriod = (word: string) => PERIOD_WORDS.has(word) || /^(\d{1,2}|(19|20)\d{2})$/.test(word);
+    return starts.some((word) => label.slice(word.length).split(' ').filter(Boolean).every(isPeriod)) ? 'skip' : 'like';
+}
+
 /** Montant d'un morceau de texte, avec son signe : `-12.50`, `12.50-`, `1'234.50`, `CHF 12.50`. */
 const SIGNED_AMOUNT = /^([-−+]?)(?:CHF|EUR|USD|GBP)?\s?([-−+]?)(\d{1,3}(?:['’ ]\d{3})+|\d+)[.,](\d{2})(-?)$/;
 
@@ -259,7 +289,7 @@ function readDatedRow(row: PageRow, columns: Columns | null, reference: string |
         labelX = Math.min(labelX, token.x);
     }
     if (!amounts.length) return null;
-    const label = normalizeText(labelParts.join(' '));
+    const summary = summaryLabel(labelParts.join(' '));
     return {
         date,
         currency,
@@ -267,9 +297,10 @@ function readDatedRow(row: PageRow, columns: Columns | null, reference: string |
         amounts,
         columns,
         labelX,
-        doubtful: dated.guessedYear || tokens.some((t) => t.confidence !== undefined && t.confidence < DOUBT_CONFIDENCE),
+        doubtful:
+            dated.guessedYear || summary === 'like' || tokens.some((t) => t.confidence !== undefined && t.confidence < DOUBT_CONFIDENCE),
         continuation: 0,
-        skip: !labelParts.length || SKIP_LABELS.some((word) => label.startsWith(word) || label === word)
+        skip: !labelParts.length || summary === 'skip'
     };
 }
 

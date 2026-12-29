@@ -1,32 +1,8 @@
 - link "Aller au contenu":
   - /url: "#main-content"
-- dialog "Menu":
-  - navigation "Menu":
-    - link "Spend.Up":
-      - /url: /
-    - button "Fermer le menu"
-    - list:
-      - listitem:
-        - link "Tableau de bord":
-          - /url: /app
-      - listitem:
-        - button "Finances"
-      - listitem:
-        - button "Récurrences"
-      - listitem:
-        - button "Planification"
-      - listitem:
-        - button "Patrimoine"
-      - listitem:
-        - button "Référentiels"
-      - listitem:
-        - button "Réseau"
-    - list:
-      - listitem:
-        - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -76,7 +52,9 @@
   - paragraph: /\d+\.\d+ CHF/
   - paragraph: Intérêts du premier mois
   - paragraph: /\d+\.\d+ CHF/
-  - heading "Tableau d’amortissement" [level=3]
+  - 'heading "Tableau d’amortissement Amortissement direct et indirect : Remboursement d’une partie de l’hypothèque : directement à la banque, ou par une épargne mise en gage." [level=3]':
+    - text: ""
+    - 'button "Amortissement direct et indirect : Remboursement d’une partie de l’hypothèque : directement à la banque, ou par une épargne mise en gage."'
   - table:
     - rowgroup:
       - row "Année Versé Intérêts Capital remboursé Restant dû":

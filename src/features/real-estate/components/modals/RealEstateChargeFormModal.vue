@@ -33,9 +33,8 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const { store, fieldErrors, localError, currency, unitItems, clearErrors, applyPayloadError, applyError, ensureUnits } = useRealEstateForm(
-    () => props.assetPublicId
-);
+const { store, fieldErrors, localError, currency, family, unitItems, clearErrors, applyPayloadError, applyError, ensureUnits } =
+    useRealEstateForm(() => props.assetPublicId);
 
 const form = reactive<RealEstateChargeFormFields>(emptyChargeFormFields());
 
@@ -176,6 +175,7 @@ async function onSave() {
             <RealEstateFormRow :label="t('realEstatePage.form.fields.chargeTier')" :error="fieldErrors.tierPublicId">
                 <TierPicker
                     v-model="form.tierPublicId"
+                    :family="family"
                     :label="t('realEstatePage.form.fields.chargeTier')"
                     :none-label="t('realEstatePage.form.noTier')"
                     :fallback-label="charge?.tierName ?? undefined"

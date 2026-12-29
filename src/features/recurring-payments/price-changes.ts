@@ -14,6 +14,19 @@ export function recurringAmountAt(baseAmount: number, changes: readonly Recurrin
     return amount;
 }
 
+type DatedAmount = {
+    plannedAmount: number;
+    nextDueDate: string | null;
+    endDate?: string | null;
+    startDate?: string;
+    priceChanges?: readonly RecurringPriceChange[];
+};
+
+/** Montant de la prochaine échéance, sinon de la dernière date connue : celui que les listes affichent et additionnent. */
+export function recurringCurrentAmount(item: DatedAmount): number {
+    return recurringAmountAt(item.plannedAmount, item.priceChanges, item.nextDueDate ?? item.endDate ?? item.startDate ?? '');
+}
+
 /** Prochain changement de tarif après cette date, ou `null`. */
 export function nextPriceChange(changes: readonly RecurringPriceChange[] | undefined, date: string): RecurringPriceChange | null {
     return [...(changes ?? [])].sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom)).find((c) => c.effectiveFrom > date) ?? null;

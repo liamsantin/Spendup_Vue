@@ -14,3 +14,18 @@ export function useFamilySharing() {
         currency: computed(() => store.family?.currency ?? null)
     };
 }
+
+/**
+ * Droit de modifier un élément : le sien toujours, celui du foyer réservé au propriétaire et aux admins (l’API refuse les autres).
+ * Le foyer n’est demandé qu’au premier élément commun.
+ */
+export function useFamilyManagement() {
+    const store = useFamilyStore();
+    return {
+        canManage(item: { isFamily?: boolean } | null | undefined): boolean {
+            if (item?.isFamily !== true) return true;
+            if (!store.family) void store.ensureFamily();
+            return store.permissions?.canManageResources === true;
+        }
+    };
+}

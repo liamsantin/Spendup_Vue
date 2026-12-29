@@ -286,6 +286,7 @@ export function assetToFormFields(asset: Asset): AssetFormFields {
     fields.description = asset.description ?? '';
     fields.notes = asset.notes ?? '';
     fields.sold = !asset.isActive;
+    fields.family = asset.isFamily === true;
     if (asset.vehicle) {
         fields.vehicle = {
             brand: asset.vehicle.brand,

@@ -1,3 +1,4 @@
+import { buildPdf } from '@/features/demo/pdf';
 import { AppError } from '@/utils/errors/app-error';
 import { TAX_CANTONS, TAX_CIVIL_STATUSES } from '@/features/tax/types';
 import type {
@@ -59,6 +60,8 @@ type StoredAmount = TaxLineValue & { code: string };
 /** Dossier tel que la démo le garde en mémoire ; la forme API est reconstruite à chaque lecture. */
 export type DemoTaxReturn = {
     publicId: string;
+    /** Distingue deux dossiers de la même année. Absent des démos plus anciennes. */
+    name?: string | null;
     year: number;
     canton: string;
     status: TaxStatus;
@@ -362,7 +365,7 @@ function toResponse(tax: DemoTaxReturn): TaxReturn {
     const filled = filledCodes(tax);
     return {
         publicId: tax.publicId,
-        name: null,
+        name: tax.name ?? null,
         year: tax.year,
         canton: tax.canton,
         status: tax.status,
@@ -375,7 +378,10 @@ function toResponse(tax: DemoTaxReturn): TaxReturn {
         subtotals: subtotals(tax),
         gaps: CATALOGUE.filter((item) => !filled.has(item.code)).map((item) => item.code),
         entries: tax.entries.map((item) => ({ ...item })),
-        documents: tax.documents.map((item) => ({ ...item })),
+        // comme l'API : un fichier supprimé laisse le libellé de la pièce, sans lien
+        documents: tax.documents.map((item) =>
+            findDocumentFile(item.filePublicId) ? { ...item } : { ...item, filePublicId: '', fileName: item.label }
+        ),
         checklist: tax.checklist.map(toChecklistItem(tax)),
         previousPublicId:
             tax.previousPublicId && store().some((item) => item.publicId === tax.previousPublicId) ? tax.previousPublicId : null,
@@ -429,7 +435,7 @@ function toChecklistItem(tax: DemoTaxReturn) {
 function toListItem(tax: DemoTaxReturn): TaxReturnListItem {
     return {
         publicId: tax.publicId,
-        name: null,
+        name: tax.name ?? null,
         year: tax.year,
         canton: tax.canton,
         status: tax.status,
@@ -979,14 +985,16 @@ function answerJoint(tax: DemoTaxReturn, accept: boolean): TaxReturn {
     return toResponse(tax);
 }
 
-function createReturn(body: { year: number; canton: string; joint?: boolean; partnerMemberPublicId?: string | null }) {
+type CreateReturnBody = { year: number; canton: string; name?: string | null; joint?: boolean; partnerMemberPublicId?: string | null };
+
+function createReturn(body: CreateReturnBody) {
     const year = Number(body.year);
     const max = new Date().getFullYear() + 1;
     if (!Number.isInteger(year) || year < 2000 || year > max) invalid(`L'année fiscale doit être comprise entre 2000 et ${max}.`);
-    if (store().some((item) => item.year === year)) invalid('Une déclaration existe déjà pour cette année.');
     if (body.joint && !body.partnerMemberPublicId) invalid('La personne désignée doit être un adulte.');
     const tax: DemoTaxReturn = {
         publicId: createPublicId(),
+        name: normalizeText(body.name, 80, 'Le nom'),
         year,
         canton: normalizeCanton(body.canton),
         status: 'enCours',
@@ -1052,13 +1060,14 @@ function checklistSeeds(tax: DemoTaxReturn, previous: DemoTaxReturn | null): Dem
     return seeds;
 }
 
-function createNextYear(source: DemoTaxReturn) {
+function createNextYear(source: DemoTaxReturn, body?: { name?: string | null }) {
+    if (source.joint) invalid('Une déclaration commune ne se recopie pas. Ouvrez-en une nouvelle.');
     const year = source.year + 1;
     const max = new Date().getFullYear() + 1;
     if (year > max) invalid("La déclaration de l'année suivante n'est pas encore ouverte.");
-    if (store().some((item) => item.year === year)) invalid('Une déclaration existe déjà pour cette année.');
     const tax: DemoTaxReturn = {
         publicId: createPublicId(),
+        name: body?.name == null ? (source.name ?? null) : normalizeText(body.name, 80, 'Le nom'),
         year,
         canton: source.canton,
         status: 'enCours',
@@ -1096,7 +1105,9 @@ function updateChecklistItem(tax: DemoTaxReturn, code: string, body: { complete?
 }
 
 function updateReturn(tax: DemoTaxReturn, body: UpdateTaxReturnPayload) {
-    ensureJointOpen(tax);
+    if (tax.joint === 'pending' && body.couple) invalid("L'autre adulte n'a pas encore accepté cette déclaration.");
+    if (tax.joint === 'accepted' && !body.couple) invalid("Le couple de cette déclaration suit l'acceptation.");
+    if (!body.couple && tax.amounts.some((item) => item.person !== '1')) invalid("Efface d'abord les montants de la personne 2.");
     if (!STATUSES.includes(body.status) && body.status !== tax.status)
         invalid('Statut invalide (enCours, preteARecopier, deposee, archivee).');
     if (['taxee', 'soldee', 'contestee'].includes(body.status) && body.status !== tax.status)
@@ -1117,18 +1128,17 @@ function updateReturn(tax: DemoTaxReturn, body: UpdateTaxReturnPayload) {
     tax.civilStatus = body.civilStatus || null;
     tax.taxationMode = body.taxationMode || 'ordinaire';
     tax.canton = normalizeCanton(body.canton);
+    tax.name = normalizeText(body.name, 80, 'Le nom');
     tax.status = body.status;
     tax.couple = Boolean(body.couple);
     tax.taxpayerNumber = normalizeText(body.taxpayerNumber, 30, 'Le numéro de contribuable');
     tax.notes = normalizeText(body.notes, 2000, 'Les notes');
     tax.person1 = normalizeIdentity(body.person1);
     tax.person2 = tax.couple ? normalizeIdentity(body.person2) : null;
-    if (!tax.couple) tax.amounts = tax.amounts.filter((item) => item.person === '1');
     return toResponse(tax);
 }
 
 function upsertAmount(tax: DemoTaxReturn, code: string, body: UpsertTaxAmountPayload) {
-    ensureJointOpen(tax);
     ensureUnlocked(tax);
     const definition = findLine(code) ?? notFound('Ligne inconnue.');
     const person = parsePerson(body.person);
@@ -1319,13 +1329,16 @@ function correctAmount(
     return toResponse(tax);
 }
 
+function findDocumentFile(publicId: string) {
+    const db = demoDb();
+    return (
+        db.files.find((item) => item.publicId === publicId) ??
+        db.transactions.flatMap((tx) => tx.files).find((item) => item.publicId === publicId)
+    );
+}
+
 function attachDocument(tax: DemoTaxReturn, body: { filePublicId: string; lineCode: string | null }) {
-    const file =
-        demoDb().files.find((item) => item.publicId === body.filePublicId) ??
-        demoDb()
-            .transactions.flatMap((tx) => tx.files)
-            .find((item) => item.publicId === body.filePublicId) ??
-        notFound('Fichier introuvable.');
+    const file = findDocumentFile(body.filePublicId) ?? notFound('Fichier introuvable.');
     const lineCode = body.lineCode?.trim() || null;
     if (lineCode && !findLine(lineCode)) invalid('Ligne inconnue.');
     if (tax.documents.some((item) => item.filePublicId === file.publicId)) invalid('Cette pièce est déjà rangée ici.');
@@ -1343,17 +1356,6 @@ function money(value: number): string {
     return Math.round(value)
         .toString()
         .replace(/\B(?=(\d{3})+(?!\d))/g, "'");
-}
-
-/** Caractères hors Latin-1 remplacés : le PDF de démo n’embarque aucune police. */
-function latin1(text: string): string {
-    return text
-        .replace(/[’‘]/g, "'")
-        .replace(/[–—]/g, '-')
-        .replace(/[×]/g, 'x')
-        .replace(/[·•]/g, '-')
-        .replace(/[^\x20-\xff]/g, '?')
-        .replace(/[\\()]/g, (char) => `\\${char}`);
 }
 
 function pdfLines(tax: DemoTaxReturn): string[] {
@@ -1374,39 +1376,6 @@ function pdfLines(tax: DemoTaxReturn): string[] {
     }
     if (lines.length <= 5) lines.push('Aucun montant saisi.');
     return lines;
-}
-
-/** PDF minimal (Helvetica, texte seul) pour que le bouton de téléchargement fonctionne en démo. */
-function buildPdf(lines: string[]): Blob {
-    const perPage = 46;
-    const pages: string[][] = [];
-    for (let i = 0; i < lines.length; i += perPage) pages.push(lines.slice(i, i + perPage));
-    const objects: string[] = [];
-    const pageIds: number[] = [];
-    objects.push('<< /Type /Catalog /Pages 2 0 R >>');
-    objects.push('');
-    objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
-    for (const page of pages) {
-        const stream = `BT /F1 10 Tf 14 TL 50 800 Td ${page.map((text) => `(${latin1(text)}) Tj T*`).join(' ')} ET`;
-        objects.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
-        pageIds.push(objects.length + 1);
-        objects.push(
-            `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ${objects.length} 0 R >>`
-        );
-    }
-    objects[1] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
-    let out = '%PDF-1.4\n';
-    const offsets: number[] = [];
-    objects.forEach((body, index) => {
-        offsets.push(out.length);
-        out += `${index + 1} 0 obj\n${body}\nendobj\n`;
-    });
-    const xref = out.length;
-    out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('')}`;
-    out += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
-    const bytes = new Uint8Array(out.length);
-    for (let i = 0; i < out.length; i += 1) bytes[i] = out.charCodeAt(i) & 0xff;
-    return new Blob([bytes], { type: 'application/pdf' });
 }
 
 function installmentStatus(amount: number, paid: number, dueDate: string): TaxInstallment['status'] {
@@ -1810,7 +1779,12 @@ export function demoTaxProvision(): TaxProvision {
         if (!current || document.issuedAt >= current.issuedAt) latest.set(document.competence, document);
     }
     const annual = round([...latest.values()].reduce((sum, document) => sum + (document.totalTax ?? 0), 0));
-    const paid = toInstallments(chosen.tax).paid;
+    // tranches payées du dossier de l'année en cours s'il existe, sinon du dossier de la décision
+    const thisYear = new Date().getFullYear();
+    const current = store()
+        .filter((tax) => tax.year === thisYear)
+        .at(-1);
+    const paid = toInstallments(current ?? chosen.tax).paid;
     return {
         source: 'decision',
         referenceYear: chosen.tax.year,
@@ -1840,12 +1814,16 @@ export function routeTax(method: string, path: string, body: unknown, query?: UR
         const items = [...store()].sort((a, b) => b.year - a.year).map(toListItem);
         return ok({ items, totalCount: items.length });
     }
-    if (path === '/api/tax-returns' && method === 'POST')
-        return ok(createReturn(body as { year: number; canton: string; joint?: boolean; partnerMemberPublicId?: string | null }));
+    if (path === '/api/tax-returns' && method === 'POST') return ok(createReturn(body as CreateReturnBody));
     const acceptJoint = match(path, '/api/tax-returns/:id/accept');
     if (acceptJoint && method === 'POST') return ok(answerJoint(findReturn(acceptJoint.id), true));
     const refuseJoint = match(path, '/api/tax-returns/:id/refuse');
     if (refuseJoint && method === 'POST') return ok(answerJoint(findReturn(refuseJoint.id), false));
+    const nextYear = match(path, '/api/tax-returns/:id/next-year');
+    if (nextYear && method === 'POST') return ok(createNextYear(findReturn(nextYear.id), body as { name?: string | null }));
+
+    // refus ou départ : le dossier commun n'accepte plus aucune écriture
+    if (method !== 'GET') ensureJointOpen(findReturn(decodeURIComponent(path.split('/')[3])));
 
     const detail = match(path, '/api/tax-returns/:id');
     if (detail && method === 'GET') return ok(toResponse(findReturn(detail.id)));
@@ -1911,8 +1889,6 @@ export function routeTax(method: string, path: string, body: unknown, query?: UR
                 body as { items: { code: string; person: string; competence: string; amount: number; origin?: string }[] }
             )
         );
-    const nextYear = match(path, '/api/tax-returns/:id/next-year');
-    if (nextYear && method === 'POST') return ok(createNextYear(findReturn(nextYear.id)));
     const generate = match(path, '/api/tax-returns/:id/checklist/generate');
     if (generate && method === 'POST') return ok(generateChecklist(findReturn(generate.id)));
     const checklistItem = match(path, '/api/tax-returns/:id/checklist/:code');

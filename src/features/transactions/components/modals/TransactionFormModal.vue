@@ -19,7 +19,8 @@ import { TransactionBudgetEvents } from '@/features/calendar';
 import TransactionTaxNature from '@/features/transactions/components/forms/TransactionTaxNature.vue';
 import { resolveTaxNature, type SetTransactionTaxNaturePayload } from '@/features/transactions/tax-nature';
 import { categorySelectItems } from '@/features/categories/payload';
-import { filterCategoryTreeByType } from '@/features/categories/format';
+import { categoriesInScope, filterCategoryTreeByType } from '@/features/categories/format';
+import { inScope } from '@/features/family/scope';
 import { RECURRING_PAGE_SIZE_MAX, useRecurringPaymentsStore } from '@/features/recurring-payments';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { sanitizeTagPublicIds } from '@/features/tags/format';
@@ -120,11 +121,20 @@ function todayForUser(): string {
 const isEdit = ref(false);
 const editTransaction = ref<Transaction | null>(null);
 const ruleOpen = ref(false);
-/** « Ranger toutes celles-ci pareil » : règle pré-remplie depuis la transaction ouverte (libellé, catégorie, tier). */
+/**
+ * « Ranger toutes celles-ci pareil » : règle pré-remplie depuis la transaction ouverte (libellé, catégorie, tier). Sur un
+ * compte commun c'est une règle du foyer, réservée à ses responsables.
+ */
 const ruleSeed = computed<RuleSeed | null>(() => {
     const tx = editTransaction.value;
-    if (!tx) return null;
-    return { label: tx.label, type: tx.type, categoryPublicId: tx.categoryPublicId, tierPublicId: tx.tierPublicId };
+    if (!tx || (familyOnly.value && sourceAccount.value?.familyCanManage !== true)) return null;
+    return {
+        label: tx.label,
+        type: tx.type,
+        categoryPublicId: tx.categoryPublicId,
+        tierPublicId: tx.tierPublicId,
+        family: familyOnly.value
+    };
 });
 const recurrencePlannedAmount = computed(() =>
     editTransaction.value ? plannedAmountForRecurrenceTransaction(editTransaction.value) : null
@@ -160,7 +170,7 @@ const writableAccounts = computed(() => accountsStore.accounts.filter((a) => can
 const accountItems = computed(() => {
     if (isEdit.value && editTransaction.value) {
         const id = sourceAccountPublicId(editTransaction.value);
-        if (!id) return [{ title: t('transactionsPage.deletedAccount'), value: '' }];
+        if (!id) return [{ title: t('transactionsPage.otherAccount'), value: '' }];
         const account = accountsStore.accounts.find((a) => a.publicId === id);
         return [{ title: account?.name ?? t('transactionsPage.unknownAccount'), value: id }];
     }
@@ -169,12 +179,20 @@ const accountItems = computed(() => {
 
 const typeItems = computed(() => TRANSACTION_TYPES.map((value) => ({ title: t(`transactionsPage.types.${value}`), value })));
 
-const sourceAccount = computed(() => accountsStore.accounts.find((a) => a.publicId === form.accountPublicId) ?? null);
+/** Compte débité, ou compte crédité quand il ne reste que la part reçue d'un virement : l'opération suit ses règles. */
+const sourceAccountId = computed(() => form.accountPublicId || form.counterpartyAccountPublicId);
+const sourceAccount = computed(() => accountsStore.accounts.find((a) => a.publicId === sourceAccountId.value) ?? null);
+/** Compte commun : l'opération ne prend que les catégories et tiers du foyer. */
+const familyOnly = computed(() => sourceAccount.value?.isFamily === true);
+/** Un des deux comptes est commun : les membres du foyer ouvrent les pièces de l'opération, elles partent en clair. */
+const householdFiles = computed(
+    () => familyOnly.value || accountsStore.accounts.some((a) => a.publicId === form.counterpartyAccountPublicId && a.isFamily === true)
+);
 
 const counterpartyItems = computed(() => {
     if (isEdit.value && editTransaction.value) {
         const id = targetAccountPublicId(editTransaction.value);
-        if (!id) return [{ title: t('transactionsPage.deletedAccount'), value: '' }];
+        if (!id) return [{ title: t('transactionsPage.otherAccount'), value: '' }];
         const account = accountsStore.accounts.find((a) => a.publicId === id);
         return [{ title: account?.name ?? t('transactionsPage.unknownAccount'), value: id }];
     }
@@ -208,14 +226,7 @@ const paymentMethodItems = computed(() => {
 
 // arbre complet filtré ici : le formulaire ne change plus la liste active du store (filtres de la page derrière)
 const categoryItems = computed(() => {
-    const familyOnly = sourceAccount.value?.isFamily === true;
-    const scoped = categoriesStore.tree
-        .filter((item) => (item.isFamily === true) === familyOnly)
-        .map((item) => ({
-            ...item,
-            children: item.children.filter((child) => (child.isFamily === true) === familyOnly)
-        }));
-    const roots = filterCategoryTreeByType(scoped, form.type);
+    const roots = filterCategoryTreeByType(categoriesInScope(categoriesStore.tree, familyOnly.value), form.type);
     const items = categorySelectItems(roots, { noneTitle: t('transactionsPage.form.noCategory') });
     const selected = form.categoryPublicId;
     if (selected && !items.some((item) => item.value === selected)) {
@@ -227,12 +238,12 @@ const categoryItems = computed(() => {
 
 /**
  * Catégorie de dépense proposée par les réglages (`defaultExpenseCategoryPublicId`), si elle existe encore parmi les
- * catégories de dépense ; sinon rien.
+ * catégories de dépense que le compte accepte ; sinon rien.
  */
 function settingsExpenseCategory(): string {
     const id = userSettings.current.defaultExpenseCategoryPublicId?.trim();
     if (!id) return '';
-    const items = categorySelectItems(filterCategoryTreeByType(categoriesStore.tree, 'depense'));
+    const items = categorySelectItems(filterCategoryTreeByType(categoriesInScope(categoriesStore.tree, familyOnly.value), 'depense'));
     return items.some((item) => item.value === id) ? id : '';
 }
 
@@ -287,7 +298,7 @@ const savingsGoalItems = computed(() => {
 });
 
 const savingsGoalHint = computed(() => {
-    if (!form.accountPublicId) return t('transactionsPage.form.savingsGoalAccountHint');
+    if (!sourceAccountId.value) return t('transactionsPage.form.savingsGoalAccountHint');
     if (savingsGoalItems.value.length <= 1) return t('transactionsPage.form.savingsGoalEmptyHint');
     return t('transactionsPage.form.savingsGoalHint');
 });
@@ -526,7 +537,7 @@ function resetForm() {
     // ici le type vient des valeurs par défaut, posées avec lui, et elles doivent rester.
     typeSetByReset = nextType !== form.type;
     form.type = nextType;
-    form.accountPublicId = props.defaultAccountPublicId?.trim() || writableAccounts.value[0]?.publicId || '';
+    form.accountPublicId = props.defaultAccountPublicId?.trim() || firstAccount();
     form.counterpartyAccountPublicId = '';
     form.label = '';
     form.amount = '';
@@ -541,6 +552,15 @@ function resetForm() {
     form.savingsGoalPublicId = props.defaultSavingsGoalPublicId?.trim() || '';
     form.assetPublicId = props.defaultAssetPublicId?.trim() || '';
     form.tagPublicIds = [];
+}
+
+/** Premier compte où saisir ; depuis la page d'un tiers ou d'une catégorie du foyer, un compte commun. */
+function firstAccount(): string {
+    const source =
+        tiersStore.findByPublicId(props.defaultTierPublicId?.trim() ?? '') ??
+        categoriesStore.findByPublicId(props.defaultCategoryPublicId?.trim() ?? '');
+    const matching = source && writableAccounts.value.find((account) => inScope(account, source.isFamily === true));
+    return (matching ?? writableAccounts.value[0])?.publicId ?? '';
 }
 
 async function loadPaymentMethodsForAccount(accountPublicId: string | null) {
@@ -566,11 +586,13 @@ function syncRecurrenceSelection() {
         return;
     }
     if (!form.recurrencePublicId) return;
-    // contrôle sur les modèles du compte, pas sur `recurrenceItems` qui garde toujours la valeur choisie en repli
-    // (pour l'afficher) : sinon une récurrence du compte A restait liée après le passage au compte B
-    if (!recurrenceTemplatesForForm().some((item) => item.publicId === form.recurrencePublicId)) {
-        form.recurrencePublicId = '';
-    }
+    // une récurrence du compte A ne reste pas liée après le passage au compte B ; pas encore chargée, elle est gardée
+    // (« Ajouter » depuis sa fiche) et l'API contrôle son compte
+    const kind = form.type === 'revenu' ? 'income' : 'expense';
+    const template =
+        (kind === 'income' ? recurringStore.incomes : recurringStore.expenses).find((item) => item.publicId === form.recurrencePublicId) ??
+        recurringStore.getDetail(kind, form.recurrencePublicId);
+    if (template && template.accountPublicId !== form.accountPublicId) form.recurrencePublicId = '';
 }
 
 function syncSavingsGoalSelection() {
@@ -654,6 +676,17 @@ watch(
         syncSavingsGoalSelection();
     }
 );
+
+// Compte personnel ↔ compte commun : la catégorie et le tier de l'autre plan seraient refusés.
+watch(familyOnly, (family) => {
+    if (isEdit.value) return;
+    const category = categoriesStore.findByPublicId(form.categoryPublicId ?? '');
+    if (!form.categoryPublicId || (category && !inScope(category, family))) {
+        form.categoryPublicId = form.type === 'depense' ? settingsExpenseCategory() : '';
+    }
+    const tier = tiersStore.findByPublicId(form.tierPublicId ?? '');
+    if (tier && !inScope(tier, family)) form.tierPublicId = '';
+});
 
 // Montant reçu et frais saisis dans une autre monnaie : ils ne valent plus rien après un changement de compte.
 watch(
@@ -741,7 +774,7 @@ async function onUploadAttachment(picked: File) {
     }
     uploadingFile.value = true;
     try {
-        const uploaded = await filesStore.uploadFile(file);
+        const uploaded = await filesStore.uploadFile(file, undefined, { household: householdFiles.value });
         if (isEdit.value && editTransaction.value) {
             const updated = await store.attachTransactionFile(editTransaction.value.publicId, uploaded.publicId);
             editTransaction.value = updated;
@@ -1065,6 +1098,7 @@ function onOpenAttachment(file: TransactionFile) {
                     v-if="isEdit && liveTransaction && form.type === 'depense' && liveTransaction.amount !== null && canEditFiles"
                     :transaction="liveTransaction"
                     :disabled="store.acting"
+                    :family="familyOnly"
                     :proposed-rows="receiptSplitRows(receiptLines, liveTransaction.amount)"
                     @changed="onSplitChanged"
                 />
@@ -1128,6 +1162,7 @@ function onOpenAttachment(file: TransactionFile) {
                     :files="attachedFiles"
                     :library="filesStore.items"
                     :can-edit="canEditFiles"
+                    :household="householdFiles"
                     :uploading="uploadingFile"
                     :acting="store.acting"
                     @upload="onUploadAttachment"

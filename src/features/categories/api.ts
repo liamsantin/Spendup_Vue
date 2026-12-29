@@ -55,7 +55,7 @@ export const categoriesApi = {
         return fetchWrapper.put(`/api/categories/${encodeURIComponent(publicId)}`, body) as Promise<Category>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/categories/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/categories/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

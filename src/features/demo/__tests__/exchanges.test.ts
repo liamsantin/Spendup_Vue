@@ -5,6 +5,7 @@ import type { ExchangeEntry, ExchangePendingList, ExchangeSummary, ExchangeThrea
 import { uploadDemoFile } from '@/features/demo/files';
 import { contractDurationMonths } from '@/features/demo/exchanges';
 import type { Contract } from '@/features/contracts/types';
+import { VAULT_PREFIX } from '@/features/vault/types';
 
 /** Roadmap Échanges, phase 2 : fil d’une personne rejoué en mémoire. */
 describe('démo — fil d’échanges', () => {
@@ -79,6 +80,21 @@ describe('démo — fil d’échanges', () => {
 
         const withdrawn = handleDemoRequest('POST', `/api/exchanges/${sent.publicId}/withdraw`) as ExchangeEntry;
         expect(withdrawn).toMatchObject({ status: 'withdrawn', canWithdraw: false });
+
+        // nom chiffré par le Coffre : le nom lisible part avec la demande, sinon l'envoi est refusé
+        const clearName = file.nameOriginal;
+        const sendFile = (extra: object = {}) =>
+            handleDemoRequest('POST', '/api/exchanges', {
+                recipientUserPublicId: 'FRDMARC',
+                kind: 'file',
+                filePublicId: file.publicId,
+                ...extra
+            }) as ExchangeEntry;
+        file.nameOriginal = `${VAULT_PREFIX}abc`;
+        expect(sendFile({ fileName: ' facture.pdf ' }).file?.name).toBe('facture.pdf');
+        expect(() => sendFile()).toThrow(/nom de ce fichier est chiffré/);
+        file.nameOriginal = clearName;
+        expect(sendFile({ fileName: 'autre.pdf' }).file?.name).toBe(clearName);
 
         file.encrypted = true;
         expect(() =>

@@ -10,6 +10,7 @@ import {
 } from '@/features/savings-goals/payload';
 import { SAVINGS_GOAL_NOT_FOUND_MESSAGE, type ListSavingsGoalsQuery, type SavingsGoal } from '@/features/savings-goals/types';
 import { listCacheKey, type SavingsGoalsState } from '@/features/savings-goals/stores/internal/savings-goals-state';
+import { undoable } from '@/features/undo/undo';
 
 export const SAVINGS_GOAL_NOT_FOUND_CODE = 'savings_goal_not_found';
 
@@ -258,7 +259,11 @@ export function createSavingsGoalsCrud(state: SavingsGoalsState) {
         beginActing();
         clearError();
         try {
-            await savingsGoalsApi.remove(publicId);
+            await undoable(
+                'goalDeleted',
+                (undoId) => savingsGoalsApi.remove(publicId, undoId),
+                () => refetchActive()
+            );
             removeItemLocal(publicId);
             touchHydratedListCaches();
             rememberLocalMutation(publicId);

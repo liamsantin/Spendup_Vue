@@ -4,18 +4,23 @@
  */
 defineOptions({ name: 'RealEstateFormRow' });
 
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
+
 withDefaults(
     defineProps<{
         label: string;
         forId?: string;
         required?: boolean;
         hint?: string | null;
+        /** Terme du glossaire expliqué à côté du libellé. */
+        term?: string | null;
         error?: string | null;
     }>(),
     {
         forId: undefined,
         required: false,
         hint: null,
+        term: null,
         error: null
     }
 );
@@ -23,7 +28,10 @@ withDefaults(
 
 <template>
     <div class="re-form-row">
-        <label class="re-form-row__label" :for="forId"> {{ label }}<span v-if="required" aria-hidden="true"> *</span> </label>
+        <div class="su-label-tip">
+            <label class="re-form-row__label" :for="forId"> {{ label }}<span v-if="required" aria-hidden="true"> *</span> </label>
+            <GlossaryTip :term="term" />
+        </div>
         <div class="re-form-row__field">
             <slot />
             <p v-if="error" class="re-form-row__error" role="alert">{{ error }}</p>

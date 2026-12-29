@@ -48,7 +48,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -101,7 +101,7 @@
   - heading "Mettre un de vos comptes en commun" [level=3]
   - combobox "Compte" [expanded]
   - button "Mettre en commun" [disabled]
-  - paragraph: Il devient un compte du foyer. Chaque récurrence qui le retient est convertie au foyer ou détachée. Un compte partagé à un ami, ou lié à un objectif ou un bien, est refusé.
+  - paragraph: Il devient un compte du foyer. Chaque récurrence qui le retient est convertie au foyer ou détachée. Son IBAN, son numéro et les pièces jointes de ses opérations deviennent lisibles par le foyer, sans la protection du Coffre. Un compte partagé à un ami, ou lié à un objectif ou un bien, est refusé.
   - heading "Membres" [level=2]
   - paragraph: "Nom, rôle et date d'arrivée : rien d'autre n'est visible."
   - img "sacha"

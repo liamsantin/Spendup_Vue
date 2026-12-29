@@ -27,16 +27,7 @@ export function icsFileName(title: string, fallback = 'calendrier'): string {
     return `${slug || fallback}.ics`;
 }
 
-/** Télécharge un blob sous un nom donné. */
-export function saveBlob(blob: Blob, fileName: string): void {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = fileName;
-    link.click();
-    // Révocation différée : certains moteurs (Safari / WKWebView) lisent le blob après `click()`.
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
+export { saveBlob } from '@/utils/helpers/save-blob';
 
 /** Jours passés proposés pour la fenêtre d'un flux (l'API accepte 0 à 90). */
 export const FEED_PAST_DAYS = [0, 7, 30, 90] as const;

@@ -24,7 +24,8 @@ import type {
     PersonalLoanChangedPayload,
     SharedDebtChangedPayload,
     ExchangeChangedPayload,
-    CalendarRsvpChangedPayload
+    CalendarRsvpChangedPayload,
+    UnreadCountResult
 } from '@/features/notifications/types';
 
 export type NotificationsHubHandlers = {
@@ -49,6 +50,7 @@ export type NotificationsHubHandlers = {
     onExchangeChanged?: (payload: ExchangeChangedPayload) => void;
     onCalendarRsvpChanged?: (payload: CalendarRsvpChangedPayload) => void;
     onInboxCleared?: (payload: InboxClearedPayload) => void;
+    onUnreadCountChanged?: (payload: UnreadCountResult) => void;
     onSessionEnded?: (payload: SessionEndedPayload) => void | Promise<void>;
     /** Après reconnexion (auto ou relance après fermeture) : resynchroniser ce qui a pu être poussé pendant la coupure. */
     onReconnected?: () => void | Promise<void>;
@@ -168,6 +170,7 @@ function attachHandlers(conn: HubConnection) {
     conn.off('exchangeChanged');
     conn.off('calendarRsvpChanged');
     conn.off('inboxCleared');
+    conn.off('unreadCountChanged');
     conn.off('sessionEnded');
 
     conn.on('connected', (payload: NotificationConnectedPayload) => {
@@ -252,6 +255,10 @@ function attachHandlers(conn: HubConnection) {
 
     conn.on('inboxCleared', (payload: InboxClearedPayload) => {
         handlers.onInboxCleared?.(payload);
+    });
+
+    conn.on('unreadCountChanged', (payload: UnreadCountResult) => {
+        handlers.onUnreadCountChanged?.(payload);
     });
 
     conn.on('sessionEnded', (payload: SessionEndedPayload) => {

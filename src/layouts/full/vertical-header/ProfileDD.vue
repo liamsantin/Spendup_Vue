@@ -8,6 +8,7 @@ import {
     CheckIcon,
     CopyIcon,
     HashIcon,
+    HelpCircleIcon,
     HomeIcon,
     LogoutIcon,
     MailIcon,
@@ -17,6 +18,7 @@ import {
     UsersIcon
 } from 'vue-tabler-icons';
 import { useI18n } from 'vue-i18n';
+import { HELP_PATH } from '@/features/glossary/paths';
 import { SETTINGS_PATHS } from '@/features/user-settings/settings-paths';
 import { useAuthStore, useProfileAvatarUrl } from '@/features/auth';
 import { isDemoSession } from '@/features/demo/session';
@@ -71,6 +73,13 @@ const links = computed(() => [
         subtitle: t('header.profile.menu.security.subtitle'),
         href: SETTINGS_PATHS.security,
         icon: ShieldLockIcon
+    },
+    {
+        key: 'help',
+        title: t('header.profile.menu.help.title'),
+        subtitle: t('header.profile.menu.help.subtitle'),
+        href: HELP_PATH,
+        icon: HelpCircleIcon
     }
 ]);
 

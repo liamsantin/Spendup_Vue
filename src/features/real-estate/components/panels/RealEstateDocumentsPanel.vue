@@ -18,9 +18,14 @@ import RealEstateDocumentFormModal from '@/features/real-estate/components/modal
 import RealEstatePanelFrame from '@/features/real-estate/components/panels/RealEstatePanelFrame.vue';
 import RealEstateRowMenu from '@/features/real-estate/components/panels/RealEstateRowMenu.vue';
 
-const props = defineProps<{
-    assetPublicId: string;
-}>();
+const props = withDefaults(
+    defineProps<{
+        assetPublicId: string;
+        /** Faux : lecture seule (bien du foyer, simple membre). */
+        canManage?: boolean;
+    }>(),
+    { canManage: true }
+);
 
 const { t, locale } = useI18n();
 const store = useRealEstateStore();
@@ -70,6 +75,7 @@ watch(
         :empty-text="t('realEstatePage.documents.empty')"
         :error="errorText"
         :disabled="store.acting"
+        :can-add="canManage"
         @add="panel.openCreate"
         @dismiss="panel.dismissError"
     >
@@ -108,6 +114,7 @@ watch(
                     <td class="is-num is-muted">{{ sizeLabel(doc.file.sizeBytes) }}</td>
                     <td class="is-actions">
                         <RealEstateRowMenu
+                            v-if="canManage"
                             :disabled="store.acting"
                             :delete-label="t('realEstatePage.documents.unlink')"
                             @edit="panel.openEdit(doc)"

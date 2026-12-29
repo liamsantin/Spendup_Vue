@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -182,21 +182,22 @@
   - text: releve-exemple.csv
   - button "Fermer"
   - separator
-  - paragraph: /\d+ transactions à créer/
-  - paragraph: /du \d+ nov\. \d+ au \d+ déc\. \d+/
-  - term: Dépenses
-  - definition: /−\d+\.\d+ CHF/
-  - term: Revenus
-  - definition: /\+\d+\.\d+ CHF/
-  - term: Solde avant
-  - definition: /4’\d+\.\d+ CHF/
-  - term: Solde après
-  - definition: /4’\d+\.\d+ CHF/
-  - img
-  - paragraph: Le solde diffère de votre relevé
-  - paragraph: "/Solde du relevé : 2’\\d+\\.\\d+ CHF · écart : −1’\\d+\\.\\d+ CHF\\. Normal si le compte a un historique non importé\\./"
-  - alert: "1 ligne reste à valider ou en erreur : elle sera ignorée."
-  - paragraph: "Tout ou rien : si une ligne pose problème, aucune transaction n’est créée."
+  - region "Valider l’import":
+    - paragraph: /\d+ transactions à créer/
+    - paragraph: /du \d+ nov\. \d+ au \d+ déc\. \d+/
+    - term: Dépenses
+    - definition: /−\d+\.\d+ CHF/
+    - term: Revenus
+    - definition: /\+\d+\.\d+ CHF/
+    - term: Solde avant
+    - definition: /4’\d+\.\d+ CHF/
+    - term: Solde après
+    - definition: /4’\d+\.\d+ CHF/
+    - img
+    - paragraph: Le solde diffère de votre relevé
+    - paragraph: "/Clôture du relevé au \\d+ déc\\. \\d+ : 2’\\d+\\.\\d+ CHF · solde calculé ce jour-là : 4’\\d+\\.\\d+ CHF · écart : −1’\\d+\\.\\d+ CHF\\. Normal si le compte a un historique non importé\\./"
+    - alert: "1 ligne reste à valider ou en erreur : elle sera ignorée."
+    - paragraph: "Tout ou rien : si une ligne pose problème, aucune transaction n’est créée."
   - separator
   - button "Annuler"
   - button /Ignorer et créer \d+ transactions/

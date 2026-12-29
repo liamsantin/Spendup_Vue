@@ -1,0 +1,95 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu"
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+    - listitem:
+      - button "Récurrences"
+    - listitem:
+      - button "Planification"
+    - listitem:
+      - button "Patrimoine"
+    - listitem:
+      - button "Référentiels"
+    - listitem:
+      - button "Réseau"
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - combobox "Rechercher ou lancer une action"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs. Un relevé importé est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Importer des données" [level=1]
+  - link "Imports":
+    - /url: /app/finances/imports/donnees
+  - navigation "Étapes de l’import":
+    - button "1. Fichier" [disabled]
+    - button "2. Colonnes" [disabled]
+    - button "3. Revue" [disabled]
+    - button "4. Résultat"
+  - paragraph: Reprenez vos comptes, tiers, catégories, budgets ou transactions depuis un fichier Excel ou CSV.
+  - group "Résultat":
+    - heading "Import enregistré" [level=2]
+    - paragraph: mon-budget.xlsx
+    - table:
+      - rowgroup:
+        - row "Type Créés Modifiés":
+          - columnheader "Type"
+          - columnheader "Créés"
+          - columnheader "Modifiés"
+      - rowgroup:
+        - row "Catégories 3 0":
+          - cell "Catégories"
+          - cell "3"
+          - cell "0"
+        - row "Comptes 1 0":
+          - cell "Comptes"
+          - cell "1"
+          - cell "0"
+        - row "Charges récurrentes 3 0":
+          - cell "Charges récurrentes"
+          - cell "3"
+          - cell "0"
+        - row "Budgets 2 0":
+          - cell "Budgets"
+          - cell "2"
+          - cell "0"
+    - heading "Transactions" [level=3]
+    - list:
+      - listitem:
+        - paragraph: Compte courant
+        - paragraph: 3 transactions ajoutées
+      - listitem:
+        - paragraph: Espèces
+        - paragraph: 2 transactions ajoutées
+    - link "Voir les imports":
+      - /url: /app/finances/imports/donnees
+    - button "Nouvel import"
+    - button "Annuler cet import"
+- status
+- alert

@@ -54,7 +54,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -108,14 +108,14 @@
   - paragraph: /\+2’\d+\.\d+ CHF/
   - paragraph: /\d+ opérations/
   - paragraph: Salaire novembre
-  - paragraph: /Compte courant · 1 déc\. \d+/
+  - paragraph: /Compte courant · 1 déc\. \d+ · Récurrence/
   - button "Modifier":
     - img
   - button "Supprimer":
     - img
   - text: /Salaire net \+6’\d+\.\d+ CHF/
   - paragraph: Salaire octobre
-  - paragraph: /Compte courant · 1 nov\. \d+/
+  - paragraph: /Compte courant · 1 nov\. \d+ · Récurrence/
   - button "Modifier":
     - img
   - button "Supprimer":
@@ -140,7 +140,7 @@
     - img
   - text: /3e pilier −2’\d+\.\d+ CHF/
   - paragraph: Loyer
-  - paragraph: /Compte courant · 2 déc\. \d+ · Régie du Lac Maison/
+  - paragraph: /Compte courant · 2 déc\. \d+ · Récurrence · Régie du Lac Maison/
   - button "Envoyer à…":
     - img
   - button "Modifier":
@@ -149,7 +149,7 @@
     - img
   - text: /Loyer −1’\d+\.\d+ CHF/
   - paragraph: Loyer
-  - paragraph: /Compte courant · 2 nov\. \d+ · Régie du Lac/
+  - paragraph: /Compte courant · 2 nov\. \d+ · Récurrence · Régie du Lac/
   - button "Envoyer à…":
     - img
   - button "Modifier":

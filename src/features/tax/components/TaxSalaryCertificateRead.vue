@@ -16,6 +16,7 @@ import { readSalaryCertificate, type SalaryCertificateReading } from '@/features
 import { salaryCertificateSuggestions } from '@/features/tax/salary-certificate';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type { TaxLine, TaxPerson, TaxSuggestion } from '@/features/tax/types';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 const props = defineProps<{
     person: TaxPerson;
@@ -85,7 +86,7 @@ function apply() {
                 @read="input?.click()"
             />
             <DocumentCapture :disabled="disabled || certificate.reading.value" @pick="(file) => void certificate.read(file)" />
-            <span class="tax-salary-read__hint">{{ t('taxPage.salaryCertificate.hint') }}</span>
+            <span class="tax-salary-read__hint">{{ t('taxPage.salaryCertificate.hint') }}<GlossaryTip term="salaryCertificate" /></span>
             <input
                 ref="input"
                 type="file"

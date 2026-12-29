@@ -208,6 +208,26 @@ describe('useBudgetsStore', () => {
         });
     });
 
+    it('refetch le consommé quand un compte du foyer lui est retiré', async () => {
+        api.list.mockResolvedValue(page([alimentation]));
+        let accountListener: ((payload: { change: string; accountPublicId: string }) => void) | undefined;
+        subscribeToAccountChanged.mockImplementation((fn: typeof accountListener) => {
+            accountListener = fn;
+            return () => undefined;
+        });
+
+        const store = useBudgetsStore();
+        await store.bootstrap();
+        api.list.mockClear();
+        accountListener?.({ change: 'visibility', accountPublicId: 'acc-1' });
+        await Promise.resolve();
+        expect(api.list).not.toHaveBeenCalled();
+        accountListener?.({ change: 'revoked', accountPublicId: 'acc-1' });
+        await vi.waitFor(() => {
+            expect(api.list).toHaveBeenCalled();
+        });
+    });
+
     it('onAuthenticatedSession branche le realtime sans charger', () => {
         const store = useBudgetsStore();
         store.onAuthenticatedSession();

@@ -181,6 +181,32 @@ describe('import de relevés en démo', () => {
         expect(broken.counts.total).toBe(0);
     });
 
+    it('K11 : compare le solde du fichier au solde du compte le jour de sa dernière ligne', async () => {
+        const day = shiftDays(localYmd(new Date()), -3);
+        const spend = (operationDate: string, amount: number) =>
+            handleDemoRequest('POST', '/api/transactions', {
+                type: 'depense',
+                accountPublicId: 'ACCCOUR',
+                label: 'Saisie à la main',
+                amount,
+                operationDate
+            });
+        const onDay = balance();
+        // une dépense plus récente que le fichier ne fausse pas la comparaison
+        spend(shiftDays(day, 2), 80);
+        const file = csvFile(['Date;Libellé;Montant;Solde', `${dmy(day)};Fleuriste;-20.00;${(onDay - 20).toFixed(2)}`]);
+        const created = await upload(file);
+        for (const line of lines(created.publicId)) {
+            handleDemoRequest('PATCH', `/api/imports/${created.publicId}/lines/${line.publicId}`, { status: 'validee' });
+        }
+        expect(handleDemoRequest('GET', `/api/imports/${created.publicId}/preview`)).toMatchObject({
+            toCreate: 1,
+            balanceCheck: 'match',
+            balanceDifference: 0,
+            bankClosingDate: day
+        });
+    });
+
     it('valide l’import, crée les transactions, oublie le fichier, puis revient en arrière', async () => {
         const before = balance();
         const created = await upload(statement().file);
@@ -374,6 +400,66 @@ describe('import de relevés en démo', () => {
         expect(items.filter((item) => item.label === 'MIGROS LAUSANNE').every((item) => item.tierPublicId === 'TIERMIG')).toBe(true);
         expect(byLabel(items, 'Remboursement Camille').amount).toBe(45);
         expect(items.filter((item) => item.label === 'Café de la Gare')[1].duplicateOfLineNumber).not.toBeNull();
+    });
+
+    it('compte commun : seuls le plan et l’annuaire du foyer valent, comme à l’API', async () => {
+        const post = <T>(path: string, body: unknown) => handleDemoRequest('POST', path, body) as T;
+        type Item = { publicId: string };
+        const account = post<Item>('/api/accounts', { name: 'Commun', type: 'courant', initialBalance: 0, family: true });
+        const shared = post<Item>('/api/categories', { name: 'Courses du ménage', type: 'depense', family: true });
+        const { day } = statement();
+        const file = csvFile([
+            'Date;Libellé;Montant;Catégorie;Bénéficiaire',
+            `${dmy(day)};Marché;-12.00;Courses du ménage;Migros`,
+            `${dmy(day)};Repas;-30.00;Restaurants;Régie du Lac`
+        ]);
+        const created = await upload(file, { accountPublicId: account.publicId });
+        const [market, meal] = ['Marché', 'Repas'].map((label) => byLabel(lines(created.publicId), label));
+        // « Migros » et « Restaurants » existent, mais chez la personne
+        expect(market).toMatchObject({ categoryPublicId: shared.publicId, tierPublicId: null, unmatchedTierName: 'Migros' });
+        expect(meal).toMatchObject({ categoryPublicId: null, unmatchedCategoryName: 'Restaurants' });
+
+        const patch = (body: unknown) => handleDemoRequest('PATCH', `/api/imports/${created.publicId}/lines/${meal.publicId}`, body);
+        expect(() => patch({ categoryPublicId: 'CATREST' })).toThrow("n'accepte qu'une catégorie du foyer");
+        expect(() => patch({ tierPublicId: 'TIERMIG' })).toThrow("n'accepte qu'un tier du foyer");
+        patch({ categoryPublicId: null, status: 'validee' });
+
+        const result = post<CommitImportResult>(`/api/imports/${created.publicId}/commit`, {});
+        expect(result).toMatchObject({ createdTransactions: 2, createdTiers: 2 });
+        const added = demoDb().tiers.filter((item) => item.isFamily);
+        expect(added.map((item) => item.name).sort()).toEqual(['Migros', 'Régie du Lac']);
+
+        // la saisie à la main suit la même règle
+        const expense = { type: 'depense', accountPublicId: account.publicId, label: 'Pain', amount: 4, operationDate: day };
+        expect(() => post('/api/transactions', { ...expense, tierPublicId: 'TIERMIG' })).toThrow("n'accepte qu'un tier du foyer");
+        expect(() => post('/api/transactions', { ...expense, accountPublicId: 'ACCCOUR', categoryPublicId: shared.publicId })).toThrow(
+            'Catégorie introuvable.'
+        );
+        expect(
+            post('/api/transactions/receipt-suggestion', { accountPublicId: account.publicId, merchant: 'MIGROS LAUSANNE' })
+        ).toMatchObject({
+            tierPublicId: added.find((item) => item.name === 'Migros')!.publicId
+        });
+    });
+
+    it('compte commun, simple membre : la transaction est écrite sans ajouter de tiers au foyer', async () => {
+        const account = handleDemoRequest('POST', '/api/accounts', {
+            name: 'Commun',
+            type: 'courant',
+            initialBalance: 0,
+            family: true
+        }) as {
+            publicId: string;
+        };
+        const [me, other] = demoDb().family!.members;
+        me.role = 'membre';
+        other.role = 'chef';
+        const { day } = statement();
+        const file = csvFile(['Date;Libellé;Montant;Bénéficiaire', `${dmy(day)};Loyer;-900.00;Régie du Lac`]);
+        const created = await upload(file, { accountPublicId: account.publicId });
+        expect(byLabel(lines(created.publicId), 'Loyer')).toMatchObject({ tierPublicId: null, unmatchedTierName: null });
+        const result = handleDemoRequest('POST', `/api/imports/${created.publicId}/commit`, {}) as CommitImportResult;
+        expect(result).toMatchObject({ createdTransactions: 1, createdTiers: 0 });
     });
 
     it('fabrique un relevé d’exemple daté du passé récent', () => {

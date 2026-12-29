@@ -30,6 +30,7 @@ const editTarget = ref<VehicleMaintenance | null>(null);
 const deleteTarget = ref<VehicleMaintenance | null>(null);
 
 const items = computed(() => store.maintenancesFor(props.asset.publicId));
+const canManage = computed(() => props.asset.canManage !== false);
 
 const deleteOpen = computed({
     get: () => !!deleteTarget.value,
@@ -97,7 +98,7 @@ function nextText(item: VehicleMaintenance): string {
 
         <div class="asset-maintenances__head">
             <p class="asset-maintenances__hint">{{ t('assetsPage.maintenances.hint') }}</p>
-            <button type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="openCreate">
+            <button v-if="canManage" type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="openCreate">
                 <PlusIcon :size="16" stroke-width="1.6" />
                 {{ t('assetsPage.actions.add') }}
             </button>
@@ -137,7 +138,7 @@ function nextText(item: VehicleMaintenance): string {
                         </td>
                         <td class="asset-maintenances__muted asset-maintenances__nowrap">{{ nextText(item) }}</td>
                         <td class="asset-maintenances__actions-col">
-                            <div class="asset-maintenances__actions">
+                            <div v-if="canManage" class="asset-maintenances__actions">
                                 <button
                                     type="button"
                                     class="su-orb"

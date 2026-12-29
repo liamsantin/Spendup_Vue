@@ -38,6 +38,7 @@ import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToo
 import { clampToolLines } from '@/features/exchanges/format';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 const { t, locale } = useI18n();
 const settings = useUserSettingsStore();
@@ -424,7 +425,10 @@ const ageText = computed(() => {
                         <p class="retire__muted">{{ t('retirement.avsHint') }}</p>
                     </div>
                     <div class="su-field">
-                        <label for="retire-lpp-mode" class="su-field__label">{{ t('retirement.lppModeLabel') }}</label>
+                        <div class="su-label-tip">
+                            <label for="retire-lpp-mode" class="su-field__label">{{ t('retirement.lppModeLabel') }}</label>
+                            <GlossaryTip term="pensionCertificate" />
+                        </div>
                         <AppSelect id="retire-lpp-mode" v-model="lppMode" :items="lppModeItems" hide-details />
                     </div>
                     <div v-if="lppMode === 'pension'" class="su-field">
@@ -442,9 +446,12 @@ const ageText = computed(() => {
                     </div>
                     <template v-else>
                         <div class="su-field">
-                            <label for="retire-lpp-capital" class="su-field__label">
-                                {{ lppMode === 'current' ? t('retirement.lppCurrentCapitalLabel') : t('retirement.lppCapitalLabel') }}
-                            </label>
+                            <div class="su-label-tip">
+                                <label for="retire-lpp-capital" class="su-field__label">
+                                    {{ lppMode === 'current' ? t('retirement.lppCurrentCapitalLabel') : t('retirement.lppCapitalLabel') }}
+                                </label>
+                                <GlossaryTip term="retirementAssets" />
+                            </div>
                             <AppTextField
                                 id="retire-lpp-capital"
                                 v-model="lppCapitalText"
@@ -459,7 +466,10 @@ const ageText = computed(() => {
                             </p>
                         </div>
                         <div class="su-field">
-                            <label for="retire-lpp-rate" class="su-field__label">{{ t('retirement.lppRateLabel') }}</label>
+                            <div class="su-label-tip">
+                                <label for="retire-lpp-rate" class="su-field__label">{{ t('retirement.lppRateLabel') }}</label>
+                                <GlossaryTip term="conversionRate" />
+                            </div>
                             <AppTextField
                                 id="retire-lpp-rate"
                                 v-model="lppRateText"
@@ -475,7 +485,10 @@ const ageText = computed(() => {
                         </div>
                     </template>
                     <div class="su-field">
-                        <label for="retire-3a" class="su-field__label">{{ t('retirement.pillar3aLabel') }}</label>
+                        <div class="su-label-tip">
+                            <label for="retire-3a" class="su-field__label">{{ t('retirement.pillar3aLabel') }}</label>
+                            <GlossaryTip term="pillar3a" />
+                        </div>
                         <AppTextField
                             id="retire-3a"
                             v-model="pillar3aText"
@@ -606,7 +619,7 @@ const ageText = computed(() => {
 
                 <template v-else>
                     <p class="retire__muted">
-                        {{ t('retirement.referenceAge', { age: ageText }) }}
+                        {{ t('retirement.referenceAge', { age: ageText }) }}<GlossaryTip term="referenceAge" />
                         <template v-if="result.alreadyRetired"> {{ t('retirement.alreadyRetired') }}</template>
                     </p>
 
@@ -645,16 +658,16 @@ const ageText = computed(() => {
                         </div>
                     </div>
 
-                    <h3 class="retire__subhead">{{ t('retirement.breakdownTitle') }}</h3>
+                    <h3 class="retire__subhead">{{ t('retirement.breakdownTitle') }}<GlossaryTip term="threePillars" /></h3>
                     <div class="su-table-wrap">
                         <table class="su-table">
                             <tbody>
                                 <tr>
-                                    <td>{{ t('retirement.rowAvs') }}</td>
+                                    <td>{{ t('retirement.rowAvs') }}<GlossaryTip term="avs13" /></td>
                                     <td class="is-num">{{ money(result.avsMonthly) }}</td>
                                 </tr>
                                 <tr>
-                                    <td>{{ t('retirement.rowLpp') }}</td>
+                                    <td>{{ t('retirement.rowLpp') }}<GlossaryTip term="lpp" /></td>
                                     <td class="is-num">{{ money(result.lppMonthly) }}</td>
                                 </tr>
                                 <tr>
@@ -672,7 +685,7 @@ const ageText = computed(() => {
                                 interest: result.lppProjection.interestRatePercent,
                                 conversion: result.lppProjection.conversionRatePercent
                             })
-                        }}
+                        }}<GlossaryTip term="coordinationDeduction" />
                     </p>
                     <p v-if="result.pillar3aProjection" class="retire__muted" data-test="retire-3a-projection">
                         {{

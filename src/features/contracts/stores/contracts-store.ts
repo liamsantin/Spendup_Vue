@@ -6,6 +6,7 @@ import type { ContractChangedPayload } from '@/features/notifications';
 import { contractsApi } from '@/features/contracts/api';
 import { compareContracts, normalizeContract } from '@/features/contracts/format';
 import type { ContractCancellationPayload, Contract, ContractPayload } from '@/features/contracts/types';
+import { undoable } from '@/features/undo/undo';
 
 /** Une liste en mémoire : les contrats d'un ménage sont peu nombreux, filtres et tri se font ici. */
 export const CONTRACTS_LIST_MAX_AGE_MS = 30_000;
@@ -168,12 +169,16 @@ export const useContractsStore = defineStore('contracts', () => {
 
     const createContract = (body: ContractPayload) => act(null, () => contractsApi.create(body)) as Promise<Contract>;
     const updateContract = (id: string, body: ContractPayload) => act(id, () => contractsApi.update(id, body)) as Promise<Contract>;
-    const deleteContract = (id: string) => act(id, () => contractsApi.remove(id)) as Promise<void>;
+    const reload = () => loadList({ force: true });
+    const deleteContract = (id: string) =>
+        act(id, () => undoable('contractDeleted', (undoId) => contractsApi.remove(id, undoId), reload)) as Promise<void>;
     const cancelContract = (id: string, body: ContractCancellationPayload) =>
         act(id, () => contractsApi.cancel(id, body)) as Promise<Contract>;
     const uncancelContract = (id: string) => act(id, () => contractsApi.uncancel(id)) as Promise<Contract>;
-    const suspendContract = (id: string) => act(id, () => contractsApi.suspend(id)) as Promise<Contract>;
-    const resumeContract = (id: string) => act(id, () => contractsApi.resume(id)) as Promise<Contract>;
+    const suspendContract = (id: string) =>
+        act(id, () => undoable('contractSuspended', (undoId) => contractsApi.suspend(id, undoId), reload)) as Promise<Contract>;
+    const resumeContract = (id: string) =>
+        act(id, () => undoable('contractResumed', (undoId) => contractsApi.resume(id, undoId), reload)) as Promise<Contract>;
     const returnToPersonal = (id: string) => act(id, () => contractsApi.returnToPersonal(id)) as Promise<Contract>;
 
     function onContractChanged(payload: ContractChangedPayload) {

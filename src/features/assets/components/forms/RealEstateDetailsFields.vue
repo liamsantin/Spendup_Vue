@@ -111,7 +111,12 @@ function onCountryInput(value: string) {
     <AssetFormRow v-for="key in switches" :key="key" :label="t(`assetsPage.form.fields.${key}`)" :for-id="`asset-re-${key}`">
         <AppSwitch :id="`asset-re-${key}`" v-model="fields[key]" />
     </AssetFormRow>
-    <AssetFormRow :label="t('assetsPage.form.fields.taxValue')" for-id="asset-re-tax" :hint="t('assetsPage.form.taxValueHint')">
+    <AssetFormRow
+        :label="t('assetsPage.form.fields.taxValue')"
+        for-id="asset-re-tax"
+        :hint="t('assetsPage.form.taxValueHint')"
+        term="propertyTaxValue"
+    >
         <AppTextField
             id="asset-re-tax"
             v-model="fields.taxValue"

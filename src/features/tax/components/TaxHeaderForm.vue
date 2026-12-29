@@ -4,6 +4,7 @@ defineOptions({ name: 'TaxHeaderForm' });
 
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import AppForm from '@/components/shared/form/AppForm.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import TaxIdentityFields from '@/features/tax/components/TaxIdentityFields.vue';
@@ -12,6 +13,7 @@ import type { TaxHeaderState } from '@/features/tax/identity';
 import { TAX_CIVIL_STATUSES } from '@/features/tax/types';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 const header = defineModel<TaxHeaderState>({ required: true });
 
@@ -20,6 +22,8 @@ defineProps<{
     statusItems: { title: string; value: string }[];
     /** Le canton se fige dès qu'une case est remplie. */
     cantonLocked: boolean;
+    /** Dossier commun figé ou pas encore accepté : aucune action d'écriture proposée. */
+    readonly?: boolean;
 }>();
 
 const emit = defineEmits<{ submit: [] }>();
@@ -36,7 +40,7 @@ const taxationItems = computed(() =>
 </script>
 
 <template>
-    <form class="tax-form" @submit.prevent="emit('submit')">
+    <AppForm class="tax-form" :readonly="readonly" @submit.prevent="emit('submit')">
         <div class="tax-form__row">
             <label class="tax-form__label" for="tax-name">{{ t('taxPage.name') }}</label>
             <div class="tax-form__field">
@@ -54,7 +58,14 @@ const taxationItems = computed(() =>
         <div class="tax-form__row">
             <label class="tax-form__label" for="tax-status">{{ t('taxPage.status') }}</label>
             <div class="tax-form__field">
-                <AppSelect id="tax-status" v-model="header.status" :items="statusItems" :label="t('taxPage.status')" hide-details="auto" />
+                <AppSelect
+                    id="tax-status"
+                    v-model="header.status"
+                    :items="statusItems"
+                    :label="t('taxPage.status')"
+                    :disabled="readonly"
+                    hide-details="auto"
+                />
             </div>
         </div>
         <div class="tax-form__row">
@@ -65,7 +76,7 @@ const taxationItems = computed(() =>
                     v-model="header.canton"
                     :items="cantonItems"
                     :label="t('taxPage.canton')"
-                    :disabled="cantonLocked"
+                    :disabled="cantonLocked || readonly"
                     hide-details="auto"
                 />
             </div>
@@ -73,7 +84,7 @@ const taxationItems = computed(() =>
         <div class="tax-form__row">
             <label class="tax-form__label" for="tax-couple">{{ t('taxPage.couple') }}</label>
             <div class="tax-form__field">
-                <AppSwitch id="tax-couple" v-model="header.couple" />
+                <AppSwitch id="tax-couple" v-model="header.couple" :disabled="readonly" />
             </div>
         </div>
         <div class="tax-form__row">
@@ -84,18 +95,23 @@ const taxationItems = computed(() =>
                     v-model="header.civilStatus"
                     :items="civilItems"
                     :label="t('taxPage.civilStatus')"
+                    :disabled="readonly"
                     hide-details="auto"
                 />
             </div>
         </div>
         <div class="tax-form__row">
-            <label class="tax-form__label" for="tax-taxation">{{ t('taxPage.taxationMode') }}</label>
+            <div class="su-label-tip">
+                <label class="tax-form__label" for="tax-taxation">{{ t('taxPage.taxationMode') }}</label>
+                <GlossaryTip term="taxAtSource" />
+            </div>
             <div class="tax-form__field">
                 <AppSelect
                     id="tax-taxation"
                     v-model="header.taxationMode"
                     :items="taxationItems"
                     :label="t('taxPage.taxationMode')"
+                    :disabled="readonly"
                     hide-details="auto"
                 />
                 <p v-if="header.taxationMode === 'source'" class="tax-line__hint">{{ t('taxPage.taxationSourceHint') }}</p>
@@ -156,5 +172,5 @@ const taxationItems = computed(() =>
             <h2 class="tax-form__legend">{{ t('taxPage.persons.2') }}</h2>
             <TaxIdentityFields v-model="header.person2" id-prefix="tax-p2" />
         </template>
-    </form>
+    </AppForm>
 </template>

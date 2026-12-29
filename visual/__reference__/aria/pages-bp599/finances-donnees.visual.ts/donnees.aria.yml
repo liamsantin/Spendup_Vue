@@ -1,0 +1,60 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - combobox "Rechercher ou lancer une action"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs. Un relevé importé est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Imports" [level=1]
+  - navigation "Vue":
+    - link "Historique":
+      - /url: /app/finances/imports
+    - link "Données":
+      - /url: /app/finances/imports/donnees
+    - link "Modèles":
+      - /url: /app/finances/imports/modeles
+  - paragraph: Reprenez vos comptes, tiers, catégories, budgets ou transactions depuis un fichier Excel ou CSV.
+  - link "Importer des données":
+    - /url: /app/finances/imports/donnees/nouveau
+    - img
+    - text: ""
+  - group "Données":
+    - heading "Fichiers" [level=2]
+    - paragraph: "Partez de votre propre fichier : ses colonnes se règlent pendant l’import. Ou remplissez un fichier préparé."
+    - paragraph: Fichier Excel à remplir
+    - paragraph: Une feuille par type de donnée, avec les choix possibles et un mode d’emploi.
+    - button "Télécharger"
+    - paragraph: Fichier CSV à remplir
+    - paragraph: Un seul type de donnée par fichier.
+    - button "Choisir un type"
+    - paragraph: Mes données
+    - paragraph: Vos données actuelles, sauf les transactions, dans le même format. Corrigez-les, puis importez-les.
+    - button "Exporter"
+    - heading "Imports faits" [level=2]
+    - paragraph: Aucun import de données pour l’instant.
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

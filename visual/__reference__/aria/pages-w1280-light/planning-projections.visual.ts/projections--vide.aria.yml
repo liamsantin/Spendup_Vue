@@ -35,7 +35,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -68,5 +68,8 @@
     - img
     - text: ""
   - paragraph: "Projection : hypothèses saisies, pas une prévision."
-- status
+- status: Projection supprimée.
 - alert
+- paragraph: Projection supprimée.
+- button "Annuler"
+- button "Fermer"

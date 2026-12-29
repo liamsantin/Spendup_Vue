@@ -13,6 +13,7 @@ import {
 } from '@/features/tiers/stores/internal/tiers-state';
 import { decryptTierFields, encryptTierPayload, needsTierVaultWrite } from '@/features/tiers/vault-fields';
 import { withFreshPublicId } from '@/features/vault/public-id';
+import { undoable } from '@/features/undo/undo';
 
 export const TIER_NOT_FOUND_CODE = 'tier_not_found';
 export const TIER_NOT_FOUND_MESSAGE = 'Ce tiers n’est plus disponible.';
@@ -293,10 +294,11 @@ export function createTiersCrud(state: TiersState) {
 
     /**
      * Coffre ouvert et champ du périmètre étendu saisi : le client choisit le `publicId`, chiffre avec cet
-     * AAD et envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant).
+     * AAD et envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Un tiers du foyer part en
+     * clair : les autres membres n’ont pas la clé.
      */
     async function createTierWithVault(payload: Parameters<typeof tiersApi.create>[0]): Promise<Tier> {
-        if (!(await needsTierVaultWrite(payload))) {
+        if (payload.family || !(await needsTierVaultWrite(payload))) {
             return decryptTierFields(await tiersApi.create(payload));
         }
         const created = await withFreshPublicId(async (publicId) =>
@@ -335,7 +337,9 @@ export function createTiersCrud(state: TiersState) {
             if (!built.ok) {
                 throw new AppError(payloadErrorMessage(built.code), 400, built.code);
             }
-            const updated = await decryptTierFields(await tiersApi.update(publicId, await encryptTierPayload(publicId, built.payload)));
+            const shared = state.findByPublicId(publicId)?.isFamily === true;
+            const body = shared ? built.payload : await encryptTierPayload(publicId, built.payload);
+            const updated = await decryptTierFields(await tiersApi.update(publicId, body));
             upsertItem(updated);
             touchHydratedListCaches();
             rememberLocalMutation(updated.publicId);
@@ -362,7 +366,11 @@ export function createTiersCrud(state: TiersState) {
         beginActing();
         clearError();
         try {
-            await tiersApi.remove(publicId);
+            await undoable(
+                'tierDeleted',
+                (undoId) => tiersApi.remove(publicId, undoId),
+                () => refetchActive()
+            );
             removeItemLocal(publicId);
             touchHydratedListCaches();
             rememberLocalMutation(publicId);

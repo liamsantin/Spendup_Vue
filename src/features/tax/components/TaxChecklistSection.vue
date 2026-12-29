@@ -9,6 +9,8 @@ import type { TaxChecklistItem } from '@/features/tax/types';
 const props = defineProps<{
     items: TaxChecklistItem[];
     saving: boolean;
+    /** Dossier commun figé ou pas encore accepté : aucune action d'écriture proposée. */
+    readonly?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -34,12 +36,12 @@ function onToggle(item: TaxChecklistItem, event: Event) {
         </p>
         <article v-for="item in items" :key="item.code" class="tax-fiche">
             <label class="tax-piece">
-                <input type="checkbox" :checked="item.received" :disabled="saving" @change="onToggle(item, $event)" />
+                <input type="checkbox" :checked="item.received" :disabled="saving || readonly" @change="onToggle(item, $event)" />
                 <span :class="{ 'is-received': item.received }">{{ item.label }}</span>
             </label>
             <small v-if="item.required && !item.received" class="tax-check is-toCheck">{{ t('taxPage.checklist.required') }}</small>
         </article>
-        <div class="tax-form__actions">
+        <div v-if="!readonly" class="tax-form__actions">
             <button type="button" class="su-btn" :disabled="saving" @click="emit('generate')">
                 {{ t('taxPage.checklist.generate') }}
             </button>

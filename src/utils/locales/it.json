@@ -143,7 +143,7 @@
     "header": {
         "notifications": {
             "title": "Notifiche",
-            "newCount": "{count} nuove",
+            "newCount": "{count} nuova | {count} nuova | {count} nuove",
             "viewAll": "Tutte le notifiche",
             "markAllRead": "Segna tutte come lette",
             "clearAll": "Elimina tutte",
@@ -171,33 +171,23 @@
             }
         },
         "search": {
-            "placeholder": "Cerca una pagina…",
-            "quickLinks": "Link rapidi",
+            "placeholder": "Cerca…",
+            "label": "Cerca o avvia un’azione",
+            "results": "Risultati della ricerca",
+            "hint": "Digiti almeno 2 caratteri: un nome, un importo (49.90) o una data (12.03.2026).",
+            "loading": "Ricerca…",
+            "count": "{count} risultato | {count} risultato | {count} risultati",
+            "more": "Mostra altri",
+            "allTransactions": "Vedi tutte le transazioni trovate",
+            "inContent": "trovato nel documento",
+            "sectionActions": "Azioni",
+            "sectionEvents": "Eventi",
             "sectionApp": "Nell'applicazione",
             "sectionSite": "Sito",
             "sectionFriends": "Persone",
             "empty": "Nessun risultato",
             "clear": "Cancella",
-            "friendsHint": "Inserisca almeno 2 caratteri per cercare persone.",
-            "friendsLoading": "Ricerca di persone…",
-            "friendsEmpty": "Nessuna persona trovata.",
             "suggestions": {
-                "dashboard": {
-                    "title": "Dashboard",
-                    "subtitle": "Panoramica del suo spazio"
-                },
-                "notifications": {
-                    "title": "Notifiche",
-                    "subtitle": "Avvisi e messaggi"
-                },
-                "friends": {
-                    "title": "Amici",
-                    "subtitle": "Elenco, richieste e scoperta"
-                },
-                "preferences": {
-                    "title": "Il mio account",
-                    "subtitle": "Profilo, preferenze e sicurezza"
-                },
                 "home": {
                     "title": "Home",
                     "subtitle": "Pagina pubblica di Spend.Up"
@@ -209,6 +199,60 @@
                 "about": {
                     "title": "Chi siamo",
                     "subtitle": "Maggiori informazioni sul progetto"
+                }
+            },
+            "actions": {
+                "transaction": {
+                    "title": "Nuova transazione",
+                    "keywords": "spesa entrata bonifico acquisto pagamento aggiungere inserire"
+                },
+                "import": {
+                    "title": "Importare un estratto conto",
+                    "keywords": "banca csv excel pdf camt file conto"
+                },
+                "budget": {
+                    "title": "Nuovo budget",
+                    "keywords": "limite aggiungere creare"
+                },
+                "event": {
+                    "title": "Nuovo evento",
+                    "keywords": "calendario appuntamento promemoria aggiungere"
+                },
+                "file": {
+                    "title": "Aggiungere un file",
+                    "keywords": "documento pdf fattura giustificativo caricare"
+                },
+                "recurrence": {
+                    "title": "Nuova ricorrenza",
+                    "keywords": "abbonamento affitto stipendio entrata mensile spesa"
+                },
+                "goal": {
+                    "title": "Nuovo obiettivo di risparmio",
+                    "keywords": "risparmiare progetto"
+                },
+                "account": {
+                    "title": "Aggiungere un conto",
+                    "keywords": "banca risparmio carta contanti nuovo"
+                },
+                "tier": {
+                    "title": "Nuova controparte",
+                    "keywords": "contatto commerciante persona azienda creditore aggiungere"
+                },
+                "contract": {
+                    "title": "Nuovo contratto",
+                    "keywords": "assicurazione affitto disdetta preavviso aggiungere"
+                },
+                "asset": {
+                    "title": "Nuovo attivo",
+                    "keywords": "patrimonio veicolo auto oggetto valore aggiungere"
+                },
+                "debt": {
+                    "title": "Nuovo debito",
+                    "keywords": "credito prestito ipoteca leasing aggiungere"
+                },
+                "dataImport": {
+                    "title": "Importare dati",
+                    "keywords": "trasferimento excel csv foglio conti controparti categorie budget ricorrenze obiettivi"
                 }
             }
         },
@@ -229,6 +273,10 @@
                 "security": {
                     "title": "Sicurezza",
                     "subtitle": "Password e accesso"
+                },
+                "help": {
+                    "title": "Aiuto",
+                    "subtitle": "Introduzione guidata e glossario"
                 }
             }
         },
@@ -333,6 +381,12 @@
             "addBudget": "Aggiungi un budget",
             "addSavingsGoal": "Aggiungi un obiettivo"
         },
+        "gettingStarted": {
+            "title": "Per iniziare",
+            "progress": "{done} su {total}",
+            "complete": "Tutto è al suo posto. Questo elenco può essere nascosto.",
+            "hide": "Nascondi l’elenco"
+        },
         "recent": {
             "title": "Ultime transazioni",
             "subtitle": "I movimenti più recenti.",
@@ -422,6 +476,145 @@
         },
         "contracts": {
             "title": "Da disdire presto"
+        }
+    },
+    "onboarding": {
+        "title": "Le diamo il benvenuto",
+        "subtitle": "Cinque passi per iniziare. Nessuno è obbligatorio e potrà tornarci quando vuole.",
+        "later": "Più tardi",
+        "progress": "{done} passo su {total} completato | {done} passi su {total} completati",
+        "loadFailed": "Non è stato possibile caricare tutti i dati: un passo già completato può apparire da fare.",
+        "fromFile": {
+            "text": "Tiene già i conti in Excel o in un altro programma?",
+            "action": "Importare i miei dati"
+        },
+        "done": "Fatto",
+        "skip": "Salta questo passo",
+        "steps": {
+            "region": {
+                "title": "Lingua e Cantone",
+                "text": "La lingua cambia subito. Il Cantone serve per le imposte, i premi dell’assicurazione malattie e gli aiuti.",
+                "save": "Salva e continua"
+            },
+            "account": {
+                "title": "Primo conto",
+                "text": "Aggiunga il conto che usa ogni giorno, con il saldo attuale. Gli altri potranno seguire.",
+                "add": "Aggiungi un conto",
+                "addOther": "Aggiungi un altro conto",
+                "list": "Già presenti: {names}"
+            },
+            "categories": {
+                "title": "Categorie",
+                "text": "Scelga gli ambiti che la riguardano: alloggio, spesa, trasporti, imposte… Tutto si può rinominare in seguito.",
+                "choose": "Scegli le categorie"
+            },
+            "transactions": {
+                "title": "Prime transazioni",
+                "text": "Importi un estratto conto della sua banca (CSV, Excel, PDF o camt) oppure inserisca una prima transazione.",
+                "import": "Importa un estratto conto",
+                "create": "Inserisci una transazione",
+                "needAccount": "Serve prima un conto."
+            },
+            "budget": {
+                "title": "Primo budget",
+                "text": "Fissi un limite, per tutte le spese o per una sola categoria. L’app la avvisa quando si avvicina.",
+                "create": "Crea un budget"
+            }
+        },
+        "end": {
+            "title": "È tutto pronto",
+            "complete": "Tutto è al suo posto.",
+            "partial": "I passi rimanenti la aspettano nella dashboard, in «Per iniziare».",
+            "dashboard": "Vai alla dashboard",
+            "help": "Aiuto e glossario"
+        }
+    },
+    "help": {
+        "title": "Aiuto",
+        "subtitle": "Riprendere l’introduzione guidata, imparare una scorciatoia, capire un termine.",
+        "onboarding": {
+            "title": "Introduzione guidata",
+            "text": "Riprenda da dove aveva interrotto: lingua e Cantone, primo conto, categorie, prime transazioni, primo budget.",
+            "open": "Apri l’introduzione guidata"
+        },
+        "shortcuts": {
+            "title": "Scorciatoie da tastiera",
+            "search": "Cercare o avviare un’azione",
+            "move": "Passare da un risultato all’altro",
+            "open": "Aprire il risultato scelto",
+            "close": "Chiudere un menu o la ricerca",
+            "undo": "Annullare l’ultima azione, finché la barra è visibile",
+            "keys": {
+                "enter": "Invio",
+                "escape": "Esc"
+            }
+        }
+    },
+    "glossary": {
+        "title": "Glossario",
+        "intro": "I termini svizzeri di assicurazioni, previdenza, imposte e banca, in parole semplici. Ogni voce rimanda alla pagina ufficiale.",
+        "search": "Cerca un termine",
+        "searchPlaceholder": "Franchigia, 3a, riscatto…",
+        "count": "{count} termine | {count} termine | {count} termini",
+        "empty": "Nessun termine corrisponde.",
+        "tip": "{name}: {text}",
+        "inFrench": "(in francese)",
+        "verifiedAt": "pagina verificata il {date}",
+        "related": "Vedi anche",
+        "note": "Spiegazioni generali, senza valore di consulenza. Gli importi e i tassi in vigore sono sulla pagina ufficiale.",
+        "topics": {
+            "health": "Salute",
+            "retirement": "Previdenza",
+            "tax": "Imposte",
+            "work": "Lavoro",
+            "housing": "Alloggio",
+            "banking": "Banca e pagamenti"
+        },
+        "organizations": {
+            "ofsp": "Ufficio federale della sanità pubblica (UFSP)",
+            "ofas": "Ufficio federale delle assicurazioni sociali (UFAS)",
+            "chch": "ch.ch, le informazioni ufficiali delle autorità svizzere",
+            "afc": "Amministrazione federale delle contribuzioni (AFC)",
+            "six": "SIX",
+            "ofl": "Ufficio federale delle abitazioni (UFAB)",
+            "avs-ai": "Centro d’informazione AVS/AI",
+            "fedlex": "Fedlex, il diritto federale",
+            "dff": "Dipartimento federale delle finanze (DFF)",
+            "seco": "Segreteria di Stato dell’economia (SECO)",
+            "finma": "Autorità federale di vigilanza sui mercati finanziari (FINMA)",
+            "bns": "Banca nazionale svizzera (BNS)"
+        }
+    },
+    "undo": {
+        "action": "Annulla",
+        "shortcut": "Annulla ({keys})",
+        "close": "Chiudi",
+        "undone": "Annullato.",
+        "done": {
+            "transactionDeleted": "Transazione eliminata.",
+            "splitRemoved": "Suddivisione rimossa.",
+            "rulesApplied": "Regole applicate.",
+            "ruleDeleted": "Regola eliminata.",
+            "tierDeleted": "Controparte eliminata.",
+            "aliasDeleted": "Alias eliminato.",
+            "categoryDeleted": "Categoria eliminata.",
+            "tagDeleted": "Tag eliminato.",
+            "budgetDeleted": "Budget eliminato.",
+            "budgetPaused": "Budget messo in pausa.",
+            "budgetResumed": "Budget riattivato.",
+            "goalDeleted": "Obiettivo eliminato.",
+            "paymentMethodDeleted": "Mezzo di pagamento eliminato.",
+            "recurringDeleted": "Ricorrenza eliminata.",
+            "contractDeleted": "Contratto eliminato.",
+            "contractSuspended": "Contratto sospeso.",
+            "contractResumed": "Contratto ripreso.",
+            "assetDeleted": "Attivo eliminato.",
+            "liabilityDeleted": "Passivo eliminato.",
+            "loanDeleted": "Prestito eliminato.",
+            "projectionDeleted": "Proiezione eliminata.",
+            "projectionLineDeleted": "Riga eliminata.",
+            "accountArchived": "Conto archiviato.",
+            "accountRestored": "Conto ripristinato."
         }
     },
     "comptesPage": {
@@ -704,8 +897,21 @@
         },
         "unread": "Non letta",
         "priority": "Prioritaria",
-        "unreadCount": "{count} non lette",
+        "unreadCount": "{count} non letta | {count} non letta | {count} non lette",
         "loadMore": "Carica altro",
+        "snooze": {
+            "label": "Rinvia",
+            "labelFor": "Rinvia: {title}",
+            "tomorrow": "Domani",
+            "threeDays": "Tra 3 giorni",
+            "nextWeek": "La settimana prossima",
+            "done": "Notifica rinviata a {date}.",
+            "list": "Nessuna notifica rinviata | {count} notifica rinviata | {count} notifiche rinviate",
+            "back": "Torna {date}",
+            "restore": "Rimetti nella posta",
+            "restoreFor": "Rimetti nella posta: {title}",
+            "returned": "Rinviata il {date}"
+        },
         "clearAllModal": {
             "title": "Eliminare tutte le notifiche?",
             "body": "Questa azione è definitiva. Tutte le sue notifiche saranno cancellate.",
@@ -2699,6 +2905,7 @@
             "delete": "Elimina",
             "seeTransactions": "Vedi le transazioni",
             "seeAccounts": "Vedi i conti",
+            "seeContracts": "Vedi i contratti",
             "search": "Cerca",
             "clearSearch": "Cancella la ricerca"
         },
@@ -3285,7 +3492,7 @@
         "subtitle": "Spese, entrate e trasferimenti sui suoi conti.",
         "loadMore": "Carica altro",
         "unknownAccount": "Conto",
-        "deletedAccount": "Conto eliminato",
+        "otherAccount": "Altro conto",
         "unknownRecurrence": "Ricorrenza",
         "unknownBudget": "Budget",
         "empty": {
@@ -3500,6 +3707,7 @@
             },
             "attachments": {
                 "hint": "PDF o foto, massimo {max}. Scollegare non elimina il file dalla sua biblioteca.",
+                "household": "Elemento del nucleo: tutti i membri aprono gli allegati, salvati senza la protezione della Cassaforte.",
                 "empty": "Nessun giustificativo.",
                 "upload": "Carica un PDF o una foto",
                 "uploading": "Invio…",
@@ -3603,6 +3811,7 @@
         "tabs": {
             "label": "Vista",
             "history": "Cronologia",
+            "data": "Dati",
             "templates": "Modelli"
         },
         "filters": {
@@ -3728,7 +3937,8 @@
             "notes": {
                 "noWrite": "L'analisi non crea alcuna transazione: il saldo non cambia.",
                 "limits": "Al massimo 2 000 righe e 100 colonne. Le date sono lette con il giorno prima del mese.",
-                "transfers": "Trasferimenti interni: importando gli estratti dei due conti, il trasferimento viene conteggiato due volte."
+                "transfers": "Trasferimenti interni: importando gli estratti dei due conti, il trasferimento viene conteggiato due volte.",
+                "camt": "L’estratto camt.053 è il più completo: lo scelga se la sua banca lo offre."
             },
             "errors": {
                 "required": "Scelga un file.",
@@ -4038,6 +4248,203 @@
             "noBalance": "Questo file non indica alcun saldo di chiusura."
         }
     },
+    "dataImport": {
+        "title": "Importare dati",
+        "subtitle": "Riprenda conti, controparti, categorie, budget o transazioni da un file Excel o CSV.",
+        "steps": {
+            "label": "Fasi dell’importazione",
+            "files": "File",
+            "columns": "Colonne",
+            "review": "Verifica",
+            "result": "Risultato"
+        },
+        "files": {
+            "title": "File",
+            "intro": "Parta dal suo file: le colonne si abbinano durante l’importazione. Oppure compili un file già pronto.",
+            "blank": "File Excel da compilare",
+            "blankHint": "Un foglio per tipo di dato, con le scelte possibili e le istruzioni.",
+            "blankName": "Spend.Up - file da compilare.{ext}",
+            "downloadExcel": "Scaricare",
+            "blankCsv": "File CSV da compilare",
+            "blankCsvHint": "Un solo tipo di dato per file.",
+            "downloadCsv": "Scegliere un tipo",
+            "export": "I miei dati",
+            "exportHint": "I suoi dati attuali, tranne le transazioni, nello stesso formato. Li corregga, poi li importi.",
+            "exportAction": "Esportare",
+            "exportName": "Spend.Up - i miei dati.{ext}",
+            "unreadable": "{count} campo protetto dalla Cassaforte è rimasto vuoto. Sblocchi la Cassaforte per esportarlo. | {count} campi protetti dalla Cassaforte sono rimasti vuoti. Sblocchi la Cassaforte per esportarli.",
+            "help": {
+                "sheet": "Foglio",
+                "column": "Colonna",
+                "required": "Obbligatorio",
+                "content": "Contenuto",
+                "example": "Esempio",
+                "kinds": {
+                    "text": "Testo libero.",
+                    "amount": "Importo, senza simbolo di valuta.",
+                    "number": "Numero.",
+                    "date": "Data, per esempio 31.12.2026.",
+                    "expiry": "Data, oppure mese e anno, per esempio 08/27.",
+                    "color": "Colore nel formato #336699.",
+                    "iban": "IBAN, con o senza spazi.",
+                    "lastFour": "Le ultime 4 cifre della carta.",
+                    "link": "Nome di un elemento già in Spend.Up o in una riga di questo file.",
+                    "links": "Uno o più nomi, separati da virgole.",
+                    "bank": "Nome della banca, BIC o numero di clearing."
+                }
+            }
+        },
+        "fileErrors": {
+            "empty": "Questo file è vuoto.",
+            "tooLarge": "Questo file supera {max} MB.",
+            "unsupported": "Formato non supportato. Scelga un file .xlsx o .csv.",
+            "macros": "Le cartelle di lavoro con macro non sono accettate. Salvi questa nel formato .xlsx.",
+            "oldExcel": "Vecchio formato Excel. Salvi questo file nel formato .xlsx.",
+            "protected": "Questo file è protetto da una password. Tolga la protezione, poi riprovi.",
+            "damaged": "Questo file è danneggiato e non può essere letto.",
+            "notText": "Questo file non è un file CSV.",
+            "encodingMismatch": "Questa codifica non corrisponde al file.",
+            "tooManyRows": "Questo file supera {max} righe per foglio. Lo suddivida in più file.",
+            "nothingToRead": "Questo file non contiene righe di dati."
+        },
+        "filesStep": {
+            "pick": "Scelga un file o lo rilasci qui",
+            "pickMore": "Aggiungere un altro file",
+            "reading": "Lettura del file…",
+            "formats": ".xlsx, .csv o .zip di file .csv, al massimo 5 MB e {max} righe per foglio",
+            "sample": "Nessun file a portata di mano?",
+            "useSample": "Usare il file di esempio",
+            "sampleName": "il-mio-budget.xlsx",
+            "promise": "Il file è letto sul suo dispositivo. Vengono salvate solo le righe che lei conferma.",
+            "lines": "{count} righe | {count} riga | {count} righe",
+            "sheets": "{count} foglio | {count} fogli",
+            "remove": "Togliere {name}"
+        },
+        "columns": {
+            "content": "Contenuto",
+            "skipSheet": "Non importare",
+            "template": "Modello: {name}",
+            "fileColumn": "Colonna del file",
+            "samples": "Esempi",
+            "target": "Va in",
+            "targetFor": "Destinazione della colonna {name}",
+            "skipColumn": "Non importare",
+            "missing": "Colonne obbligatorie mancanti",
+            "sameForAll": "Stesso valore per tutte le righe",
+            "needsColumn": "«{name}» è obbligatorio: gli abbini una colonna.",
+            "unknown": "Valori non riconosciuti",
+            "unknownHint": "Scelga l’equivalente. Senza una scelta, le loro righe non saranno importate.",
+            "leaveEmpty": "Lasciare vuoto",
+            "options": "Opzioni di lettura",
+            "headerRowHint": "Numero della riga nel foglio di calcolo. 0: nessuna intestazione.",
+            "incomplete": "Scelga almeno un contenuto e abbini le sue colonne obbligatorie."
+        },
+        "statuses": {
+            "new": "Da creare",
+            "update": "Da modificare",
+            "present": "Già presente",
+            "error": "Da correggere",
+            "excluded": "Escluso"
+        },
+        "policies": {
+            "ignore": "Lasciare com’è",
+            "fill": "Completare i campi vuoti",
+            "overwrite": "Sostituire con il file"
+        },
+        "review": {
+            "all": "Tutto",
+            "allTypes": "Tutti i tipi",
+            "type": "Tipo",
+            "status": "Stato",
+            "policy": "Elementi già presenti",
+            "empty": "Nessuna riga.",
+            "untitled": "Senza nome",
+            "row": "Riga {row}",
+            "knownAs": "Corrisponde a «{name}»",
+            "cited": "Creato per {count} riga che lo cita | Creato per {count} righe che lo citano",
+            "actionsFor": "Azioni per {name}",
+            "edit": "Correggere la riga",
+            "exclude": "Non importare",
+            "include": "Importare",
+            "more": "Mostrare altro ({count})",
+            "submit": "Importare {count} elemento | Importare {count} elementi",
+            "nothing": "Niente da importare",
+            "nothingSaved": "Non è stato salvato nulla.",
+            "tooMany": "Un’importazione conta al massimo {max} elementi, senza le transazioni. Escluda delle righe o suddivida il file.",
+            "errorsSkipped": "{count} riga da correggere non sarà importata. | {count} righe da correggere non saranno importate."
+        },
+        "result": {
+            "done": "Importazione salvata",
+            "reverted": "Importazione annullata",
+            "created": "Creati",
+            "updated": "Modificati",
+            "history": "Vedere le importazioni",
+            "again": "Nuova importazione",
+            "statement": {
+                "running": "Salvataggio…",
+                "done": "{count} transazioni aggiunte | {count} transazione aggiunta | {count} transazioni aggiunte",
+                "duplicates": "{count} duplicato ignorato | {count} duplicati ignorati",
+                "review": "{count} riga attende la sua decisione. | {count} righe attendono la sua decisione.",
+                "check": "Verificare"
+            }
+        },
+        "history": {
+            "title": "Importazioni fatte",
+            "empty": "Ancora nessuna importazione di dati.",
+            "nothing": "Nessun elemento salvato",
+            "pending": "Transazioni da verificare: {name}"
+        },
+        "actions": {
+            "revert": "Annullare questa importazione",
+            "remove": "Togliere dalla cronologia",
+            "removeNamed": "Togliere {name} dalla cronologia"
+        },
+        "revertModal": {
+            "title": "Annullare questa importazione?",
+            "body": "Ciò che «{name}» ha creato sarà eliminato, e ciò che ha modificato tornerà com’era. Ciò che è stato usato o modificato da allora resterà al suo posto."
+        },
+        "removeModal": {
+            "title": "Togliere dalla cronologia?",
+            "body": "I dati importati restano al loro posto, ma questa importazione non potrà più essere annullata."
+        },
+        "reverted": {
+            "all": "Importazione annullata. Tutto è tornato com’era.",
+            "partial": "Importazione annullata, ma {count} elemento è rimasto al suo posto: | Importazione annullata, ma {count} elementi sono rimasti al loro posto:",
+            "used": "usato da allora",
+            "modified": "modificato da allora",
+            "more": "e altri {count}"
+        },
+        "templates": {
+            "title": "Modelli per l’importazione di dati",
+            "empty": "Nessun modello. Durante un’importazione, salvi gli abbinamenti delle colonne con «Salva come modello».",
+            "nameHint": "Sarà applicato ai prossimi file con le stesse colonne.",
+            "active": "Applicare il modello {name}",
+            "rename": "Rinominare {name}",
+            "delete": "Eliminare {name}"
+        },
+        "issues": {
+            "required": "Valore obbligatorio.",
+            "amountInvalid": "«{value}» non è un importo.",
+            "numberInvalid": "«{value}» non è un numero.",
+            "dateInvalid": "«{value}» non è una data riconosciuta.",
+            "choiceUnknown": "«{value}» non è nell’elenco.",
+            "colorIgnored": "Il colore «{value}» non è riconosciuto. Il campo resterà vuoto.",
+            "lastFourInvalid": "«{value}» non contiene cifre.",
+            "duplicateRow": "Stesso elemento della riga {row}: conta solo la prima.",
+            "linkAmbiguous": "Più elementi si chiamano «{value}».",
+            "linkRefused": "«{value}» si trova in una riga che non è importata.",
+            "linkMissing": "«{value}» non è stato trovato.",
+            "leftEmpty": "Il campo resterà vuoto.",
+            "categoryNotIncome": "«{value}» non è una categoria di entrate.",
+            "categoryNotExpense": "«{value}» non è una categoria di spese.",
+            "dateFuture": "Questa data è nel futuro.",
+            "amountZero": "L’importo è zero.",
+            "currencyMismatch": "Il conto è in {currency}, non in {value}.",
+            "valueDateIgnored": "Precede la data dell’operazione. Il campo resterà vuoto.",
+            "bankUnknown": "«{name}» non è stata trovata. Indichi il nome completo o il BIC.",
+            "taxNatureInvalid": "Questa natura fiscale non è adatta a questo tipo di categoria."
+        }
+    },
     "sharesPage": {
         "title": "Condivisioni",
         "subtitle": "Ciò che hai messo in comune, e ciò che ti è stato aperto. Il contenuto si modifica sulla sua pagina.",
@@ -4048,6 +4455,7 @@
         "revoke": "Revocare",
         "leave": "Lasciare",
         "confirmWithdraw": "Ritirare questa condivisione? Gli altri membri non avranno più accesso. Il nucleo resta.",
+        "withdrawRecurrences": "Le ricorrenze di questo conto lo seguono presso la persona che lo riprende: {names}.",
         "withFamily": "Nucleo",
         "familyClass": "La classificazione è quella del nucleo.",
         "withPerson": "Con {name}",
@@ -4211,21 +4619,21 @@
             "moveTitle": "Metti in comune uno dei suoi conti",
             "moveLabel": "Conto",
             "move": "Metti in comune",
-            "moveHint": "Diventa un conto del nucleo. Ogni ricorrenza che lo usa viene convertita o staccata. Un conto condiviso con un amico, o collegato a un obiettivo o a un bene, viene rifiutato.",
+            "moveHint": "Diventa un conto del nucleo. Ogni ricorrenza che lo usa viene convertita o staccata. IBAN, numero e allegati delle sue operazioni diventano leggibili dal nucleo, senza la protezione della Cassaforte. Un conto condiviso con un amico, o collegato a un obiettivo o a un bene, viene rifiutato.",
             "convert": "Convertire nel nucleo",
             "detach": "Staccare"
         },
         "sharing": {
             "label": "Comune al nucleo familiare «{family}»",
             "hint": {
-                "account": "Conto del nucleo familiare: tutti i membri vi inseriscono transazioni. Mai principale, nella valuta del nucleo familiare.",
+                "account": "Conto del nucleo familiare: tutti i membri vi inseriscono transazioni. Mai principale, nella valuta del nucleo familiare. IBAN e numero leggibili dal nucleo, senza la protezione della Cassaforte.",
                 "budget": "Riguarda tutte le spese dei conti comuni, senza categoria.",
                 "goal": "Visibile a tutti i membri; collegabile solo a un conto comune.",
                 "category": "Categoria del nucleo: la stessa classificazione per tutti i membri. Spenta per impostazione predefinita.",
-                "tier": "Controparte del nucleo, oltre alle tue.",
+                "tier": "Controparte del nucleo, oltre alle tue. Contatti leggibili dal nucleo, senza la protezione della Cassaforte.",
                 "rule": "La regola si applica solo ai conti del nucleo.",
                 "recurrence": "Affitto, stipendio o assicurazione del nucleo, su un conto del nucleo. Spenta per default.",
-                "asset": "Bene o abitazione del nucleo. Un risparmio si collega solo a un conto del nucleo. Spento per default.",
+                "asset": "Bene o abitazione del nucleo. Un risparmio si collega solo a un conto del nucleo. Indirizzo, targa e note leggibili dal nucleo, senza la protezione della Cassaforte. Spento per default.",
                 "liability": "Credito o ipoteca del nucleo, collegato a un bene del nucleo. Spento per default.",
                 "contract": "Contratto del nucleo (affitto, assicurazione economia domestica), collegato a spese del nucleo. Spento per impostazione predefinita."
             }
@@ -4777,7 +5185,7 @@
         "vault": {
             "title": "Cassaforte",
             "subtitle": "I suoi IBAN, numeri di conto, targhe e numeri di serie sono cifrati nel suo browser.",
-            "description": "Il server conserva questi campi solo cifrati, con una chiave che non possiede: nemmeno il gestore può leggerli. La sua password apre la Cassaforte a ogni accesso; non deve fare nient'altro.",
+            "description": "Il server conserva questi campi solo cifrati, con una chiave che non possiede: nemmeno il gestore può leggerli. Unica eccezione: ciò che mette in comune con il suo nucleo, dichiarazione d'imposta comune compresa, è salvato in chiaro perché ognuno possa leggerlo. La sua password apre la Cassaforte a ogni accesso; non deve fare nient'altro.",
             "status": {
                 "active": "Cassaforte attiva",
                 "migrating": "Cifratura in corso · {count} elemento/i rimanente/i",
@@ -5111,7 +5519,8 @@
                 "contracts": "Da disdire presto",
                 "accounts": "Conti",
                 "budgets": "Budget",
-                "savings-goals": "Obiettivi di risparmio"
+                "savings-goals": "Obiettivi di risparmio",
+                "getting-started": "Per iniziare"
             },
             "dashboardItemCount": "Elementi per elenco",
             "dashboardItemCountHint": "Transazioni recenti, categorie, scadenze, conti e calendario. Tra {min} e {max}.",
@@ -6002,7 +6411,7 @@
             "showDeclined": "Conserva gli inviti rifiutati",
             "showDeclinedHint": "Restano visibili nell'agenda.",
             "digestLabel": "Riepilogo del calendario",
-            "digestHint": "Inviato alle 7: eventi e scadenze da pagare della giornata, o dei 7 giorni il primo giorno della settimana.",
+            "digestHint": "Inviato all’«Ora dei promemoria» (Preferenze): eventi e scadenze da pagare della giornata, o dei 7 giorni il primo giorno della settimana.",
             "digest": {
                 "none": "Nessuno",
                 "daily": "Ogni giorno",
@@ -6304,6 +6713,7 @@
             "estimatedValueHint": "Con questo valore viene registrata una valutazione con la data di oggi.",
             "currencyDefaultHint": "Predefinita: {currency}. La valuta non potrà più essere modificata.",
             "currencyLockedHint": "La valuta di un attivo non può essere modificata.",
+            "currencyFromAccountHint": "Valuta del conto collegato. Non potrà più essere modificata.",
             "typeLockedHint": "Il tipo di un attivo non può essere modificato.",
             "soldHint": "Un attivo ceduto resta nell'elenco «Ceduti» ma esce dal patrimonio netto.",
             "accountHint": "Conti attivi di cui lei è titolare. Il valore dell'attivo seguirà il loro saldo.",
@@ -7766,13 +8176,14 @@
         },
         "joint": {
             "label": "Dichiarazione congiunta",
-            "hint": "Un altro adulto del nucleo deve accettare. Prima di allora i suoi conti non vengono letti.",
+            "hint": "Un altro adulto del nucleo deve accettare. Prima di allora i suoi conti non vengono letti. Nomi, numeri AVS, note e documenti sono leggibili da entrambi, senza la protezione della Cassaforte.",
             "partner": "Secondo adulto",
             "banner": "Le viene proposta una dichiarazione congiunta per il {year} ({canton}).",
             "accept": "Accetta",
             "refuse": "Rifiuta",
             "waiting": "In attesa dell'altro adulto.",
-            "frozen": "Questa dichiarazione congiunta è bloccata. Non viene ricopiata."
+            "frozen": "Questa dichiarazione congiunta è bloccata. Non viene ricopiata.",
+            "files": "Dichiarazione congiunta: l'altro adulto può aprire i documenti, salvati senza la protezione della Cassaforte."
         },
         "importExisting": "Importa una dichiarazione esistente",
         "actions": {
@@ -8139,7 +8550,7 @@
         },
         "accept": "Accetta",
         "documentsTitle": "Documenti",
-        "documentGone": "{name}: file eliminato insieme all’account della persona che lo aveva depositato.",
+        "documentGone": "{name}: file eliminato dalla persona che lo aveva depositato.",
         "attach": "Allega un file",
         "line": "Riga",
         "importStatement": "Importa un estratto eCH-0196",
@@ -8295,7 +8706,7 @@
             "detected": "{count} importo rilevato, da convalidare nella scheda corrispondente. | {count} importi rilevati, da convalidare nelle schede corrispondenti.",
             "spouse": "coniuge",
             "acceptSelected": "Accetta la selezione ({count})",
-            "unmapped": "{count} riga letta senza equivalente nell'applicazione",
+            "unmapped": "{count} riga letta senza equivalente nell'applicazione | {count} righe lette senza equivalente nell'applicazione",
             "code": "codice {code}, p. {page}",
             "split": "{verified} verificati da un totale, {toCheck} da verificare.",
             "wrongForm": "Questo PDF è un modulo {formCanton} {formYear}, la dichiarazione è {canton} {year}. Nulla è considerato verificato.",

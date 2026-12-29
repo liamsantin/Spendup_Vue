@@ -1,0 +1,123 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu"
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+    - listitem:
+      - button "Récurrences"
+    - listitem:
+      - button "Planification"
+    - listitem:
+      - button "Patrimoine"
+    - listitem:
+      - button "Référentiels"
+    - listitem:
+      - button "Réseau"
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - combobox "Rechercher ou lancer une action"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Aide" [level=1]
+  - paragraph: Reprendre l’accueil guidé, apprendre un raccourci, comprendre un terme.
+  - heading "Accueil guidé" [level=2]
+  - paragraph: 4 étapes faites sur 5
+  - paragraph: "Reprenez où vous en étiez : langue et canton, premier compte, catégories, premières transactions, premier budget."
+  - link "Ouvrir l’accueil guidé":
+    - /url: /app/bienvenue
+  - heading "Glossaire" [level=2]
+  - paragraph: Les termes suisses des assurances, de la prévoyance, des impôts et de la banque, en mots simples. Chaque fiche renvoie à la page officielle.
+  - text: Chercher un terme
+  - searchbox "Chercher un terme"
+  - status: /\d+ termes/
+  - heading "Santé" [level=3]
+  - button "Assurance complémentaire (LCA) Assurance facultative qui paie des prestations non couvertes par l’assurance obligatoire des soins."
+  - button "Assurance obligatoire des soins (LAMal) Assurance-maladie de base que toute personne domiciliée en Suisse doit avoir, avec les mêmes prestations chez tous les assureurs."
+  - button "Franchise Montant que vous payez vous-même chaque année pour vos soins avant que l’assurance-maladie commence à rembourser."
+  - button "Modèles d’assurance alternatifs Formes de l’assurance de base où vous contactez d’abord un interlocuteur défini, pour une prime qui peut être plus basse."
+  - button "Prime d’assurance-maladie Montant que vous versez à votre assureur-maladie, en principe chaque mois, que vous ayez besoin de soins ou non."
+  - button /Quote-part Part de \d+ % des frais de soins que vous payez une fois la franchise atteinte, jusqu’à un maximum par année\./
+  - button "Réduction de primes (subside) Aide publique qui diminue la prime d’assurance-maladie des personnes de condition économique modeste."
+  - heading "Prévoyance" [level=3]
+  - button "13e rente AVS Supplément versé une fois par an, avec la rente de décembre, aux personnes qui touchent une rente de vieillesse de l’AVS."
+  - 'button "2e pilier (LPP) Prévoyance professionnelle : épargne de retraite constituée avec votre employeur dans une caisse de pension, en plus de l’AVS."'
+  - button "3e pilier (3a) Épargne de retraite privée et facultative, déductible du revenu imposable jusqu’à un maximum annuel, mais en principe bloquée."
+  - 'button /3e pilier libre \([\d,.]+[bkmBKM]+\) Épargne privée sans règles particulières : compte, placements ou assurance-vie dont vous disposez quand vous voulez\./'
+  - 'button /Âge de référence AVS Âge auquel la rente de vieillesse de l’AVS est versée sans réduction ni supplément : en principe \d+ ans\./'
+  - button "Assurance-invalidité (AI) Assurance obligatoire qui aide les personnes durablement atteintes dans leur santé à travailler, ou leur verse une rente."
+  - button "Assurance-vieillesse et survivants (AVS) Assurance obligatoire de l’État qui verse une rente à l’âge de la retraite, ou aux proches survivants en cas de décès."
+  - button "Avoir de vieillesse Capital épargné à votre nom dans votre caisse de pension (2e pilier), intérêts compris."
+  - button "Certificat de prévoyance Document que votre caisse de pension vous remet chaque année pour résumer votre situation dans le 2e pilier."
+  - button "Déduction de coordination Montant retiré du salaire annuel brut pour obtenir le salaire assuré dans le 2e pilier obligatoire."
+  - button "Encouragement à la propriété du logement (EPL) Possibilité d’utiliser l’argent de votre 2e pilier, en le retirant ou en le mettant en gage, pour votre résidence principale."
+  - button "Libre passage Transfert de votre capital du 2e pilier sur un compte bloqué quand vous quittez une caisse de pension sans en rejoindre une autre."
+  - button "Prestations complémentaires (PC) Aide versée quand la rente AVS ou AI et les autres revenus ne suffisent pas à couvrir le minimum vital."
+  - button "Rachat dans le 2e pilier Versement volontaire à votre caisse de pension pour combler des cotisations manquantes dans le 2e pilier."
+  - 'button "Système des trois piliers Organisation de la retraite en Suisse : une rente de l’État, une caisse de pension liée au travail et une épargne privée."'
+  - button "Taux de conversion Pourcentage qui transforme le capital épargné dans votre caisse de pension en rente annuelle au moment de la retraite."
+  - heading "Impôts" [level=3]
+  - button "Acomptes d’impôt Paiements provisoires versés pendant l’année fiscale, avant que le montant définitif de l’impôt soit connu."
+  - button "Décision de taxation Lettre de l’administration fiscale qui fixe votre revenu et votre fortune imposables et le montant d’impôt à payer pour une année."
+  - button "Déduction pour frais médicaux Part de vos frais de maladie et d’accident non remboursés que vous pouvez déduire de votre revenu imposable."
+  - button "Frais professionnels Dépenses nécessaires à votre travail que vous pouvez déduire de votre revenu dans la déclaration d’impôt."
+  - button "Impôt à la source Impôt retenu chaque mois sur le salaire par l’employeur, surtout pour les personnes étrangères sans permis C."
+  - button /Impôt anticipé Impôt de \d+ % retenu sur les intérêts et les dividendes, puis remboursé si vous les déclarez\./
+  - button "Impôt fédéral direct (IFD) Impôt de la Confédération sur le revenu, le même dans toute la Suisse et plus élevé quand le revenu augmente."
+  - button "Impôt sur la fortune Impôt cantonal et communal annuel sur ce que vous possédez, une fois vos dettes déduites."
+  - button "Impôt sur le capital de prévoyance Impôt unique dû quand vous retirez en capital l’argent de votre 2e pilier ou de votre pilier 3a."
+  - button "Impôts cantonal et communal (ICC) Impôts du canton et de la commune où vous habitez, sur le revenu et sur la fortune."
+  - 'button "Revenu imposable Montant sur lequel l’impôt sur le revenu est calculé : vos revenus moins les déductions admises."'
+  - button "Taux marginal Part d’impôt prélevée sur chaque franc de revenu imposable supplémentaire."
+  - button "Valeur fiscale d’un immeuble Valeur d’un logement ou d’un terrain retenue par le canton pour calculer l’impôt sur la fortune."
+  - button /Valeur locative Revenu théorique que les propriétaires déclarent pour le logement qu’ils occupent ; il ne sera plus imposé dès \d+\./
+  - heading "Travail" [level=3]
+  - button "13e salaire Salaire mensuel supplémentaire versé en plus des douze salaires de l’année, si votre contrat le prévoit."
+  - button "Allocations familiales Somme versée chaque mois aux parents pour couvrir une partie des frais liés à un enfant."
+  - button "Allocations pour perte de gain (APG) Assurance qui remplace une partie du revenu pendant un service militaire ou civil, ou à l’arrivée d’un enfant."
+  - button "Assurance-accidents (LAA) Assurance obligatoire pour les personnes salariées, qui paie les soins et une partie du salaire après un accident."
+  - button "Assurance-chômage (AC) Assurance qui verse une partie de leur ancien salaire aux personnes salariées qui perdent leur emploi."
+  - button "Certificat de salaire Formulaire annuel qui atteste tout ce que votre employeur vous a versé, à utiliser pour votre déclaration d’impôt."
+  - button "Indemnités journalières maladie Assurance facultative qui remplace une partie du salaire quand la maladie vous empêche de travailler."
+  - button "Salaire brut et salaire net Le brut est le salaire avant les retenues ; le net est ce qui reste une fois les cotisations sociales déduites."
+  - heading "Logement" [level=3]
+  - 'button "Amortissement direct et indirect Remboursement d’une partie de l’hypothèque : directement à la banque, ou par une épargne mise en gage."'
+  - button "Décompte de charges Relevé qui compare les charges payées d’avance avec les frais réels de chauffage, d’eau chaude et d’autres services."
+  - button "Garantie de loyer Somme déposée au début de la location, sur un compte bancaire spécial à votre nom, comme garantie pour le propriétaire."
+  - 'button /Hypothèque de 1er et de 2e rang Les deux parts d’un crédit immobilier : la première va jusqu’à environ \d+ % de la valeur du bien, la seconde jusqu’à \d+ %\./'
+  - button "SARON Taux d’intérêt à très court terme en francs suisses, qui sert de référence pour certaines hypothèques à taux variable."
+  - button "Taux hypothécaire de référence Taux officiel, tiré du taux moyen des hypothèques en Suisse, qui sert à adapter les loyers."
+  - heading "Banque et paiements" [level=3]
+  - button "eBill Service qui envoie vos factures directement dans votre e-banking, où vous les contrôlez et autorisez le paiement."
+  - button "Extrait du registre des poursuites Document officiel qui indique si des poursuites pour dettes ont été engagées contre vous ces cinq dernières années."
+  - button "IBAN Numéro international d’un compte bancaire, à communiquer pour recevoir un paiement et à saisir pour en faire un."
+  - button "QR-facture Facture suisse munie d’un code QR qui contient toutes les données nécessaires au paiement."
+  - button /Relevé camt\.\d+ Extrait de compte électronique fourni par votre banque, dans un format que les applications savent lire\./
+  - paragraph: Explications générales, sans valeur de conseil. Les montants et les taux en vigueur sont sur la page officielle.
+- status
+- alert

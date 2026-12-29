@@ -6,6 +6,8 @@ import { buildUpdateFileRequest, type FileFormFields } from '@/features/files/pa
 import { FILE_PAGE_SIZE_DEFAULT, type FileDto, type ListFilesQuery } from '@/features/files/types';
 import { filesListKey, nextPageFromLoaded, type FilesState } from '@/features/files/stores/internal/files-state';
 import { decryptFileFields, encryptFileUpdate } from '@/features/files/vault-fields';
+import { FileContentLockedError, loadReadableFile } from '@/features/files/content';
+import { isCipher } from '@/features/vault/crypto';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { generatePublicId, isConflictError } from '@/features/vault/public-id';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
@@ -33,6 +35,14 @@ export type DeleteFileOptions = {
      * Par défaut, suppression partout.
      */
     alsoOnline?: boolean;
+};
+
+/** Destination d'un envoi. Dans les deux cas, le fichier part en clair et directement en ligne : d'autres que la personne l'ouvrent. */
+export type UploadFileOptions = {
+    /** Range le fichier dans le dossier du foyer. */
+    family?: boolean;
+    /** Le fichier sera joint à un élément du foyer ; il reste dans les fichiers personnels. */
+    household?: boolean;
 };
 
 /** Déchiffre nom et description (Coffre ouvert) d’une liste de fichiers. */
@@ -225,9 +235,13 @@ export function createFilesCrud(state: FilesState) {
     /**
      * Périmètre étendu ouvert : le client choisit le `publicId`, chiffre le fichier (PDF ou photo, type déclaré) (AAD `file:content:<publicId>`)
      * et son nom (`file:name_original:<publicId>`), puis envoie tout en un seul `POST` avec `encrypted=true`.
-     * Un 409 `CONFLICT` sur l’identifiant fait retirer un identifiant et rechiffrer. Sinon : upload en clair.
+     * Un 409 `CONFLICT` sur l’identifiant fait retirer un identifiant et rechiffrer. Sinon, ou pour le foyer : upload en clair.
      */
-    async function uploadWithVault(file: File, onProgress?: (percent: number) => void, family = false): Promise<FileDto> {
+    async function uploadWithVault(
+        file: File,
+        onProgress?: (percent: number) => void,
+        { family = false, household = false }: UploadFileOptions = {}
+    ): Promise<FileDto> {
         const progress = {
             onUploadProgress: (event: { loaded: number; total?: number }) => {
                 if (!onProgress || !event.total) return;
@@ -238,8 +252,8 @@ export function createFilesCrud(state: FilesState) {
         const kind = await uploadKindOf(file);
         for (let attempt = 0; ; attempt += 1) {
             const publicId = generatePublicId();
-            const sealed = await vault.encryptFile(file, publicId);
-            if (!sealed || family) {
+            const sealed = family || household ? null : await vault.encryptFile(file, publicId);
+            if (!sealed) {
                 return decryptFileFields(await filesApi.upload(file, progress, { family }));
             }
             try {
@@ -250,16 +264,16 @@ export function createFilesCrud(state: FilesState) {
         }
     }
 
-    async function uploadFile(file: File, onProgress?: (percent: number) => void, options: { family?: boolean } = {}) {
+    async function uploadFile(file: File, onProgress?: (percent: number) => void, options: UploadFileOptions = {}) {
         beginActing();
         clearError();
         let refreshUsage = false;
         try {
             const sync = desktopSync();
             const created =
-                !options.family && sync?.ready
+                !options.family && !options.household && sync?.ready
                     ? await sync.addFile(file)
-                    : await uploadWithVault(file, onProgress, options.family === true);
+                    : await uploadWithVault(file, onProgress, options);
             upsertItem(created);
             touchHydratedListCaches();
             refreshUsage = true;
@@ -292,7 +306,10 @@ export function createFilesCrud(state: FilesState) {
                 throw new AppError(payloadErrorMessage(built.code), 400, built.code);
             }
             if (!built.hasChanges) return current;
-            const updated = await decryptFileFields(await filesApi.update(publicId, await encryptFileUpdate(publicId, built.request)));
+            // un fichier du dossier du foyer, ou joint à un élément du foyer, se lit à plusieurs : nom et description en clair
+            const shared = current.isFamily || current.isHouseholdPiece;
+            const body = shared ? built.request : await encryptFileUpdate(publicId, built.request);
+            const updated = await decryptFileFields(await filesApi.update(publicId, body));
             upsertItem(updated);
             desktopSync()?.upsertRemote(updated);
             touchHydratedListCaches();
@@ -310,6 +327,37 @@ export function createFilesCrud(state: FilesState) {
         } finally {
             endActing();
         }
+    }
+
+    /**
+     * Ouvre un fichier du Coffre pour le foyer : nom, description et contenu sont déchiffrés ici, puis enregistrés en clair.
+     * Un contenu déjà en clair (fichier d'avant le Coffre) ne repart pas.
+     * @returns `false` si le Coffre ne peut pas l'ouvrir sur cet appareil ; rien n'est alors changé.
+     */
+    async function openForHousehold(publicId: string): Promise<boolean> {
+        const stored = await filesApi.get(publicId);
+        const readable = await decryptFileFields(stored);
+        if (isCipher(readable.nameOriginal)) return false;
+        const description = isCipher(readable.description) ? null : readable.description;
+        let updated: FileDto;
+        if (stored.encrypted) {
+            let content: Blob;
+            try {
+                content = await loadReadableFile(publicId, { keep: false });
+            } catch (e: unknown) {
+                if (e instanceof FileContentLockedError) return false;
+                throw e;
+            }
+            updated = await decryptFileFields(await filesApi.open(publicId, content, readable.nameOriginal, description));
+            await desktopSync()?.replaceLocalCopy(updated, content);
+        } else {
+            const body = { nameOriginal: readable.nameOriginal, ...(description ? { description } : {}) };
+            updated = await decryptFileFields(await filesApi.update(publicId, body));
+            desktopSync()?.upsertRemote(updated);
+        }
+        // la liste affichée suit ; un fichier hors de la page chargée n'y entre pas
+        if (state.findByPublicId(publicId)) upsertItem(updated);
+        return true;
     }
 
     async function deleteFile(publicId: string, options: DeleteFileOptions = {}) {
@@ -390,8 +438,10 @@ export function createFilesCrud(state: FilesState) {
         fetchFile,
         uploadFile,
         updateFile,
+        openForHousehold,
         deleteFile,
         setSyncExcluded,
+        invalidateAllLists,
         refetchActive
     };
 }

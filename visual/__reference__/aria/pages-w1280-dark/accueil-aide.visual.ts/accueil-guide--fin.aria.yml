@@ -1,0 +1,92 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - combobox "Rechercher ou lancer une action"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Bienvenue" [level=1]
+  - link "Plus tard":
+    - /url: /app
+  - paragraph: Cinq étapes pour commencer. Aucune n’est obligatoire, et vous pourrez y revenir.
+  - status: 4 étapes faites sur 5
+  - paragraph:
+    - text: Vous tenez déjà vos comptes dans Excel ou un autre outil ?
+    - link "Importer mes données →":
+      - /url: /app/finances/imports/donnees/nouveau
+  - list:
+    - listitem:
+      - heading "Langue et canton" [level=2]:
+        - button "Langue et canton"
+    - listitem:
+      - heading "Premier compte Fait" [level=2]:
+        - button "Premier compte Fait"
+    - listitem:
+      - heading "Catégories Fait" [level=2]:
+        - button "Catégories Fait"
+    - listitem:
+      - heading "Premières transactions Fait" [level=2]:
+        - button "Premières transactions Fait"
+    - listitem:
+      - heading "Premier budget Fait" [level=2]:
+        - button "Premier budget Fait"
+  - heading "C’est prêt" [level=2]
+  - paragraph: Les étapes qui restent vous attendent sur le tableau de bord, dans « Pour bien démarrer ».
+  - link "Aller au tableau de bord":
+    - /url: /app
+  - link "Aide et glossaire":
+    - /url: /app/aide
+- status
+- alert

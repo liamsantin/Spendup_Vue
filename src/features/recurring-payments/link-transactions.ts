@@ -1,6 +1,6 @@
 import type { Account } from '@/features/accounts/types';
 import type { RecurringKind } from '@/features/recurring-payments/types';
-import { involvedAccountPublicIds, sourceAccountPublicId } from '@/features/transactions/format';
+import { involvedAccountPublicIds, sourceAccountPublicId, targetAccountPublicId } from '@/features/transactions/format';
 import { canWriteTransaction } from '@/features/transactions/rights';
 import type { Transaction } from '@/features/transactions/types';
 
@@ -18,12 +18,14 @@ export function isTransactionLinkedToRecurrence(
 /**
  * Candidat pour `POST …/dues/{due}/link` :
  * TX manuelle ou importée, bon type, même compte que le template, pas déjà liée, éditable.
+ * Un virement permanent (`transferTargetId` : son compte crédité) se règle aussi avec le virement entre ses deux comptes.
  */
 export function isTransactionLinkableToRecurrence(
     transaction: Transaction,
     kind: RecurringKind,
     accountPublicId: string,
-    accounts: readonly Pick<Account, 'publicId' | 'myRole' | 'isActive'>[]
+    accounts: readonly Pick<Account, 'publicId' | 'myRole' | 'isActive'>[],
+    transferTargetId?: string | null
 ): boolean {
     const accountId = accountPublicId.trim();
     if (!accountId) return false;
@@ -31,6 +33,13 @@ export function isTransactionLinkableToRecurrence(
     if (!canWriteTransaction(transaction, accounts)) return false;
     if (isTransactionLinkedToRecurrence(transaction)) return false;
     if (transaction.source !== 'manuelle' && transaction.source !== 'import') return false;
+    if (kind === 'expense' && transaction.type === 'transfert') {
+        return (
+            !!transferTargetId &&
+            sourceAccountPublicId(transaction) === accountId &&
+            targetAccountPublicId(transaction) === transferTargetId
+        );
+    }
     if (kind === 'expense' && transaction.type !== 'depense') return false;
     if (kind === 'income' && transaction.type !== 'revenu') return false;
     const sourceId = sourceAccountPublicId(transaction);

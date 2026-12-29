@@ -9,6 +9,8 @@ import { computed, onUnmounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CheckIcon, ChevronDownIcon, PlusIcon, SearchIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
+import { inScope } from '@/features/family/scope';
+import { useFamilyStore } from '@/features/family/stores/family-store';
 import { sortTiers } from '@/features/tiers/format';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { TIER_NAME_MAX, TIER_SEARCH_MAX, type Tier } from '@/features/tiers/types';
@@ -32,6 +34,13 @@ const props = withDefaults(
         noneLabel?: string;
         fallbackLabel?: string;
         searchPlaceholder?: string;
+        /** Affiche le `label` sur la bordure, comme `AppSelect` : pour un champ sans intitulé au-dessus de lui. */
+        floatLabel?: boolean;
+        /**
+         * Annuaire proposé : `true` = tiers du foyer (compte, contrat… communs), `false` = tiers personnels, absent = les
+         * deux. L'API refuse de mélanger les deux dans une même écriture.
+         */
+        family?: boolean;
     }>(),
     {
         label: undefined,
@@ -43,7 +52,9 @@ const props = withDefaults(
         hideDetails: false,
         noneLabel: undefined,
         fallbackLabel: undefined,
-        searchPlaceholder: undefined
+        searchPlaceholder: undefined,
+        floatLabel: false,
+        family: undefined
     }
 );
 
@@ -53,13 +64,16 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 const store = useTiersStore();
+const familyStore = useFamilyStore();
 
 const detailsId = useId();
 const open = ref(false);
 const query = ref('');
 const searching = ref(false);
 const { scrollbar, onOpened } = usePickerScrollbar(open, searching);
-const results = ref<Tier[]>([]);
+const found = ref<Tier[]>([]);
+const inDirectory = (tier: Tier) => props.family === undefined || inScope(tier, props.family);
+const results = computed(() => sortTiers(found.value.filter(inDirectory)));
 const createOpen = ref(false);
 const createName = ref('');
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
@@ -79,7 +93,8 @@ const canCreateNamed = computed(() => {
     if (!needle || needle.length > TIER_NAME_MAX) return false;
     return !results.value.some((tier) => tier.name.trim().toLowerCase() === needle);
 });
-const showCreate = computed(() => !props.disabled);
+/** Un simple membre choisit parmi les tiers du foyer ; seuls ses responsables en ajoutent. */
+const showCreate = computed(() => !props.disabled && (!props.family || familyStore.permissions?.canManageResources === true));
 
 const messages = computed(() => {
     if (Array.isArray(props.errorMessages)) return props.errorMessages.filter(Boolean);
@@ -96,11 +111,11 @@ async function runSearch(term: string) {
     const requestId = ++searchSeq;
     searching.value = true;
     try {
-        const found = await store.searchForPicker(term);
+        const tiers = await store.searchForPicker(term);
         if (requestId !== searchSeq) return;
-        results.value = sortTiers(found);
+        found.value = tiers;
     } catch {
-        if (requestId === searchSeq) results.value = [];
+        if (requestId === searchSeq) found.value = [];
     } finally {
         if (requestId === searchSeq) searching.value = false;
     }
@@ -131,8 +146,16 @@ function openCreate() {
 }
 
 function onCreated(tier: Tier) {
-    emit('update:modelValue', tier.publicId);
+    if (inDirectory(tier)) emit('update:modelValue', tier.publicId);
 }
+
+watch(
+    () => props.family,
+    (family) => {
+        if (family) void familyStore.ensureFamily();
+    },
+    { immediate: true }
+);
 
 watch(open, (value) => {
     if (!value) return;
@@ -158,6 +181,8 @@ onUnmounted(() => {
 
 <template>
     <div class="tier-picker" :class="{ 'tier-picker--disabled': disabled, 'tier-picker--error': hasError }">
+        <!-- Le nom accessible du bouton porte déjà cet intitulé. -->
+        <span v-if="floatLabel && label" class="tier-picker__legend" aria-hidden="true">{{ label }}</span>
         <AppMenu
             v-model="open"
             :close-on-content-click="false"
@@ -252,14 +277,33 @@ onUnmounted(() => {
             {{ messages[0] || hint }}
         </div>
 
-        <TierFormModal v-model="createOpen" :default-name="createName" @saved="onCreated" />
+        <TierFormModal v-model="createOpen" :default-name="createName" :default-family="family === true" @saved="onCreated" />
     </div>
 </template>
 
 <style scoped>
 .tier-picker {
+    position: relative;
     width: 100%;
     min-width: 0;
+}
+
+.tier-picker__legend {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 12px;
+    max-width: calc(100% - 28px);
+    padding: 0 4px;
+    overflow: hidden;
+    background: var(--raise);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateY(-50%);
 }
 
 /* champ carré 42 px : bordure fine, focus noir sans halo */

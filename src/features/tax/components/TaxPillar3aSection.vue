@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type { TaxPillar3a } from '@/features/tax/types';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 defineProps<{
     data: TaxPillar3a;
@@ -21,7 +22,7 @@ function dateLabel(value: string): string {
 
 <template>
     <section class="tax-form" data-test="tax-pillar3a">
-        <h2 class="tax-form__legend">{{ t('taxPage.pillar3a.title', { year: data.year }) }}</h2>
+        <h2 class="tax-form__legend">{{ t('taxPage.pillar3a.title', { year: data.year }) }}<GlossaryTip term="pillar3a" /></h2>
         <p class="tax-muted">{{ t('taxPage.pillar3a.hint') }}</p>
         <p class="tax-fiche__title" data-test="tax-pillar3a-paid">{{ t('taxPage.pillar3a.paid', { amount: money(data.paid) }) }}</p>
 

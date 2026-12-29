@@ -35,10 +35,14 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…": z
+  - combobox "Rechercher ou lancer une action" [expanded]: z
   - button "Effacer":
     - img
-  - text: Saisissez au moins 2 caractères pour chercher des personnes.
+  - listbox "Résultats de la recherche":
+    - group "Actions":
+      - text: ""
+      - option "Nouvel événement" [selected]
+  - paragraph: "/Tapez au moins 2 caractères : un nom, un montant \\(\\d+\\.\\d+\\) ou une date \\(\\d+\\.\\d+\\.\\d+\\)\\./"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -178,5 +182,5 @@
     - listitem:
       - link /Vacances d’été \d+,\d+ % atteint/:
         - /url: /app/planning/objectifs/GOALVAC
-- status
+- status: 3 résultats
 - alert

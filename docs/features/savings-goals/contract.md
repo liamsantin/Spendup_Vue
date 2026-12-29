@@ -46,6 +46,7 @@ Liste non paginée. `totalCount` = `items.length`. Tri serveur : `active`, puis 
 - `name` obligatoire, trimé, max 150. Doublons de nom autorisés.
 - `targetAmount` strictement positif, 2 décimales. `openingAmount` optionnel, défaut 0, jamais négatif. Il **s’ajoute** aux contributions, il ne les remplace pas.
 - `targetDate` optionnel `yyyy-MM-dd` (une date passée est acceptée). `null` en PUT retire l’échéance.
+- Fin d’un partage du foyer (compte ou objectif rendu, dissolution) : l’objectif séparé de son compte garde son montant (`openingAmount` reprend les contributions) et ses TX sont déliées. Même règle dans la démo.
 - `accountPublicId` optionnel ; `null` en PUT détache **et retire toutes les TX liées**. Changer de compte détache celles qui ne touchent pas le nouveau compte. Compte actif dont l’utilisateur est propriétaire.
 - `currency` optionnel à la création (`null` / omis = settings). Figée ensuite (changer → 400).
 - Pas de `status` à la création : `atteint` si l’ouverture couvre déjà la cible, sinon `active`.

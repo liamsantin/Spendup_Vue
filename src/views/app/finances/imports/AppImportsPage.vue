@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
-import { FileImportIcon } from 'vue-tabler-icons';
+import { DatabaseImportIcon, FileImportIcon } from 'vue-tabler-icons';
 import AppBoard from '@/components/shared/board/AppBoard.vue';
 import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
 import AppChoiceList from '@/components/shared/dropdown-filter/AppChoiceList.vue';
@@ -22,6 +22,10 @@ import {
 import type { Import, ImportStatus } from '@/features/imports';
 import { asAppPath, demoActive } from '@/features/demo/session';
 
+// L'import de données a son propre poids : il n'est chargé que dans ses onglets.
+const DataImportsDirectory = defineAsyncComponent(() => import('@/features/data-imports/components/DataImportsDirectory.vue'));
+const DataTemplatesSection = defineAsyncComponent(() => import('@/features/data-imports/components/DataTemplatesSection.vue'));
+
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
@@ -30,7 +34,16 @@ const accountsStore = useAccountsStore();
 
 const uploadOpen = ref(false);
 
-const tab = computed<'history' | 'templates'>(() => (asAppPath(route.path).startsWith(IMPORTS_PATHS.templates) ? 'templates' : 'history'));
+const tab = computed<'history' | 'data' | 'templates'>(() => {
+    const path = asAppPath(route.path);
+    if (path.startsWith(IMPORTS_PATHS.templates)) return 'templates';
+    return path.startsWith(IMPORTS_PATHS.data) ? 'data' : 'history';
+});
+
+const subtitle = computed(() => {
+    if (tab.value === 'data') return t('dataImport.subtitle');
+    return demoActive.value ? t('importsPage.subtitleDemo') : t('importsPage.subtitle');
+});
 
 function queryString(name: string): string {
     const raw = route.query[name];
@@ -93,16 +106,14 @@ useCreateFromQuery(onCreate, () => !store.acting);
 </script>
 
 <template>
-    <AppPageShell
-        class="imports-page"
-        :title="t('importsPage.title')"
-        :subtitle="demoActive ? t('importsPage.subtitleDemo') : t('importsPage.subtitle')"
-        :body-scroll="false"
-    >
+    <AppPageShell class="imports-page" :title="t('importsPage.title')" :subtitle="subtitle" :body-scroll="false">
         <template #tabs>
             <nav class="su-tabs su-tabs--links" :aria-label="t('importsPage.tabs.label')">
                 <RouterLink :to="IMPORTS_PATHS.list" class="su-tab" :class="{ 'is-active': tab === 'history' }">
                     <span class="su-tab__label" :data-label="t('importsPage.tabs.history')">{{ t('importsPage.tabs.history') }}</span>
+                </RouterLink>
+                <RouterLink :to="IMPORTS_PATHS.data" class="su-tab" :class="{ 'is-active': tab === 'data' }">
+                    <span class="su-tab__label" :data-label="t('importsPage.tabs.data')">{{ t('importsPage.tabs.data') }}</span>
                 </RouterLink>
                 <RouterLink :to="IMPORTS_PATHS.templates" class="su-tab" :class="{ 'is-active': tab === 'templates' }">
                     <span class="su-tab__label" :data-label="t('importsPage.tabs.templates')">{{ t('importsPage.tabs.templates') }}</span>
@@ -140,7 +151,17 @@ useCreateFromQuery(onCreate, () => !store.acting);
                 </span>
             </template>
             <template #actions>
+                <RouterLink
+                    v-if="tab === 'data'"
+                    :to="IMPORTS_PATHS.newData"
+                    class="su-btn su-btn--ink app-board__primary"
+                    :aria-label="t('dataImport.title')"
+                >
+                    <DatabaseImportIcon :size="16" stroke-width="1.6" />
+                    <span class="app-board__label">{{ t('dataImport.title') }}</span>
+                </RouterLink>
                 <button
+                    v-else
                     type="button"
                     class="su-btn su-btn--ink app-board__primary"
                     :disabled="store.acting"
@@ -156,11 +177,15 @@ useCreateFromQuery(onCreate, () => !store.acting);
             <div
                 class="imports-page__body"
                 role="group"
-                :tabindex="tab === 'templates' ? 0 : undefined"
+                :tabindex="tab === 'history' ? undefined : 0"
                 :aria-label="t(`importsPage.tabs.${tab}`)"
             >
                 <ImportsDirectory v-if="tab === 'history'" :status="filterStatus || null" :account-public-id="filterAccount || null" />
-                <ImportTemplatesDirectory v-else />
+                <DataImportsDirectory v-else-if="tab === 'data'" />
+                <template v-else>
+                    <ImportTemplatesDirectory />
+                    <DataTemplatesSection />
+                </template>
             </div>
         </AppBoard>
 
@@ -182,7 +207,8 @@ useCreateFromQuery(onCreate, () => !store.acting);
     outline-offset: -2px;
 }
 
-.su-tabs--links .su-tab {
+.su-tabs--links .su-tab,
+.app-board__primary {
     text-decoration: none;
 }
 </style>

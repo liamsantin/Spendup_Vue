@@ -25,7 +25,8 @@ export const aliasesApi = {
     },
 
     /** Suppression définitive. */
-    remove(target: AliasTarget, ownerPublicId: string, aliasPublicId: string) {
-        return fetchWrapper.delete(aliasesPath(target, ownerPublicId, `/${encodeURIComponent(aliasPublicId)}`)) as Promise<void>;
+    remove(target: AliasTarget, ownerPublicId: string, aliasPublicId: string, undoId?: string) {
+        const path = aliasesPath(target, ownerPublicId, `/${encodeURIComponent(aliasPublicId)}`);
+        return fetchWrapper.delete(path, undefined, { undoId }) as Promise<void>;
     }
 };

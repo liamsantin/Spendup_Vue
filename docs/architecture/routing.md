@@ -54,6 +54,6 @@ Wrapper racine : `.front-wraper`.
 | Action                 | Fichiers                                                              |
 | ---------------------- | --------------------------------------------------------------------- |
 | Nouvelle page publique | `FrontPagesRoutes.ts` + nav/footer si besoin                          |
-| Nouvelle page `/app`   | `AppRoutes.ts` + `sidebarItem.ts` (+ horizontal/headerData si besoin) |
+| Nouvelle page `/app`   | `AppRoutes.ts` + `sidebarItem.ts` (la recherche du header la reprend) |
 
 Ne pas casser les URLs françaises existantes (`/fonctionnalites`, `/a-propos`, …).

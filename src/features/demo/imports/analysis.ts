@@ -11,9 +11,12 @@ import type { ImportIssue, ImportLine, ImportLineType } from '@/features/imports
 import type { PaymentMethod } from '@/features/payment-methods/types';
 import type { Tier } from '@/features/tiers/types';
 import type { DemoDb } from '@/features/demo/db';
+import { demoManagesFamily } from '@/features/demo/family';
 import { camtEntryOf } from '@/features/demo/imports/camt';
 import { LABEL_MAX_LENGTH, type ParsedImportLine } from '@/features/demo/imports/interpreter';
-import { duplicateKey, labelKey, normalizeText } from '@/features/demo/imports/text';
+import { categoriesInScope } from '@/features/categories/format';
+import { inScope } from '@/features/family/scope';
+import { duplicateKey, labelKey, normalizeText } from '@/features/imports/reading/text';
 import { movementOn, signedAmount } from '@/features/demo/reconciliation';
 
 /** Plage de `decimal(15,2)` côté API. */
@@ -225,10 +228,17 @@ export class DemoImportLookups {
     private readonly methodByLabel = new Map<string, string>();
     private readonly tierAliases: AliasMatcher;
     private readonly methodAliases: AliasMatcher;
+    /** Import sur un compte commun : catégories et tiers du foyer seulement. */
+    readonly family: boolean;
+    /** Un simple membre n'ajoute pas de tiers au foyer. */
+    readonly canAddTiers: boolean;
 
     constructor(db: DemoDb, accountPublicId: string, withHistory: boolean) {
+        this.family = db.accounts.find((item) => item.publicId === accountPublicId)?.isFamily === true;
+        this.canAddTiers = !this.family || demoManagesFamily();
+        const tiers = db.tiers.filter((tier) => inScope(tier, this.family));
         const categories: DemoCategory[] = [];
-        for (const root of db.categories) {
+        for (const root of categoriesInScope(db.categories, this.family)) {
             categories.push(root);
             for (const child of root.children ?? []) categories.push(child);
         }
@@ -239,7 +249,7 @@ export class DemoImportLookups {
             if (parent) this.addCategory(normalizeText(`${parent.name} ${category.name}`), category);
         }
 
-        for (const tier of db.tiers) {
+        for (const tier of tiers) {
             this.tiersById.set(tier.publicId, tier);
             const key = normalizeText(tier.name);
             if (key && !this.tiersByName.has(key)) this.tiersByName.set(key, tier);
@@ -263,7 +273,7 @@ export class DemoImportLookups {
         }
 
         let order = 0;
-        const tierEntries = db.tiers.flatMap((tier) =>
+        const tierEntries = tiers.flatMap((tier) =>
             (db.aliases[tier.publicId] ?? []).map((alias) => ({ targetId: tier.publicId, alias, order: order++ }))
         );
         const methodEntries = methods.flatMap((method) =>
@@ -562,7 +572,7 @@ function applyCategoryAndTier(line: DemoImportLine, parsed: ParsedImportLine, lo
     } else if (parsed.tierName != null) {
         const tier = lookups.matchTier(parsed.tierName);
         if (tier) line.tierPublicId = tier.publicId;
-        else line.unmatchedTierName = truncate(parsed.tierName);
+        else if (lookups.canAddTiers) line.unmatchedTierName = truncate(parsed.tierName);
     } else {
         const tier = lookups.matchTierInLabel(parsed.originalLabel, parsed.label) ?? lookups.suggestTier(learningLabel);
         if (tier) line.tierPublicId = tier.publicId;

@@ -6,6 +6,7 @@ import { BellRingingIcon, ChecksIcon } from 'vue-tabler-icons';
 import { UserPhotoAvatar } from '@/features/friends';
 import { resolveNotificationLink, useNotificationsStore } from '@/features/notifications';
 import type { AppNotification } from '@/features/notifications';
+import SnoozeMenu from '@/features/notifications/components/SnoozeMenu.vue';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { useHeaderMenuOverlay } from './useHeaderMenuOverlay';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
@@ -19,7 +20,7 @@ const notifications = useNotificationsStore();
 const { scrim, opacity } = useHeaderMenuOverlay();
 const menuOpen = ref(false);
 
-const unreadLabel = computed(() => t('header.notifications.newCount', { count: notifications.unreadCount }));
+const unreadLabel = computed(() => t('header.notifications.newCount', { count: notifications.unreadCount }, notifications.unreadCount));
 /** Le nom reprend le nombre affiché sur la pastille (WCAG 2.5.3). */
 const bellLabel = computed(() =>
     notifications.hasUnread ? `${t('header.notifications.title')}, ${unreadLabel.value}` : t('header.notifications.title')
@@ -133,24 +134,25 @@ async function onItemClick(item: AppNotification) {
             </div>
             <perfect-scrollbar v-else style="height: 280px" :options="PERFECT_SCROLLBAR_OPTIONS">
                 <div class="px-2 py-1">
-                    <button
+                    <div
                         v-for="item in notifications.items"
                         :key="item.id"
-                        type="button"
-                        class="su-person"
-                        :class="{ 'is-focused': !item.isRead }"
-                        @click="onItemClick(item)"
+                        class="notification-dd__row"
+                        :class="{ 'is-unread': !item.isRead }"
                     >
-                        <UserPhotoAvatar :photo-url="item.photoUrl" :fallback-label="item.title" :size="44" />
-                        <div class="su-person__meta">
-                            <div class="notification-dd__when">
-                                <p class="notification-dd__time">{{ formatCreatedAt(item.createdAt) }}</p>
-                                <p class="notification-dd__ago">{{ formatRelativeAgo(item.createdAt) }}</p>
+                        <button type="button" class="su-person" @click="onItemClick(item)">
+                            <UserPhotoAvatar :photo-url="item.photoUrl" :fallback-label="item.title" :size="44" />
+                            <div class="su-person__meta">
+                                <div class="notification-dd__when">
+                                    <p class="notification-dd__time">{{ formatCreatedAt(item.createdAt) }}</p>
+                                    <p class="notification-dd__ago">{{ formatRelativeAgo(item.createdAt) }}</p>
+                                </div>
+                                <p class="su-person__name">{{ item.title }}</p>
+                                <p v-if="item.subtitle || item.message" class="su-person__sub">{{ item.subtitle || item.message }}</p>
                             </div>
-                            <p class="su-person__name">{{ item.title }}</p>
-                            <p v-if="item.subtitle || item.message" class="su-person__sub">{{ item.subtitle || item.message }}</p>
-                        </div>
-                    </button>
+                        </button>
+                        <SnoozeMenu v-if="item.canSnooze" :item="item" />
+                    </div>
                 </div>
             </perfect-scrollbar>
 
@@ -171,6 +173,23 @@ async function onItemClick(item: AppNotification) {
     box-shadow: none;
     font-weight: 700;
     font-family: var(--font-ui);
+}
+
+/* ligne cliquable, puis « Reporter » à droite */
+.notification-dd__row {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--line);
+}
+
+.notification-dd__row.is-unread {
+    background: var(--blue-soft);
+}
+
+.notification-dd__row .su-person {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-top: 0;
 }
 
 .notification-dd__when {

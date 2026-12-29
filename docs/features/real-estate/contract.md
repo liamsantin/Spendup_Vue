@@ -44,6 +44,8 @@ Listes : `{ items, totalCount }` ou tableau nu (normalisé par `normalizeListRes
 ## Règles (validation client dans `payload.ts`, le reste délégué à l’API)
 
 - Noms ≤ 150, description ≤ 500, notes ≤ 2000. Montants ≥ 0 (`parseAccountAmount`). Dates `yyyy-MM-dd`, fin ≥ début.
+- Droits : `canManage` faux sur l’actif = fiche en lecture seule, sans Modifier, ajout ni menu sur les lots, charges, travaux, documents et baux.
+- Bien du foyer : les tiers (locataire, prestataire) et le revenu récurrent d’un bail se choisissent parmi ceux du foyer ; bien personnel : parmi les siens. Les revenus sont relus à chaque ouverture du bail.
 - Travaux : date obligatoire, **non future** (fuseau des settings), échéance ≥ date.
 - Lot facultatif partout (`''` = bien entier) ; un lot inconnu est refusé quand la liste des lots est chargée. Bail : lot **louable** (le lot déjà lié reste accepté en édition).
 - Bail : locataire obligatoire (tier via `TierPicker`, rôle `locataire` ajouté par le serveur), début obligatoire. En édition le statut **stocké** est pré-rempli et renvoyé ; `''` → `null` (le serveur décide) ; `aVenir` jamais envoyé. `terminee` sans fin → fin = aujourd’hui (serveur). Chevauchement de même portée → 400 affiché tel quel.

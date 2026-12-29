@@ -37,6 +37,8 @@
 | Route                                          | Feature                                        |
 | ---------------------------------------------- | ---------------------------------------------- |
 | `/app`                                         | dashboard                                      |
+| `/app/bienvenue`                               | onboarding (`?etape=`)                         |
+| `/app/aide`                                    | glossary (accueil, raccourcis, `?terme=`)      |
 | `/app/parametres/compte`                       | user-settings (profil)                         |
 | `/app/parametres/preferences`                  | user-settings (région, thème, dashboard)       |
 | `/app/parametres/notifications`                | user-settings (alertes)                        |
@@ -51,6 +53,8 @@
 | `/app/finances/moyens-de-paiement`             | payment-methods                                |
 | `/app/finances/imports`                        | imports (historique)                           |
 | `/app/finances/imports/modeles`                | imports (modèles)                              |
+| `/app/finances/imports/donnees`                | data-imports (historique, fichiers à remplir)  |
+| `/app/finances/imports/donnees/nouveau`        | data-imports (assistant)                       |
 | `/app/finances/imports/:publicId`              | imports (mapping / revue / résultat)           |
 | `/app/gestion/files`                           | files (PDF)                                    |
 | `/app/gestion/files/:publicId?`                | files (aperçu)                                 |

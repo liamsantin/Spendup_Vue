@@ -40,7 +40,7 @@ export const liabilitiesApi = {
         return fetchWrapper.post(`/api/liabilities/${encodeURIComponent(publicId)}/remaining-amount`, body) as Promise<Liability>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/liabilities/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/liabilities/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

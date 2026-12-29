@@ -66,11 +66,22 @@ export type AppNotification = {
     link: string | null;
     photoUrl: string | null;
     createdAt: string;
+    /** Retour prévu d’une notification reportée ; `null` dans la boîte. */
+    snoozedUntil?: string | null;
+    /** Dernier report, gardé après le retour. */
+    snoozedAt?: string | null;
+    /** Faux pour la sécurité du compte et l’accès au dossier pour les proches. */
+    canSnooze?: boolean;
 };
+
+/** `POST /api/notifications/{id}/snooze` : retour à l’heure des rappels du jour choisi. */
+export const SNOOZE_DELAYS = ['tomorrow', 'threeDays', 'nextWeek'] as const;
+export type SnoozeDelay = (typeof SNOOZE_DELAYS)[number];
 
 export type NotificationsListResult = {
     items: AppNotification[];
     unreadCount: number;
+    snoozedCount: number;
     page: number;
     pageSize: number;
     totalCount: number;
@@ -297,4 +308,6 @@ export type NotificationsListQuery = {
     page?: number;
     pageSize?: number;
     unreadOnly?: boolean;
+    /** Seulement les reportées, retour le plus proche d’abord. */
+    snoozed?: boolean;
 };

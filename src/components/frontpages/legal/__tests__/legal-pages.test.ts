@@ -120,6 +120,26 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain('(jamais si vous utilisez le Coffre)');
     });
 
+    it('dit que ce qui est commun au foyer n’est pas chiffré par le Coffre (bug n° 228)', () => {
+        const [protection, terms] = [pages.dataProtection, pages.terms].map((page) => page.replace(/\s+/g, ' '));
+        expect(protection).toContain('se lisent à plusieurs : leurs champs ne sont pas chiffrés par le Coffre.');
+        expect(protection).toContain('le chiffrement de nos serveurs, dont nous détenons les clés');
+        // les pièces jointes aussi (bug n° 229), et le retour en arrière n'existe pas
+        expect(protection).toContain('nom et contenu, des fichiers joints à un élément du foyer');
+        // celles d'une déclaration commune se lisent à deux, même après un départ (bug n° 231)
+        expect(protection).toContain('des pièces d’une déclaration d’impôts commune');
+        expect(protection).toContain('et encore s’il la refuse ou si l’un de vous quitte le foyer.');
+        expect(protection).toContain('Un fichier ainsi déchiffré le reste, même si vous le détachez ensuite.');
+        expect(terms).toContain('mettez en commun avec votre foyer est enregistré sans le chiffrement du Coffre');
+        expect(terms).not.toContain('chiffrées par le Coffre ne sont jamais partagées.');
+    });
+
+    it('annonce la reprise de données : fichier lu sur l’appareil, de quoi l’annuler gardé 90 jours (lot 2)', () => {
+        const text = pages.dataProtection.replace(/\s+/g, ' ');
+        expect(text).toContain('est lu sur votre appareil : seules les lignes que vous validez sont envoyées.');
+        expect(text).toContain('De quoi annuler une reprise de données');
+    });
+
     it('chiffre les durées de conservation des journaux', () => {
         expect(pages.dataProtection).not.toContain('pour une durée limitée');
         for (const duration of ['90 jours', '13 mois', '12 mois', '24 mois', '24 heures']) {

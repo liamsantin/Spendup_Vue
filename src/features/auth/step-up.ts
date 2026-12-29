@@ -40,18 +40,23 @@ export function isStepUpRequired(error: unknown): boolean {
 /**
  * Exécute l’action ; si l’API renvoie `STEP_UP_REQUIRED`, ouvre le dialogue
  * puis relance une fois avec la preuve.
+ * @param knownOtp Code 2FA déjà saisi pour l’action elle-même : il sert aussi de preuve, le dialogue ne le redemande pas.
  */
-export async function withStepUpRetry<T>(execute: (stepUp?: StepUpProof) => Promise<T>): Promise<T> {
+export async function withStepUpRetry<T>(execute: (stepUp?: StepUpProof) => Promise<T>, knownOtp?: string): Promise<T> {
     try {
         return await execute(undefined);
     } catch (error) {
         const challenge = getStepUpChallenge(error);
         if (!challenge) throw error;
 
-        const proof = await useStepUpStore().prompt(challenge);
+        const otp = challenge.requiresOtp && knownOtp ? knownOtp : null;
+        const onlyOtp = !challenge.requiresPassword && !challenge.requiresGoogleIdToken && !challenge.requiresInfomaniak;
+        if (otp && onlyOtp) return await execute({ otp });
+
+        const proof = await useStepUpStore().prompt(otp ? { ...challenge, requiresOtp: false } : challenge);
         if (!proof) {
             throw new ApiError('Action annulée.', 0, 'STEP_UP_CANCELLED');
         }
-        return await execute(proof);
+        return await execute(otp ? { ...proof, otp } : proof);
     }
 }

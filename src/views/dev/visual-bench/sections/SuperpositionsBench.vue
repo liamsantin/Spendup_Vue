@@ -47,7 +47,7 @@ import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppModalPanelScroll from '@/components/shared/modal/AppModalPanelScroll.vue';
 import AppModalTabs from '@/components/shared/modal/AppModalTabs.vue';
-import TaxHelpTip from '@/features/tax/components/TaxHelpTip.vue';
+import AppHelpTip from '@/components/shared/tooltip/AppHelpTip.vue';
 import TierCreateMenu from '@/features/tiers/components/TierCreateMenu.vue';
 import { SETTINGS_PATHS } from '@/features/user-settings/settings-paths';
 import { useHeaderMenuOverlay } from '@/layouts/full/vertical-header/useHeaderMenuOverlay';
@@ -908,11 +908,11 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
         </div>
     </BenchCase>
 
-    <!-- aide d'une case (TaxHelpTip) : activator="parent", top, open-delay 100, interactive, content-class -->
+    <!-- aide d'une case (AppHelpTip) : activator="parent", top, open-delay 100, interactive -->
     <BenchCase id="infobulle--aide" :width="272">
         <p class="tax-form__label">
             Salaire net
-            <TaxHelpTip text="Montant net du certificat de salaire (chiffre 11), après déduction des cotisations sociales." />
+            <AppHelpTip text="Montant net du certificat de salaire (chiffre 11), après déduction des cotisations sociales." />
         </p>
     </BenchCase>
 
@@ -1203,7 +1203,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
             <div class="bench-line">
                 <span class="bench-line__label">
                     Photo actuelle
-                    <TaxHelpTip text="Visible par vos amis et les membres de votre foyer." />
+                    <AppHelpTip text="Visible par vos amis et les membres de votre foyer." />
                 </span>
                 <AppMenu location="bottom end" :offset="4" @update:model-value="stackToggled(STACK_LOOSE, 'menu', $event)">
                     <template #activator="{ props: menuProps }">

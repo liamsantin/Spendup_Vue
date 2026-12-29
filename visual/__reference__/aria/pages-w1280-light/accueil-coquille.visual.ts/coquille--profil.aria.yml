@@ -35,7 +35,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -204,6 +204,11 @@
   - img
   - paragraph: Sécurité
   - paragraph: Mot de passe et connexion
+- link "Aide Accueil guidé et glossaire":
+  - /url: /app/aide
+  - img
+  - paragraph: Aide
+  - paragraph: Accueil guidé et glossaire
 - button "Revenir à l'accueil":
   - img
   - text: ""

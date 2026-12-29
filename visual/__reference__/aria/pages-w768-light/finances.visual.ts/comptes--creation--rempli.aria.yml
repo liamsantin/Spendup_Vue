@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -107,7 +107,7 @@
   - separator
   - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
-  - paragraph: "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer."
+  - paragraph: "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer. IBAN et numéro lisibles par le foyer, sans la protection du Coffre."
   - text: Compte principal
   - switch "Compte principal"
   - text: Nom
@@ -120,6 +120,7 @@
   - text: Solde initial
   - spinbutton "Solde initial" [required]: /\d+\.\d+/
   - text: CHF IBAN
+  - 'button "IBAN : Numéro international d’un compte bancaire, à communiquer pour recevoir un paiement et à saisir pour en faire un."'
   - textbox "IBAN": /CH30 \d+ \d+ \d+ \d+ 9/
   - text: N° de compte
   - textbox "N° de compte"

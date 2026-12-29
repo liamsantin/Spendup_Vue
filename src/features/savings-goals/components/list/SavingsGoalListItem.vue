@@ -9,6 +9,7 @@ import { DotsIcon, PencilIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import { formatCalendarDate, formatPercentReached, formatSavingsGoalAmount, savingsGoalBarWidth } from '@/features/savings-goals/format';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
+import { useFamilyManagement } from '@/features/family/sharing';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
@@ -26,6 +27,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n();
 const accountsStore = useAccountsStore();
+const { canManage } = useFamilyManagement();
 
 const accountLabel = computed(() => {
     if (!props.savingsGoal.accountPublicId) return t('savingsGoalsPage.list.noAccount');
@@ -89,7 +91,13 @@ function onActivate(event: MouseEvent) {
                         </button>
                     </template>
                     <AppSheet class="su-menu goal-actions-menu">
-                        <button type="button" class="su-menu-item" :disabled="acting" @click="emit('edit', savingsGoal)">
+                        <button
+                            v-if="canManage(savingsGoal)"
+                            type="button"
+                            class="su-menu-item"
+                            :disabled="acting"
+                            @click="emit('edit', savingsGoal)"
+                        >
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('savingsGoalsPage.actions.edit') }}</span>
                         </button>
@@ -104,6 +112,7 @@ function onActivate(event: MouseEvent) {
                             <span class="su-menu-item__title">{{ t('exchanges.send.sendTo') }}</span>
                         </button>
                         <button
+                            v-if="canManage(savingsGoal)"
                             type="button"
                             class="su-menu-item goal-actions-menu__delete"
                             :disabled="acting"

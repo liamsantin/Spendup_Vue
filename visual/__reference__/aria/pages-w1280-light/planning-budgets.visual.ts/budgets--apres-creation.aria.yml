@@ -51,7 +51,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -103,7 +103,7 @@
   - button "Plus d’actions":
     - img
   - img "0 %"
-  - text: /Reste \d+\.\d+ CHF Toutes les dépenses · Mensuel · \d+ déc\. \d+ → \d+ déc\. \d+/
+  - text: /Reste \d+\.\d+ CHF Toutes les dépenses · Mensuel · \d+ déc\. \d+ → \d+ janv\. \d+/
   - paragraph:
     - button "Courses"
   - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/

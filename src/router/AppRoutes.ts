@@ -25,6 +25,16 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/dashboard/AppDashboardView.vue')
         },
         {
+            name: 'AppWelcome',
+            path: 'bienvenue',
+            component: () => import('@/views/app/bienvenue/AppWelcomePage.vue')
+        },
+        {
+            name: 'AppHelp',
+            path: 'aide',
+            component: () => import('@/views/app/aide/AppHelpPage.vue')
+        },
+        {
             name: 'AppCalendar',
             path: 'calendrier',
             component: () => import('@/views/app/calendar/AppCalendarPage.vue')
@@ -104,6 +114,16 @@ const AppRoutes: RouteRecordRaw = {
             name: 'AppImportTemplates',
             path: 'finances/imports/modeles',
             component: () => import('@/views/app/finances/imports/AppImportsPage.vue')
+        },
+        {
+            name: 'AppDataImports',
+            path: 'finances/imports/donnees',
+            component: () => import('@/views/app/finances/imports/AppImportsPage.vue')
+        },
+        {
+            name: 'AppDataImport',
+            path: 'finances/imports/donnees/nouveau',
+            component: () => import('@/views/app/finances/imports/AppDataImportPage.vue')
         },
         {
             name: 'AppImportDetail',
@@ -264,6 +284,11 @@ const AppRoutes: RouteRecordRaw = {
             name: 'AppTax',
             path: 'planning/impots/:publicId?',
             component: () => import('@/views/app/analyses/AppTaxPage.vue')
+        },
+        {
+            // ancienne adresse des liens des notifications déjà envoyées
+            path: 'analyses/impots/:publicId?',
+            redirect: (to) => ({ path: to.path.replace('/analyses/impots', '/planning/impots'), query: to.query })
         },
         {
             path: 'parametres',

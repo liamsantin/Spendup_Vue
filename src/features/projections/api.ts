@@ -42,8 +42,8 @@ export const projectionsApi = {
         return fetchWrapper.post(`${BASE}/${id(publicId)}/start-balance/capture`, { accountPublicIds }) as Promise<ProjectionDetail>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`${BASE}/${id(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`${BASE}/${id(publicId)}`, undefined, { undoId }) as Promise<void>;
     },
 
     /** Comptes proposés pour le solde de départ (personnels, actifs, de la devise), avec leur solde du jour. */
@@ -73,7 +73,7 @@ export const projectionsApi = {
         return fetchWrapper.put(`${BASE}/${id(publicId)}/lines/${id(linePublicId)}`, body) as Promise<ProjectionDetail>;
     },
 
-    removeLine(publicId: string, linePublicId: string) {
-        return fetchWrapper.delete(`${BASE}/${id(publicId)}/lines/${id(linePublicId)}`) as Promise<void>;
+    removeLine(publicId: string, linePublicId: string, undoId?: string) {
+        return fetchWrapper.delete(`${BASE}/${id(publicId)}/lines/${id(linePublicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

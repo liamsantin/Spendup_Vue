@@ -4,7 +4,10 @@ export const IMPORTS_BASE = '/app/finances/imports';
 
 export const IMPORTS_PATHS = {
     list: IMPORTS_BASE,
-    templates: `${IMPORTS_BASE}/modeles`
+    templates: `${IMPORTS_BASE}/modeles`,
+    /** Import de données : comptes, tiers, catégories… (voir `features/data-imports`). */
+    data: `${IMPORTS_BASE}/donnees`,
+    newData: `${IMPORTS_BASE}/donnees/nouveau`
 } as const;
 
 export function importDetailPath(publicId: string): string {
@@ -33,6 +36,6 @@ export function importPublicIdFromPath(path: string): string | null {
     if (!trimmed.startsWith(`${IMPORTS_BASE}/`)) return null;
     const rest = trimmed.slice(`${IMPORTS_BASE}/`.length).split(/[/?#]/)[0] ?? '';
     const decoded = decodeURIComponent(rest).trim();
-    if (!decoded || decoded === 'modeles') return null;
+    if (!decoded || decoded === 'modeles' || decoded === 'donnees') return null;
     return decoded;
 }

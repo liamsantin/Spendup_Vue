@@ -1,7 +1,7 @@
 /**
  * Répétition d'un événement : choix du formulaire ↔ RRULE (RFC 5545, sans préfixe `RRULE:`).
  * Les règles produites ne fixent ni BYDAY ni BYMONTHDAY : la série suit le jour de son début, et un décalage
- * de la série entière la garde cohérente. Une règle que le formulaire ne sait pas représenter reste `custom`
+ * de la série entière la garde cohérente (`fixesAnotherDay` repère une règle lue qui porte l'ancien jour). Une règle que le formulaire ne sait pas représenter reste `custom`
  * et n'est jamais réécrite.
  */
 import { parseYmd } from '@/features/calendar/dates';
@@ -148,6 +148,11 @@ export function buildRepeat(fields: RepeatFields, startYmd: string, isFullDay: b
         rule += `;UNTIL=${ymdToUntil(fields.repeatUntil, isFullDay)}`;
     }
     return { ok: true, rule };
+}
+
+/** Règle hebdomadaire ou mensuelle dont le BYDAY ou le BYMONTHDAY n'est pas le jour du nouveau début `startYmd`. */
+export function fixesAnotherDay(rule: string | null | undefined, repeat: RepeatPreset, startYmd: string): boolean {
+    return (repeat === 'weekly' || repeat === 'monthly') && !!rule && parseRepeat(rule, startYmd).repeat === 'custom';
 }
 
 /** Les champs de répétition diffèrent-ils (ce que l'utilisateur a choisi, pas le texte de la règle) ? */

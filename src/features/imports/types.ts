@@ -334,6 +334,8 @@ export type CreateImportPayload = {
     importTemplatePublicId?: string | null;
     /** Moyen par défaut, du compte cible. */
     paymentMethodPublicId?: string | null;
+    /** Import de données dont ces transactions font partie : l'annuler les retire aussi. */
+    dataImportPublicId?: string | null;
 };
 
 export type SaveImportAsTemplatePayload = {

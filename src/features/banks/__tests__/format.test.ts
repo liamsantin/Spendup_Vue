@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     bankChoiceRegistryId,
     dedupeRegistryBanks,
+    iidOfIban,
     isResolvableIban,
     isValidBic,
     isValidIid,
@@ -55,6 +56,12 @@ describe('banks format', () => {
         expect(isResolvableIban('CH93 0076 2011 6238 5295 7')).toBe(true);
         expect(isResolvableIban('LI21 0881 0000 2324 013A A')).toBe(true);
         expect(isResolvableIban('CH93 0076 2011')).toBe(false);
+        expect(['CH93 0076 2011 6238 5295 7', 'CH93 0076 2011', 'DE89 3704 0044 0532 0130 00', null].map(iidOfIban)).toEqual([
+            '00762',
+            null,
+            null,
+            null
+        ]);
         expect(isResolvableIban('DE89 3704 0044 0532 0130 00')).toBe(false);
     });
 

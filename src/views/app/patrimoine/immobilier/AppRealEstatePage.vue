@@ -166,7 +166,13 @@ onUnmounted(() => {
                 <ArrowLeftIcon :size="16" stroke-width="1.6" />
                 {{ t('realEstatePage.actions.back') }}
             </button>
-            <button v-if="!notFound && detailAsset" type="button" class="su-btn su-btn--ink" :disabled="assetsStore.acting" @click="onEdit">
+            <button
+                v-if="!notFound && detailAsset && detailAsset.canManage !== false"
+                type="button"
+                class="su-btn su-btn--ink"
+                :disabled="assetsStore.acting"
+                @click="onEdit"
+            >
                 <PencilIcon :size="16" stroke-width="1.6" />
                 {{ t('realEstatePage.actions.edit') }}
             </button>

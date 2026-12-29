@@ -91,7 +91,7 @@ describe('useTagsStore', () => {
         await store.deleteTag('t-1');
         expect(store.items).toHaveLength(0);
         expect(deleted).toEqual(['t-1']);
-        expect(api.remove).toHaveBeenCalledWith('t-1');
+        expect(api.remove).toHaveBeenCalledWith('t-1', expect.any(String));
     });
 
     it('normalise un 404 en message neutre et retire le tag', async () => {

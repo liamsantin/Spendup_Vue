@@ -97,7 +97,9 @@ function periodEnd(input: ScheduleInput, k: number): string {
         const shifted = addMonths(input.endDate, months * k);
         return isMonthEnd(input.endDate) ? lastDayOfMonth(shifted) : shifted;
     }
-    return addDays(addMonths(input.startDate, months * (k + 1)), -1);
+    // Veille du jour anniversaire ; un début le 29, 30 ou 31 ramené au dernier jour d'un mois plus court est déjà cette veille.
+    const anniversary = addMonths(input.startDate, months * (k + 1));
+    return parse(anniversary).d < parse(input.startDate).d ? anniversary : addDays(anniversary, -1);
 }
 
 function indexOf(input: ScheduleInput, end: string): number {
@@ -155,10 +157,13 @@ export function computeTiming(input: ScheduleInput, today: string): ContractTimi
         return { status, termEnd, nextPossibleEnd: candidate, cancellationDeadline: subtractNotice(candidate, notice, input.noticeUnit) };
     }
 
+    // Contrat pas encore commencé : le préavis court au plus tôt depuis son début, jamais une fin avant lui.
+    const from = input.startDate > today ? input.startDate : today;
+
     if (term === 'endOfMonth' || term === 'endOfQuarter') {
         const quarter = term === 'endOfQuarter';
-        let edge = boundary(today, quarter);
-        for (let k = 0; subtractNotice(edge, notice, input.noticeUnit) < today && k < MAX_STEPS; k += 1) {
+        let edge = boundary(from, quarter);
+        for (let k = 0; subtractNotice(edge, notice, input.noticeUnit) < from && k < MAX_STEPS; k += 1) {
             edge = boundary(addDays(edge, 1), quarter);
         }
         if (fixedEnd !== null && edge >= fixedEnd) return { status, termEnd, nextPossibleEnd: fixedEnd, cancellationDeadline: null };
@@ -170,7 +175,7 @@ export function computeTiming(input: ScheduleInput, today: string): ContractTimi
         };
     }
 
-    let earliest = input.noticeUnit === 'days' ? addDays(today, notice) : addMonths(today, notice);
+    let earliest = input.noticeUnit === 'days' ? addDays(from, notice) : addMonths(from, notice);
     if (fixedEnd !== null && earliest >= fixedEnd) earliest = fixedEnd;
     return { status, termEnd, nextPossibleEnd: earliest, cancellationDeadline: null };
 }

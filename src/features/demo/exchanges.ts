@@ -577,11 +577,15 @@ function send(body: unknown, deps: DemoExchangeDeps): ExchangeEntry {
     if (raw.kind === 'budgetTemplate')
         return pushSent(to.publicId, note, { kind: 'budgetTemplate', budgetLines: budgetSnapshot(raw.budgetPublicIds) });
     const file = findDemoFile(String(raw.filePublicId ?? ''));
+    // nom chiffré par le Coffre : le nom lisible vient de la demande
+    const clear = typeof raw.fileName === 'string' ? raw.fileName.trim() : '';
+    const name = isCipher(file.nameOriginal) ? clear : file.nameOriginal;
     if (!isSendableFile(file)) throw new AppError('Ce fichier ne peut pas être envoyé.', 400);
+    if (!name || isCipher(name)) throw new AppError("Le nom de ce fichier est chiffré. Ouvrez votre Coffre pour l'envoyer.", 400);
     return pushSent(to.publicId, note, {
         kind: 'file',
         file: {
-            name: file.nameOriginal,
+            name,
             extension: file.extension,
             mimeType: file.mimeType,
             sizeBytes: file.sizeBytes,

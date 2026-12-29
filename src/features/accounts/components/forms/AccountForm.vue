@@ -18,6 +18,7 @@ import type { BankChoice } from '@/features/banks/types';
 import { safeAccountColor } from '@/features/accounts/format';
 import { ACCOUNT_COLOR_PRESETS, type AccountType, type Currency } from '@/features/accounts/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 export type AccountFormFields = {
     name: string;
@@ -193,7 +194,10 @@ function selectSwatch(value: string) {
         </div>
 
         <div class="account-form__row">
-            <label class="account-form__label" for="account-form-iban">{{ t('comptesPage.form.fields.iban') }}</label>
+            <div class="su-label-tip">
+                <label class="account-form__label" for="account-form-iban">{{ t('comptesPage.form.fields.iban') }}</label>
+                <GlossaryTip term="iban" />
+            </div>
             <div class="account-form__field">
                 <AppTextField
                     id="account-form-iban"

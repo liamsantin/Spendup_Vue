@@ -275,26 +275,6 @@
     gap: 8px;
 }
 
-.tax-help {
-    display: inline-flex;
-    vertical-align: middle;
-    margin-left: 4px;
-}
-
-.tax-help__btn {
-    display: inline-flex;
-    padding: 2px;
-    border: 0;
-    background: none;
-    color: var(--gray);
-    cursor: help;
-
-    &:hover,
-    &:focus-visible {
-        color: var(--ink);
-    }
-}
-
 .tax-copy {
     align-self: flex-start;
     justify-self: start;
@@ -327,6 +307,21 @@
 .tax-fiche__title {
     margin: 0;
     font-weight: 700;
+}
+
+.tax-fiche__open {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
 }
 
 .tax-piece {

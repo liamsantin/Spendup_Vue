@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -62,6 +62,9 @@
   - text: Quand le libellé contient ce texte, la règle pose ce que vous choisissez. Elle s’applique aux prochains imports.
   - button "Fermer"
   - separator
+  - switch "Commun au foyer « Famille Démo »"
+  - text: Commun au foyer « Famille Démo »
+  - paragraph: La règle ne s'applique qu'aux comptes du foyer.
   - paragraph: Quand
   - text: Le libellé contient *
   - textbox "Le libellé contient *"

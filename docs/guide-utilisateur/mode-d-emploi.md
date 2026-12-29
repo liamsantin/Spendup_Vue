@@ -1,6 +1,6 @@
 # Mode d'emploi
 
-**Version du guide :** 24 décembre 2026
+**Version du guide :** 26 décembre 2026
 **À qui s'adresse ce guide :** à toute personne qui utilise l'application, sur le web, sur mobile ou dans l'application de bureau. Il n'y a rien de technique à connaître.
 
 Les mots en **gras** sont ceux que vous voyez à l'écran : noms de menus, de boutons et de champs.
@@ -15,7 +15,7 @@ Les mots en **gras** sont ceux que vous voyez à l'écran : noms de menus, de bo
 4. [Comptes, banques et moyens de paiement](#4-comptes-banques-et-moyens-de-paiement)
 5. [Transactions](#5-transactions)
 6. [Mon mois](#6-mon-mois)
-7. [Importer un relevé bancaire](#7-importer-un-relevé-bancaire)
+7. [Importer un relevé ou des données](#7-importer-un-relevé-ou-des-données)
 8. [Récurrences : charges et revenus prévus](#8-récurrences--charges-et-revenus-prévus)
 9. [Référentiels : catégories, tags, tiers, fichiers](#9-référentiels--catégories-tags-tiers-fichiers)
 10. [Budgets, objectifs et prévisions](#10-budgets-objectifs-et-prévisions)
@@ -42,7 +42,7 @@ Depuis le site public, cliquez sur **Essayer la démo**. Vous entrez dans l'espa
 - Un bandeau rappelle : « Démo — rien n'est enregistré sur nos serveurs. »
 - **Réinitialiser** remet les données d'exemple à zéro.
 - **Créer un compte** ouvre l'inscription. **Quitter** revient au site public.
-- Certaines pages ne sont pas dans la démo : Notifications, Tags, les outils de calcul et les paramètres (sauf Calendrier et Préférences, où l'on peut changer la langue). Elles affichent **Disponible avec un compte**.
+- Certaines pages ne sont pas dans la démo : Tags, les outils de calcul et les paramètres (sauf Calendrier et Préférences, où l'on peut changer la langue). Elles affichent **Disponible avec un compte**.
 
 ### 1.2 Créer un compte
 
@@ -87,6 +87,16 @@ Le lien s'ouvre sur un autre appareil, ou vous utilisez l'application de bureau 
 - Vous pouvez aussi être déconnecté automatiquement après une période sans activité (voir 16.6). Seuls les clics, les frappes, les touchers et le défilement comptent comme activité : bouger la souris ne suffit pas.
 - Changer de mot de passe ou d'e-mail vous déconnecte de tous vos appareils.
 
+### 1.6 L'accueil guidé
+
+À votre première connexion, la page **Bienvenue** propose cinq étapes : langue et canton, premier compte, catégories, premières transactions, premier budget.
+
+- Aucune n'est obligatoire. **Passer cette étape** mène à la suivante, **Plus tard** au tableau de bord.
+- Les étapes se cochent d'après vos données : ce que vous avez déjà fait compte.
+- La carte **Pour bien démarrer** du tableau de bord montre ce qui reste. **Masquer cette liste** la retire.
+- Vous tenez déjà vos comptes dans Excel ou un autre outil ? **Importer mes données** les reprend (voir 7.5).
+- Pour y revenir : cliquez sur votre photo, puis **Aide**.
+
 ---
 
 ## 2. Se repérer dans l'application
@@ -104,7 +114,7 @@ Le menu est rangé en sections que vous ouvrez d'un clic :
 | Patrimoine          | Vue d'ensemble, Actifs, Placements, Immobilier, Dettes                                                                                         |
 | Outils              | Provision d'impôts, Comparateur LAMal, Calculateur de remboursement, Calculateur d'intérêts composés, Catalogue des aides, Simulateur retraite |
 | Référentiels        | Catégories, Tiers, Tags, Fichiers                                                                                                              |
-| Réseau              | Amis, Foyer                                                                                                                                    |
+| Réseau              | Amis, Échanges, Foyer, Partages                                                                                                                |
 | Paramètres (en bas) | Profil, Préférences, Calendrier, Notifications, Confidentialité, Sécurité, Transparence                                                        |
 
 Les entrées grisées avec la mention **Bientôt** ne sont pas encore disponibles.
@@ -121,11 +131,11 @@ Le tableau de bord reste en tête. L'ordre est mémorisé sur l'appareil.
 
 ### 2.2 La barre du haut (ordinateur)
 
-- **Rechercher une page…** : trouve quelques pages et, dès 2 caractères, des personnes.
+- **Rechercher…** : trouve vos données, une page ou une personne, et lance une action (voir 2.6).
 - **+ Nouveau** : ajoute directement une transaction, un fichier ou un ami.
 - Raccourcis vers le **Calendrier**, les **Fichiers** et les **Amis**.
 - La **cloche** des notifications (voir 15.3).
-- Votre **photo** : identifiant public (copiable), **Mon compte**, **Mes amis**, **Sécurité**, **Se déconnecter**.
+- Votre **photo** : identifiant public (copiable), **Mon compte**, **Mes amis**, **Sécurité**, **Aide**, **Se déconnecter**.
 
 ### 2.3 Sur mobile
 
@@ -135,9 +145,11 @@ En bas de l'écran, cinq onglets : **Accueil**, **Finances**, **+**, **Planning*
 - Toucher un onglet ramène à la dernière page visitée de la section. Le toucher à nouveau affiche la liste de ses pages.
 - **+** ouvre l'ajout rapide : **Transaction**, **Récurrence**, **Budget**, **Objectif**, **Fichier**, **Ami**. Le formulaire s'ouvre directement.
 - **Menu** ouvre le menu complet.
+- La **loupe**, en haut de l'écran, ouvre la recherche (voir 2.6).
 
-### 2.4 Deux réflexes utiles
+### 2.4 Trois réflexes utiles
 
+- **Annuler** : après une suppression, une mise en pause ou un archivage, un bandeau apparaît quelques secondes en bas de l'écran. **Annuler**, ou **Ctrl+Z** (**Cmd+Z** sur Mac), remet tout comme avant. Ne s'annulent pas ainsi : la suppression définitive d'un compte, les fichiers, les impôts et ce qui concerne d'autres personnes (partages, foyer, amis, échanges, événements).
 - **Enregistrer** : sur les pages de paramètres, rien n'est enregistré tant que vous n'avez pas cliqué sur **Enregistrer**. Si vous quittez la page avant, l'application vous le demande.
 - **Confirmation requise** : pour une action sensible, l'application vous redemande votre mot de passe, votre code de double authentification ou une confirmation Google. C'est normal : cela protège votre compte si quelqu'un d'autre utilise votre appareil.
 
@@ -147,6 +159,25 @@ Plusieurs listes ont un bouton **Exporter** : Transactions, Banques, Moyens de p
 
 - Il télécharge un fichier CSV qui s'ouvre directement dans Excel.
 - Seules les lignes affichées sont exportées : appliquez d'abord vos filtres.
+
+### 2.6 Rechercher partout
+
+Cliquez sur **Rechercher…** en haut de l'écran, ou tapez **Ctrl+K** (**Cmd+K** sur Mac).
+
+- Tapez au moins 2 caractères : un nom, un montant (`49.90`) ou une date (`12.03.2026`).
+- La recherche couvre vos comptes, transactions, tiers, catégories, tags, budgets, objectifs, récurrences, contrats, événements et fichiers. Elle trouve aussi une personne, une page de l'application ou un terme du glossaire.
+- Elle lance des actions : tapez « budget » pour **Nouveau budget**, « csv » pour **Importer un relevé**.
+- Au clavier : flèches haut et bas pour choisir, **Entrée** pour ouvrir, **Échap** pour fermer.
+- Le texte de vos PDF et les informations du Coffre ne sont cherchés que sur votre appareil, Coffre ouvert.
+- Aucun historique de vos recherches n'est gardé.
+
+### 2.7 L'aide et le glossaire
+
+Cliquez sur votre photo, puis **Aide**. La page réunit l'accueil guidé (1.6), les raccourcis clavier et le **Glossaire**.
+
+- Le glossaire explique en mots simples les termes suisses des assurances, de la prévoyance, des impôts, du travail, du logement et de la banque : franchise, 3a, rachat, SARON…
+- Chaque fiche renvoie à la page officielle. Les montants et les taux en vigueur sont sur cette page.
+- Dans l'application, le petit **?** à côté d'un terme donne la même explication sur place.
 
 ---
 
@@ -158,6 +189,7 @@ C'est la page d'accueil : vos comptes, vos dépenses du mois et ce qui arrive.
 - **Chiffres du mois** : revenus, dépenses, solde du mois et montants **À payer sous 30 jours**.
 - **À traiter** : budgets dépassés, objectifs en retard, demandes d'ami, notifications non lues.
 - **Reste à dépenser** : ce qui est entré et sorti, ce qui est encore prévu d'ici la fin du mois, et le solde attendu. Les virements vers l'épargne ne comptent pas comme des sorties.
+- **Pour bien démarrer** : ce qui reste de l'accueil guidé (voir 1.6), tant que vous ne la masquez pas.
 - **Dernières transactions**, **Dépenses par catégorie**, **Prochaines échéances**, **Prochains événements**, **Mes comptes**, **Budgets**, **Objectifs d'épargne**.
 
 Pour changer ce que la page montre, ouvrez **Paramètres › Préférences**, rubrique Tableau de bord :
@@ -310,7 +342,7 @@ Pour alimenter un objectif d'épargne, faites un transfert vers le compte de l'o
 - Deux blocs supplémentaires peuvent apparaître :
     - **Nature fiscale** : facultative, elle sert à préparer la déclaration d'impôts ;
     - **Remboursements** : pour relier une facture médicale à son remboursement.
-- **Supprimer** annule les mouvements liés et recalcule le solde du compte.
+- **Supprimer** annule les mouvements liés et recalcule le solde du compte. Supprimée par erreur ? **Annuler** la remet en place (voir 2.4).
 - Pour une transaction importée, la supprimer crée un écart avec votre relevé.
 
 ---
@@ -328,9 +360,9 @@ Pour alimenter un objectif d'épargne, faites un transfert vers le compte de l'o
 
 ---
 
-## 7. Importer un relevé bancaire
+## 7. Importer un relevé ou des données
 
-L'import transforme un relevé de votre banque (CSV, Excel, camt ou PDF) en transactions. **Rien n'est écrit sur le compte avant votre validation finale.**
+L'import transforme un relevé de votre banque (CSV, Excel, camt ou PDF) en transactions. **Rien n'est écrit sur le compte avant votre validation finale.** Pour reprendre aussi vos comptes, catégories ou budgets depuis un fichier, voir 7.5.
 
 Avant de commencer :
 
@@ -383,6 +415,32 @@ Onglet **Modèles** de la page Import.
 
 - Vous pouvez renommer un modèle, l'associer à une banque ou le désactiver.
 - La lecture des colonnes ne se modifie pas : refaites un import et enregistrez un nouveau modèle.
+- Les modèles d'import de données (7.5) y sont aussi : renommez-les, désactivez-les ou supprimez-les.
+
+### 7.5 Reprendre vos données depuis un fichier
+
+L'onglet **Données** de la page Import reprend ce que vous tenez déjà ailleurs : comptes, tiers, catégories, tags, moyens de paiement, règles, récurrences, budgets, objectifs et transactions.
+
+**Quel fichier ?**
+
+- Le vôtre : **.xlsx**, **.csv**, ou plusieurs .csv dans un **.zip**. Ses colonnes se règlent pendant l'import.
+- Un fichier préparé, **Excel** ou **CSV**, à télécharger dans l'onglet et à remplir.
+- **Mes données** : ce que vous avez déjà dans l'application, sauf les transactions, au même format. Corrigez le fichier dans Excel, puis importez-le.
+
+**Les étapes**, après **Importer des données** :
+
+1. **Fichier.** Déposez-le. Il est lu sur votre appareil ; seules les lignes que vous validez sont enregistrées.
+2. **Colonnes** (seulement si l'application ne reconnaît pas tout). Dites ce que contient chaque feuille et où va chaque colonne. **Enregistrer comme modèle** retient ces réglages : ils s'appliqueront tout seuls aux prochains fichiers qui ont les mêmes colonnes.
+3. **Revue.** Chaque ligne est à créer, à modifier, déjà présente ou à corriger. Corrigez ou écartez celles que vous voulez. Pour les éléments que vous avez déjà, choisissez **Laisser tel quel**, **Compléter les champs vides** ou **Remplacer par le fichier**. Une case vide du fichier n'efface jamais rien.
+4. **Résultat.** Ce qui a été créé et modifié. Les transactions qui demandent une décision, comme un doublon probable, attendent dans l'écran de leur relevé : **Vérifier** y mène.
+
+À savoir :
+
+- une catégorie, un tag ou un tiers cité mais absent est créé avec la ligne ; un compte ou un moyen de paiement absent est signalé ;
+- un compte ou un tiers est reconnu à son IBAN, même sous un autre nom : la revue indique à quoi il correspond, et il garde son nom ;
+- des transactions qui tombent dans une période pointée et verrouillée (4.3) attendent votre confirmation : **Continuer** les enregistre et retire le verrou ;
+- l'import ne touche que vos données personnelles, jamais celles du foyer ;
+- **Annuler cet import** supprime ce qu'il a créé et remet ce qu'il a modifié, pendant 90 jours. Ce qui a servi ou changé depuis reste en place, et l'application vous dit quoi.
 
 ---
 
@@ -544,7 +602,7 @@ Chaque ligne indique sa source. Le « Cumul depuis janvier » additionne les res
 2. **Revenus, Prévoyance, Santé, Famille, Déductions, Fortune, Dettes** :
     - un montant pour le canton et un pour la Confédération, avec un raccourci « même montant » ;
     - le montant de l'an dernier est rappelé.
-3. **Pièces** : la liste des pièces attendues, à joindre une à une. L'application vous propose aussi les justificatifs déjà présents dans vos transactions.
+3. **Pièces** : la liste des pièces attendues, à joindre une à une. L'application vous propose aussi les justificatifs déjà présents dans vos transactions. Cliquez sur le nom d'une pièce rangée pour l'ouvrir.
 4. **Paiements** : les tranches d'impôt, à marquer comme payées ou à rapprocher d'un paiement réel. Une fois la déclaration déposée, enregistrez ici la **décision de taxation**. **Lire le PDF de la décision** remplit les cases vides depuis le PDF reçu de l'administration (pas un scan) : la lecture se fait sur votre appareil, relisez puis enregistrez.
 
 **Exporter :** un récapitulatif PDF à recopier, les justificatifs en ZIP, un tableur CSV ou un fichier de données.
@@ -710,7 +768,11 @@ Le calendrier réunit vos événements et vos échéances financières : récurr
 
 ### 14.3 Les réglages du calendrier
 
-Ils se trouvent dans **Paramètres › Calendrier** : affichage, création, solde projeté, qui peut vous inviter, résumé quotidien ou hebdomadaire, partage, import et export .ics.
+Ils se trouvent dans **Paramètres › Calendrier** : affichage, création, solde projeté, qui peut vous inviter, résumé quotidien ou hebdomadaire (envoyé à l'**Heure d'envoi des rappels** de vos Préférences), partage, import et export .ics.
+
+**Sources du calendrier** : chaque type d'échéance se règle à part (affichage, montant minimum, rappel). **Partager avec la famille** montre vos échéances personnelles de ce type aux membres de votre foyer. Celles du foyer, chacun les voit déjà.
+
+**Solde projeté** : il compte vos comptes et ceux du foyer. Un **compte de référence**, à vous ou du foyer, le limite à ce compte.
 
 **Flux d'abonnement** : il permet de voir votre calendrier dans une autre application.
 
@@ -730,7 +792,7 @@ Ils se trouvent dans **Paramètres › Calendrier** : affichage, création, sold
     - dans **Découvrir**, tapez au moins 2 caractères, puis **Ajouter**. Vous pouvez joindre un message ;
     - ou scannez son **QR code**, ou montrez-lui le vôtre (icône caméra, ou **Ajouter un ami via QR**).
 - Un **surnom** n'est visible que par vous.
-- **Retirer** met fin à l'amitié. **Bloquer** empêche la personne de vous recontacter.
+- **Retirer** met fin à l'amitié. **Bloquer** empêche la personne de vous recontacter. Dans les deux cas, les calendriers partagés entre vous se ferment.
 
 Un ami peut recevoir le partage d'un compte, d'un calendrier ou une invitation à votre foyer.
 
@@ -752,15 +814,18 @@ Un foyer réunit jusqu'à 5 personnes qui partagent leur quotidien, propriétair
 
 **En commun :** des comptes, des budgets mensuels et des objectifs visibles par tous les membres.
 
-- **Mettre en commun** un de vos comptes le transforme en compte du foyer.
-- Il ne redevient personnel qu'à la dissolution du foyer.
+- **Mettre en commun** un de vos comptes le transforme en compte du foyer. Son IBAN, son numéro et les pièces jointes de ses opérations deviennent lisibles par tous les membres, sans la protection du Coffre. Si le Coffre les protège, ouvrez-le d'abord sur cet appareil.
+- Dans **Réseau › Partages**, le propriétaire ou un admin peut le **Retirer** : il redevient personnel, chez la personne qui l'avait mis en commun, avec ses transactions et les récurrences communes payées ou reçues sur ce compte. L'appli les nomme avant de confirmer. La dissolution du foyer fait de même.
+- Le propriétaire et les admins peuvent aussi créer des catégories, des tiers et des règles **communs au foyer** (option à la création). Sur un compte commun, seuls ceux-là sont proposés, à tous les membres.
+- Les échéances communes (récurrences, objectifs, dettes, contrats…) s'affichent dans le calendrier de chaque membre, avec leurs rappels.
 
 **Ce que les membres voient :** votre nom, votre rôle et votre date d'arrivée. Vos comptes personnels et vos transactions restent privés.
 
 **Rôles :**
 
 - le propriétaire nomme des **admins** ;
-- le propriétaire et les admins peuvent exclure un membre.
+- le propriétaire et les admins peuvent exclure un membre. Le code ne lui permet plus de revenir : il lui faut une invitation à son nom ;
+- seuls le propriétaire et les admins modifient ou suppriment ce qui est commun (tiers, catégories, budgets, objectifs, biens…). Tous les membres le voient et ouvrent ses justificatifs.
 
 **Partir :**
 
@@ -768,10 +833,13 @@ Un foyer réunit jusqu'à 5 personnes qui partagent leur quotidien, propriétair
 - le propriétaire doit d'abord **transférer la propriété** ou **dissoudre** le foyer ;
 - la dissolution est définitive.
 
+D'un virement entre un de vos comptes et un compte commun, chacun garde sa part, y compris quand le compte commun est retiré : aucun solde ne change, et vous pouvez corriger ou supprimer la vôtre. L'autre côté s'affiche « Autre compte ».
+
 ### 15.3 Notifications
 
 - La **cloche** en haut de l'écran affiche les nouvelles notifications. **Tout lire** les marque comme lues.
 - Cliquer sur une notification ouvre la page concernée.
+- L'icône **Reporter** (un réveil) retire une notification de la boîte et la fait revenir **demain**, **dans 3 jours** ou **la semaine prochaine**, à l'heure de vos rappels. La page Notifications garde la liste des notifications reportées ; **Remettre dans la boîte** les fait revenir tout de suite. Les alertes de sécurité ne se reportent pas.
 - La page **Notifications** garde l'historique. **Tout supprimer** est définitif.
 - Ce que vous recevez, par e-mail ou dans l'application, se règle dans **Paramètres › Notifications** (voir 16.3).
 
@@ -876,6 +944,8 @@ Le Coffre chiffre certaines informations **dans votre navigateur**, avant qu'ell
 | Selon votre offre : notes, informations des tiers, adresses, justificatifs PDF et certains champs de la déclaration d'impôts |                                       |
 
 - Les champs du Coffre ne sont jamais partagés avec vos amis. Sur un compte partagé, ils s'affichent **Chiffré par le propriétaire**.
+- **Ce qui est en commun n'est pas protégé par le Coffre.** Les champs d'un compte, d'un tiers ou d'un bien du foyer, le nom d'un fichier du dossier du foyer et une déclaration d'impôts commune sont enregistrés en clair, pour que chacun puisse les lire.
+- **Les pièces jointes d'un élément du foyer non plus**, nom et contenu : bien, tiers, récurrence, crédit ou opération d'un compte commun. De même pour les pièces d'une déclaration d'impôts commune, que seuls ses deux adultes ouvrent, même après un refus ou un départ du foyer. Un fichier du Coffre que vous y joignez est ouvert pour ces personnes, et le reste même si vous le détachez ensuite. Si le Coffre est fermé, ouvrez-le d'abord sur cet appareil.
 - Une valeur qui ne peut pas être ouverte sur l'appareil s'affiche **Illisible**.
 
 ### 17.2 L'activer
@@ -1006,6 +1076,9 @@ Votre Coffre n'est pas ouvert sur cet appareil. Reconnectez-vous avec votre mot 
 **Je ne peux pas supprimer un compte, une catégorie, un tiers ou un fichier.**
 Il est encore utilisé. Le message vous indique où : détachez-le d'abord, ou archivez le compte.
 
+**J'ai supprimé quelque chose par erreur.**
+Cliquez sur **Annuler** dans le bandeau en bas de l'écran, ou tapez Ctrl+Z, dans les secondes qui suivent (2.4).
+
 **Mon solde ne correspond pas à celui de ma banque.**
 Ajoutez un **relevé de solde** (4.3) : l'écart vous signale qu'une transaction manque ou est en double. **Pointer les opérations** vous aide à trouver laquelle.
 
@@ -1036,24 +1109,27 @@ Dans **Paramètres › Sécurité** :
 
 ## 21. Aide-mémoire des limites
 
-| Élément                              | Limite                                                |
-| ------------------------------------ | ----------------------------------------------------- |
-| Mot de passe                         | 8 caractères au moins, une lettre et un chiffre       |
-| Nom d'utilisateur                    | 3 à 30 caractères : minuscules, chiffres, `.` `_` `-` |
-| Phrase de Coffre                     | 12 caractères au moins                                |
-| Photo de profil                      | JPEG, PNG ou WebP, 2 Mo                               |
-| PDF (Fichiers, justificatifs)        | 10 Mo par fichier                                     |
-| Justificatifs d'une transaction      | 5 au plus                                             |
-| Tags d'une transaction               | 10 au plus                                            |
-| Relevé à importer                    | CSV 2 Mo, XLSX ou camt 5 Mo, PDF 20 Mo ; 2 000 lignes |
-| Import non terminé                   | expire après 30 jours                                 |
-| Jour de paiement d'une récurrence    | du 1 au 28                                            |
-| Catégories                           | 2 niveaux                                             |
-| Foyer                                | 5 personnes, propriétaire compris                     |
-| Code d'invitation au foyer           | valable de 1 à 30 jours                               |
-| Accès du support (code d'assistance) | lecture seule, 30 minutes                             |
-| Déconnexion après inactivité         | de 5 minutes à 7 jours                                |
-| Confiance d'un appareil              | de 1 à 365 jours                                      |
-| Événement du calendrier              | 5 rappels au plus                                     |
-| Import de calendrier (.ics)          | 1 Mo, 500 événements                                  |
-| Export de vos données                | 1 par heure                                           |
+| Élément                              | Limite                                                                                                          |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Mot de passe                         | 8 caractères au moins, une lettre et un chiffre                                                                 |
+| Nom d'utilisateur                    | 3 à 30 caractères : minuscules, chiffres, `.` `_` `-`                                                           |
+| Phrase de Coffre                     | 12 caractères au moins                                                                                          |
+| Photo de profil                      | JPEG, PNG ou WebP, 2 Mo                                                                                         |
+| PDF (Fichiers, justificatifs)        | 10 Mo par fichier                                                                                               |
+| Justificatifs d'une transaction      | 5 au plus                                                                                                       |
+| Tags d'une transaction               | 10 au plus                                                                                                      |
+| Relevé à importer                    | CSV 2 Mo, XLSX ou camt 5 Mo, PDF 20 Mo ; 2 000 lignes                                                           |
+| Import non terminé                   | expire après 30 jours                                                                                           |
+| Données à importer                   | .xlsx, .csv ou .zip, 5 Mo ; 2 000 lignes par feuille ; 2 000 éléments par import, sans compter les transactions |
+| Annuler un import de données         | pendant 90 jours                                                                                                |
+| Annuler une action                   | environ 8 secondes                                                                                              |
+| Jour de paiement d'une récurrence    | du 1 au 28                                                                                                      |
+| Catégories                           | 2 niveaux                                                                                                       |
+| Foyer                                | 5 personnes, propriétaire compris                                                                               |
+| Code d'invitation au foyer           | valable de 1 à 30 jours                                                                                         |
+| Accès du support (code d'assistance) | lecture seule, 30 minutes                                                                                       |
+| Déconnexion après inactivité         | de 5 minutes à 7 jours                                                                                          |
+| Confiance d'un appareil              | de 1 à 365 jours                                                                                                |
+| Événement du calendrier              | 5 rappels au plus                                                                                               |
+| Import de calendrier (.ics)          | 1 Mo, 500 événements                                                                                            |
+| Export de vos données                | 1 par heure                                                                                                     |

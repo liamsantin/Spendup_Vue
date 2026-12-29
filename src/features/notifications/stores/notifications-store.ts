@@ -44,6 +44,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
     return {
         items: state.items,
+        snoozedItems: state.snoozedItems,
+        snoozedCount: state.snoozedCount,
         unreadCount: state.unreadCount,
         page: state.page,
         pageSize: state.pageSize,
@@ -82,6 +84,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
         subscribeToCalendarRsvpChanged: hub.subscribeToCalendarRsvpChanged,
         subscribeToResync: hub.subscribeToResync,
         dispatchLocalAccountChanged: hub.dispatchLocalAccountChanged,
+        dispatchLocal: hub.dispatchLocal,
         dismissLiveFriendChip: native.dismissLiveFriendChip,
         dismissLiveFriendChipsByNotificationId: native.dismissLiveFriendChipsByNotificationId,
         holdLiveFriendChips: native.holdLiveFriendChips,
@@ -91,6 +94,9 @@ export const useNotificationsStore = defineStore('notifications', () => {
         openInbox: inbox.openInbox,
         loadMore: inbox.loadMore,
         markRead: inbox.markRead,
+        loadSnoozed: inbox.loadSnoozed,
+        snooze: inbox.snooze,
+        unsnooze: inbox.unsnooze,
         markAllRead: inbox.markAllRead,
         clearAll: inbox.clearAll,
         syncRealtimePreference: lifecycle.syncRealtimePreference,

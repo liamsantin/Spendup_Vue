@@ -35,7 +35,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -66,11 +66,13 @@
     - paragraph: Budget Courses
     - paragraph: Novembre
     - text: ""
+  - 'button "Reporter : Budget Courses"'
   - 'button /Bienvenue dans la démo Bienvenue dans la démo Ajoutez une transaction : elle reste dans ce navigateur\. \d+\.\d+/':
     - img "Bienvenue dans la démo":
       - img "Bienvenue dans la démo"
     - paragraph: Bienvenue dans la démo
     - paragraph: "Ajoutez une transaction : elle reste dans ce navigateur."
     - text: ""
+  - 'button "Reporter : Bienvenue dans la démo"'
 - status
 - alert

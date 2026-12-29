@@ -346,7 +346,7 @@ test.describe('Banc — superpositions', () => {
         // Non persistantes : aide (infobulle) dans la modale, puis confirmation.
         await openForOverlays(page);
         const loose = await openDialog(page, 'modale--empilees-non-persistantes');
-        await loose.locator('.tax-help__btn').hover();
+        await loose.locator('.help-tip__btn').hover();
         const tip = page.locator('.app-tooltip.app-overlay--active > .app-overlay__content');
         await expect(tip).toBeVisible();
         await snap(page, 'modale--empilees-non-persistantes--aide', { aria: false });

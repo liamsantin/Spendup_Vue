@@ -18,7 +18,7 @@ export const tagsApi = {
         return fetchWrapper.put(`/api/tags/${encodeURIComponent(publicId)}`, body) as Promise<Tag>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/tags/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/tags/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

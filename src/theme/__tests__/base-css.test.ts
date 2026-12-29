@@ -18,8 +18,8 @@ const UTILITY =
 const BARE_UTILITY = /^(?:rounded|border|fill-height|sr-only|visually-hidden)$/;
 /** Hérités du gabarit d'origine des pages publiques, sans règle depuis toujours. */
 const WITHOUT_RULE = ['h-23', 'h-43', 'rounded-16', 'text-14', 'text-15', 'text-16'];
-/** Chaînes de même forme qui ne sont pas des classes : propriétés CSS, animation. */
-const NOT_CLASSES = ['align-content', 'border-color', 'border-style', 'bottom-sheet-transition'];
+/** Chaînes de même forme qui ne sont pas des classes : propriétés CSS, animation, mot anglais du glossaire. */
+const NOT_CLASSES = ['align-content', 'border-color', 'border-style', 'bottom-sheet-transition', 'top-up'];
 
 const SASS: Options<'sync'> = {
     loadPaths: [path.join(ROOT, 'src/scss')],

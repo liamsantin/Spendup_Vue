@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, settle, snap, snapScrolled, test } from '../support/bench';
+import { expect, menuAtRest, openDemo, settle, snap, snapScrolled, test } from '../support/bench';
 
 /** Tableau de bord, notifications et calendrier (zone « accueil »). */
 
@@ -128,6 +128,26 @@ test.describe('Accueil', () => {
         await expect(main.getByText('2 non lues', { exact: true })).toBeHidden();
         const bell = await bellWithoutBadge(page);
         await snap(page, 'notifications--lues', { mask: [bell] });
+    });
+
+    test('notifications : reporter, liste des reportées @breakpoints', async ({ page }) => {
+        await openDemo(page, '/notifications', 'Notifications');
+        const main = page.getByRole('main');
+        await main
+            .getByRole('button', { name: /^Reporter : / })
+            .first()
+            .click();
+        const tomorrow = page.getByRole('button', { name: 'Demain', exact: true });
+        await expect(tomorrow).toBeVisible();
+        await menuAtRest(page);
+        await snap(page, 'notifications--reporter');
+
+        await tomorrow.click();
+        await main.getByRole('button', { name: '1 notification reportée' }).click();
+        await expect(main.getByRole('button', { name: /^Remettre dans la boîte/ })).toBeVisible();
+        // Survolé, le bandeau « Annuler » reste le temps de la capture.
+        await page.locator('.undo-bar__text').hover();
+        await snap(page, 'notifications--reportees');
     });
 
     test('notifications : vide', async ({ page }) => {

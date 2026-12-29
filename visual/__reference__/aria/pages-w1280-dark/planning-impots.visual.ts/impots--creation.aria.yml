@@ -51,7 +51,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -106,7 +106,7 @@
   - combobox "Canton": Vaud
   - text: Déclaration commune
   - switch "Déclaration commune"
-  - paragraph: Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus.
+  - paragraph: Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus. Noms, n° AVS et notes se lisent à deux, sans la protection du Coffre.
   - text: Couple (personne 2)
   - switch "Couple (personne 2)"
   - heading "Personne 1" [level=3]

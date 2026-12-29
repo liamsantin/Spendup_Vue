@@ -1,0 +1,63 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - combobox "Rechercher ou lancer une action"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Aide" [level=1]
+  - paragraph: Reprendre l’accueil guidé, apprendre un raccourci, comprendre un terme.
+  - heading "Accueil guidé" [level=2]
+  - paragraph: 4 étapes faites sur 5
+  - paragraph: "Reprenez où vous en étiez : langue et canton, premier compte, catégories, premières transactions, premier budget."
+  - link "Ouvrir l’accueil guidé":
+    - /url: /app/bienvenue
+  - heading "Glossaire" [level=2]
+  - paragraph: Les termes suisses des assurances, de la prévoyance, des impôts et de la banque, en mots simples. Chaque fiche renvoie à la page officielle.
+  - text: Chercher un terme
+  - searchbox "Chercher un terme": franchise
+  - status: 5 termes
+  - heading "Santé" [level=3]
+  - button "Franchise Montant que vous payez vous-même chaque année pour vos soins avant que l’assurance-maladie commence à rembourser." [expanded]
+  - paragraph: "/Elle se compte par année civile, selon la date du traitement\\. Le Conseil fédéral fixe la franchise ordinaire des adultes ; vous pouvez en choisir une plus élevée contre une prime réduite, et les enfants n’ont pas de franchise ordinaire\\. Exemple : avec une franchise de \\d+ francs et \\d+ francs de soins dans l’année, vous payez d’abord \\d+ francs, puis la quote-part de \\d+ % sur les \\d+ francs restants, soit \\d+ francs en tout\\./"
+  - paragraph:
+    - link "Office fédéral de la santé publique (OFSP) →":
+      - /url: https://www.bag.admin.ch/fr/assurance-maladie-participation-aux-couts-pour-assures-domicilies-en-suisse
+    - text: /page relue le \d+ décembre \d+/
+  - paragraph:
+    - text: Voir aussi
+    - button "Quote-part"
+    - button "Prime d’assurance-maladie"
+    - button "Assurance obligatoire des soins (LAMal)"
+  - button "Assurance obligatoire des soins (LAMal) Assurance-maladie de base que toute personne domiciliée en Suisse doit avoir, avec les mêmes prestations chez tous les assureurs."
+  - button "Prime d’assurance-maladie Montant que vous versez à votre assureur-maladie, en principe chaque mois, que vous ayez besoin de soins ou non."
+  - button /Quote-part Part de \d+ % des frais de soins que vous payez une fois la franchise atteinte, jusqu’à un maximum par année\./
+  - heading "Travail" [level=3]
+  - button "Assurance-accidents (LAA) Assurance obligatoire pour les personnes salariées, qui paie les soins et une partie du salaire après un accident."
+  - paragraph: Explications générales, sans valeur de conseil. Les montants et les taux en vigueur sont sur la page officielle.
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

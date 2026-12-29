@@ -158,6 +158,11 @@ describe('liabilities payload', () => {
         });
     });
 
+    it('un passif du foyer le reste en édition : ses biens, charges et prêteur du foyer sont proposés', () => {
+        expect(liabilityToFormFields({ ...existing, isFamily: true }).family).toBe(true);
+        expect(liabilityToFormFields(existing).family).toBe(false);
+    });
+
     it('détecte les modifications', () => {
         const form = liabilityToFormFields(existing);
         expect(isLiabilityFormDirty(existing, form)).toBe(false);

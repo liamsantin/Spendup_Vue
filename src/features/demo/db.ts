@@ -4,7 +4,9 @@ import { seedDemoLegacyContacts, seedDemoLegacyEntrusted, type DemoLegacyContact
 import type { LegacyEntrusted, LegacyTask } from '@/features/legacy/contacts';
 import type { LegacyDossier } from '@/features/legacy/types';
 import type { Alias } from '@/features/aliases/types';
+import type { DataImportTemplate } from '@/features/data-imports/api';
 import type { ImportTemplate } from '@/features/imports/types';
+import type { DemoDataImport } from '@/features/demo/data-imports';
 import type { DemoImportJob } from '@/features/demo/imports/routes';
 import { clearDemoDeviceStorage } from '@/features/demo/device-storage';
 import { internalCounterpart, reimbursementParts } from '@/features/demo/flows';
@@ -27,12 +29,19 @@ import type { Liability } from '@/features/liabilities/types';
 import { seedContracts, type DemoContract } from '@/features/demo/contracts';
 import { seedProjections, type DemoProjection } from '@/features/demo/projections';
 import type { PersonalLoan } from '@/features/personal-loans/types';
-import type { RealEstateCharge, RealEstateMaintenance, RealEstateUnit } from '@/features/real-estate/types';
+import type {
+    RealEstateCharge,
+    RealEstateDocument,
+    RealEstateMaintenance,
+    RealEstateRental,
+    RealEstateUnit
+} from '@/features/real-estate/types';
 import type { SharedDebt } from '@/features/shared-debts/types';
 import { seedFriends, type DemoFriend } from '@/features/demo/friends';
 import { seedDemoExchanges } from '@/features/demo/exchanges';
 import type { ExchangeEntry } from '@/features/exchanges/types';
 import { seedRecurringHousehold } from '@/features/demo/recurring';
+import { linkSeedDues } from '@/features/demo/recurring-links';
 import {
     DEMO_REFERENCE_TAX_YEAR,
     DEMO_REFERENCE_TODAY,
@@ -49,12 +58,12 @@ import { seedBalanceSnapshots, type DemoBalanceSnapshot } from '@/features/demo/
 import { demoConvert, demoRate } from '@/features/demo/exchange-rates';
 import type { Tag } from '@/features/tags/types';
 import type { Tier } from '@/features/tiers/types';
-import { movementCurrency } from '@/features/transactions/format';
+import { movementCurrency, signedAmountForSens } from '@/features/transactions/format';
 import type { Transaction, TransactionMovement, TransactionType } from '@/features/transactions/types';
 import { USER_SETTINGS_DEFAULTS, type UserSettings } from '@/features/user-settings/types';
 import { VISUAL_BENCH, visualBenchSettings } from '@/utils/helpers/visual-bench-helpers';
 import type { NetWorthConverted, NetWorthHousehold, NetWorthOverview, NetWorthSnapshot } from '@/features/net-worth/types';
-import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
+import { DEMO_USER_PUBLIC_ID, resetDemoMe } from '@/features/demo/user';
 import { seedDemoCalendarEvents, type DemoCalendarEvent } from '@/features/demo/calendar-events';
 
 const NOW = '2026-11-14T09:00:00.000Z';
@@ -142,6 +151,8 @@ export type DemoDb = {
     realEstateUnits: Record<string, RealEstateUnit[]>;
     realEstateCharges: Record<string, RealEstateCharge[]>;
     realEstateMaintenance: Record<string, RealEstateMaintenance[]>;
+    realEstateDocuments: Record<string, RealEstateDocument[]>;
+    realEstateRentals: Record<string, RealEstateRental[]>;
     notifications: AppNotification[];
     taxReturns: DemoTaxReturn[];
     /** Liens remboursement → facture (part reliée). */
@@ -150,6 +161,10 @@ export type DemoDb = {
     imports: DemoImportJob[];
     /** Modèles d'import personnels. */
     importTemplates: ImportTemplate[];
+    /** Imports de données, avec de quoi les annuler. */
+    dataImports: DemoDataImport[];
+    /** Modèles d'import de données. */
+    dataTemplates: DataImportTemplate[];
     /** Octets d'un relevé en revue (relecture), oubliés à la clôture de l'import. Jamais envoyés ni stockés. */
     importFiles: Record<string, Uint8Array>;
     /** Événements d'agenda saisis, posés autour du mois courant (pas décalés avec le reste). */
@@ -320,7 +335,14 @@ export function createDemoDb(): DemoDb {
     };
     return {
         // Banc visuel : thème et langue imposés par le test (vide hors banc).
-        settings: { ...USER_SETTINGS_DEFAULTS, hiddenModules: [], navOrder: [], ...visualBenchSettings() },
+        settings: {
+            ...USER_SETTINGS_DEFAULTS,
+            hiddenModules: [],
+            navOrder: [],
+            // Données déjà complètes : « Pour bien démarrer » n'aurait rien à montrer.
+            dashboardHiddenWidgets: ['getting-started'],
+            ...visualBenchSettings()
+        },
         accounts: [
             account('ACCCOUR', 'Compte courant', 'courant', 4820.4, true, ubs),
             account('ACCSAVE', 'Épargne', 'epargne', 18600, false, ubs),
@@ -983,6 +1005,8 @@ export function createDemoDb(): DemoDb {
         balanceSnapshots: [],
         imports: [],
         importTemplates: [],
+        dataImports: [],
+        dataTemplates: [],
         importFiles: {},
         aliases: {
             TIERMIG: [
@@ -1033,14 +1057,29 @@ export function createDemoDb(): DemoDb {
     };
 }
 
-export function periodBounds(periode: Budget['periode'], startDate: string): { periodStart: string; periodEnd: string } {
-    const start = new Date(`${startDate}T00:00:00`);
-    const end = new Date(start);
-    if (periode === 'hebdomadaire') end.setDate(end.getDate() + 6);
-    else if (periode === 'trimestriel') end.setMonth(end.getMonth() + 3, end.getDate() - 1);
-    else if (periode === 'annuel') end.setFullYear(end.getFullYear() + 1, end.getMonth(), end.getDate() - 1);
-    else end.setMonth(end.getMonth() + 1, 0);
-    return { periodStart: localYmd(start), periodEnd: localYmd(end) };
+/**
+ * Période d'un budget à une date (sa première, par défaut), comme l'API (`BudgetPeriod.Resolve`) : celle qui contient
+ * `today`, sinon la première ou la dernière de la série. Elle finit la veille de la suivante, ou à la fin du budget.
+ */
+export function periodBounds(
+    periode: Budget['periode'],
+    startDate: string,
+    endDate?: string | null,
+    today = startDate
+): { periodStart: string; periodEnd: string } {
+    const [year, month, day] = startDate.split('-').map(Number);
+    const step = periode === 'trimestriel' ? 3 : periode === 'annuel' ? 12 : 1;
+    // `index` : rang de la période ; le jour de départ, ou le dernier d'un mois plus court
+    const startOf = (index: number, shift = 0) => {
+        if (periode === 'hebdomadaire') return localYmd(new Date(year, month - 1, day + index * 7 + shift));
+        const last = new Date(year, month + index * step, 0).getDate();
+        return localYmd(new Date(year, month - 1 + index * step, Math.min(day, last) + shift));
+    };
+    const target = endDate && endDate < today ? endDate : today;
+    let index = 0;
+    while (startOf(index + 1) <= target) index += 1;
+    const end = startOf(index + 1, -1);
+    return { periodStart: startOf(index), periodEnd: endDate && endDate < end ? endDate : end };
 }
 
 /** Date civile locale (`YYYY-MM-DD`). `toISOString` donnerait le jour UTC, donc la veille à minuit en Suisse. */
@@ -1108,6 +1147,7 @@ function spentForBudget(db: DemoDb, budget: Budget): { spent: number; otherCurre
 export function refreshBudgets(db: DemoDb): void {
     const today = localYmd(new Date());
     for (const budget of db.budgets) {
+        Object.assign(budget, periodBounds(budget.periode, budget.startDate, budget.endDate, today));
         const { spent, otherCurrencies } = spentForBudget(db, budget);
         budget.spentAmount = spent;
         budget.otherCurrencies = otherCurrencies;
@@ -1120,11 +1160,11 @@ export function refreshBudgets(db: DemoDb): void {
     }
 }
 
-/** Montant compté dans un objectif : celui du mouvement de son compte, s'il est dans sa devise (sinon `null`). */
+/** Montant compté dans un objectif : ce qui entre sur son compte, ou en sort (négatif), dans sa devise (sinon `null`). */
 function goalAmount(tx: Transaction, goal: SavingsGoal): number | null {
     const move = tx.movements.find((item) => item.accountPublicId === goal.accountPublicId);
-    if ((move ? movementCurrency(tx, move) : tx.currency) !== goal.currency) return null;
-    return (move ?? tx).amount ?? 0;
+    if (!move || movementCurrency(tx, move) !== goal.currency) return null;
+    return signedAmountForSens(move.amount, move.sens) ?? 0;
 }
 
 function goalFromTransactions(db: DemoDb, goal: SavingsGoal): void {
@@ -1132,12 +1172,14 @@ function goalFromTransactions(db: DemoDb, goal: SavingsGoal): void {
         const amount = tx.savingsGoalPublicId === goal.publicId ? goalAmount(tx, goal) : null;
         return amount == null ? [] : [{ tx, amount }];
     });
-    const contributed = roundMoney(linked.reduce((sum, { tx, amount }) => sum + (tx.type === 'revenu' ? -amount : amount), 0));
+    const contributed = roundMoney(linked.reduce((sum, { amount }) => sum + amount, 0));
     goal.contributedAmount = contributed;
     goal.currentAmount = roundMoney(goal.openingAmount + contributed);
     goal.remainingAmount = roundMoney(Math.max(0, goal.targetAmount - goal.currentAmount));
     goal.percentReached = goal.targetAmount > 0 ? roundMoney((goal.currentAmount / goal.targetAmount) * 100) : 0;
-    goal.isOverdue = !!goal.targetDate && goal.targetDate < localYmd(new Date()) && goal.currentAmount < goal.targetAmount;
+    goal.status = goalStatus(goal);
+    goal.isOverdue =
+        goal.status === 'active' && !!goal.targetDate && goal.targetDate < localYmd(new Date()) && goal.currentAmount < goal.targetAmount;
     goal.contributions = linked
         .slice()
         .sort((a, b) => b.tx.operationDate.localeCompare(a.tx.operationDate))
@@ -1146,7 +1188,7 @@ function goalFromTransactions(db: DemoDb, goal: SavingsGoal): void {
             transactionPublicId: tx.publicId,
             label: tx.label,
             operationDate: tx.operationDate,
-            amount: tx.type === 'depense' ? -amount : amount
+            amount
         }));
 }
 
@@ -1245,6 +1287,8 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
         'fileBlobs',
         'imports',
         'importTemplates',
+        'dataImports',
+        'dataTemplates',
         'importFiles',
         'calendarEvents',
         'family',
@@ -1257,9 +1301,6 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
         if (!skip.has(key)) slid[key] = shiftDemoDates(slid[key], months, today);
     }
     const next = slid as DemoDb;
-
-    // La fin de période se recalcule : décaler le 30 novembre donnerait le 30 décembre, pas le 31.
-    for (const budget of next.budgets) Object.assign(budget, periodBounds(budget.periode, budget.startDate));
 
     const taxYear = demoTaxYear(next.transactions.map((tx) => tx.operationDate));
     next.taxReturns = shiftTaxYear(source.taxReturns, taxYear);
@@ -1285,6 +1326,7 @@ function freshDemoDb(): DemoDb {
     // lignes importées des récurrences et solde repris des comptes de la démo, puis glissées avec le reste
     fresh.projections = seedProjections(fresh);
     const slid = slideDemoDb(fresh);
+    linkSeedDues(slid);
     if (!VISUAL_BENCH) seedBalanceSnapshots(slid);
     return slid;
 }
@@ -1297,6 +1339,7 @@ export function demoDb(): DemoDb {
 
 export function resetDemoDb(): void {
     db = freshDemoDb();
+    resetDemoMe();
     // étapes validées, montants lus d'un PDF… : la démo repart de zéro et ne laisse rien sur l'appareil
     clearDemoDeviceStorage();
 }
@@ -1343,6 +1386,16 @@ type WorthItem = { type: string; currency: string; amount: number; value: number
 
 const sumValues = (items: readonly WorthItem[]) => roundMoney(items.reduce((sum, item) => sum + item.value, 0));
 
+/** Prêts et dettes partagées en cours : personnels, jamais dans le total du foyer. */
+function friendsRows(owedToMe: boolean) {
+    return {
+        loans: db.personalLoans.filter((row) => row.direction === (owedToMe ? 'pret' : 'emprunt') && row.status === 'active'),
+        debts: db.sharedDebts.filter(
+            (row) => row.role === (owedToMe ? 'creditor' : 'debtor') && row.status !== 'canceled' && row.remainingAmount > 0
+        )
+    };
+}
+
 /** Comptes, biens et passifs actifs du périmètre, convertis dans `base` au cours figé de la démo. */
 function worthSlice(family: boolean, base: string) {
     const inScope = (item: { isFamily?: boolean }) => (family ? item.isFamily === true : !item.isFamily);
@@ -1352,13 +1405,32 @@ function worthSlice(family: boolean, base: string) {
         amount,
         value: demoConvert(amount, currency, base) ?? 0
     });
-    const accounts = db.accounts
-        .filter((row) => row.isActive && inScope(row))
-        .map((row) => item(row.type, row.currency, row.currentBalance ?? 0));
-    const assets = db.assets.filter((row) => row.isActive && inScope(row)).map((row) => item(row.type, row.currency, row.estimatedValue));
-    const activeLiabilities = db.liabilities
-        .filter((row) => row.status === 'active' && inScope(row))
-        .map((row) => item(row.type, row.currency, row.remainingAmount));
+    const friends = (owedToMe: boolean) => {
+        if (family) return [];
+        const { loans, debts } = friendsRows(owedToMe);
+        return [
+            ...loans.map((row) => item(owedToMe ? 'pretAccorde' : 'emprunt', row.currency, row.remainingAmount)),
+            ...debts.map((row) => item('dettePartagee', row.currency, row.remainingAmount))
+        ];
+    };
+    // un compte de crédit à découvert est une dette
+    const isDebt = (row: Account) => row.type === 'credit' && (row.currentBalance ?? 0) < 0;
+    const live = db.accounts.filter((row) => row.isActive && inScope(row));
+    const accounts = live.filter((row) => !isDebt(row)).map((row) => item(row.type, row.currency, row.currentBalance ?? 0));
+    const assets = [
+        // une épargne adossée à un compte est déjà comptée dans le compte
+        ...db.assets
+            .filter((row) => row.isActive && inScope(row) && !row.isValueFromAccount)
+            .map((row) => item(row.type, row.currency, row.estimatedValue)),
+        ...friends(true)
+    ];
+    const activeLiabilities = [
+        ...live.filter(isDebt).map((row) => item('compteCredit', row.currency, -(row.currentBalance ?? 0))),
+        ...db.liabilities
+            .filter((row) => row.status === 'active' && inScope(row))
+            .map((row) => item(row.type, row.currency, row.remainingAmount)),
+        ...friends(false)
+    ];
     const totalAccounts = sumValues(accounts);
     const totalAssets = sumValues(assets);
     const totalLiabilities = sumValues(activeLiabilities);
@@ -1416,7 +1488,7 @@ function worthBuckets(
     };
     const types = (rows: readonly WorthItem[]) => [...new Set(rows.map((row) => row.type))];
     return {
-        accountsByType: ['courant', 'epargne', 'cash'].map((type) => bucket(slice.accounts, type)).filter((row) => row.count > 0),
+        accountsByType: types(slice.accounts).map((type) => bucket(slice.accounts, type)),
         assetsByType: types(slice.assets).map((type) => bucket(slice.assets, type)),
         liabilitiesByType: types(slice.activeLiabilities).map((type) => bucket(slice.activeLiabilities, type))
     };
@@ -1426,8 +1498,10 @@ export function netWorthOverview(scope?: string | null): NetWorthOverview {
     const base = currencyOr(db.settings.defaultCurrency, 'CHF');
     const personal = worthSlice(false, base);
     const familySlice = worthSlice(true, db.family?.currency ?? base);
-    const owed = (rows: readonly { remainingAmount: number; currency: string }[]) =>
-        rows.reduce((sum, item) => sum + (demoConvert(item.remainingAmount, item.currency, base) ?? 0), 0);
+    const owed = (owedToMe: boolean) => {
+        const { loans, debts } = friendsRows(owedToMe);
+        return roundMoney([...loans, ...debts].reduce((sum, row) => sum + (demoConvert(row.remainingAmount, row.currency, base) ?? 0), 0));
+    };
     const household: NetWorthHousehold | null = db.family
         ? {
               currency: db.family.currency,
@@ -1454,18 +1528,7 @@ export function netWorthOverview(scope?: string | null): NetWorthOverview {
         investments: shown.investments,
         investmentsWithoutQuote: 0,
         ...worthBuckets(shown),
-        friendsBalance: foyer
-            ? { receivable: 0, payable: 0 }
-            : {
-                  receivable: roundMoney(
-                      owed(db.sharedDebts.filter((item) => item.role === 'creditor' && item.status !== 'canceled')) +
-                          owed(db.personalLoans.filter((item) => item.direction === 'pret' && item.status === 'active'))
-                  ),
-                  payable: roundMoney(
-                      owed(db.sharedDebts.filter((item) => item.role === 'debtor' && item.status !== 'canceled')) +
-                          owed(db.personalLoans.filter((item) => item.direction === 'emprunt' && item.status === 'active'))
-                  )
-              },
+        friendsBalance: foyer ? { receivable: 0, payable: 0 } : { receivable: owed(true), payable: owed(false) },
         converted: shown.converted,
         excluded: [],
         lastSnapshot: foyer

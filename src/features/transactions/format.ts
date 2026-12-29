@@ -1,7 +1,7 @@
 import { formatAccountBalance, withAmountSign } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import { sanitizeTagPublicIds } from '@/features/tags/format';
-import { matchesSearchTokens } from '@/utils/helpers/text-search';
+import { matchesSearchWords, searchWords } from '@/utils/helpers/search-words';
 import { todayInTimeZone } from '@/utils/helpers/today';
 import type { MovementSens, Transaction, TransactionFile, TransactionMovement, TransactionType } from '@/features/transactions/types';
 import { TRANSACTION_FILES_MAX } from '@/features/transactions/types';
@@ -70,7 +70,7 @@ export function movementForAccount(
 export function sourceAccountPublicId(transaction: Pick<Transaction, 'type' | 'movements'>): string | null {
     const debit = transaction.movements.find((m) => m.sens === 'debit');
     if (debit) return debit.accountPublicId;
-    // un transfert peut n'avoir plus que sa jambe créditée (compte de l'autre personne effacé) : source inconnue
+    // un transfert peut n'avoir plus que sa jambe créditée (l'autre part est chez une autre personne) : source inconnue
     if (transaction.type === 'transfert') return null;
     return transaction.movements[0]?.accountPublicId ?? null;
 }
@@ -171,17 +171,12 @@ export type TransactionSearchHints = {
 };
 
 export function matchesTransactionSearch(item: Transaction, needle: string, hints: TransactionSearchHints = {}): boolean {
-    const amount = item.amount;
     const parts: Array<string | null | undefined> = [
         item.label,
         item.type,
         hints.typeLabel,
         item.currency,
-        item.operationDate,
-        item.valueDate,
         item.createdByDisplayName,
-        amount == null ? null : String(amount),
-        amount == null ? null : String(amount).replace('.', ','),
         hints.amountText,
         ...(hints.accountNames ?? []),
         hints.categoryName,
@@ -190,7 +185,10 @@ export function matchesTransactionSearch(item: Transaction, needle: string, hint
         hints.paymentMethodLabel,
         ...(item.files ?? []).map((file) => file.nameOriginal)
     ];
-    return matchesSearchTokens(parts.filter((part): part is string => !!part && String(part).trim().length > 0).join(' '), needle);
+    return matchesSearchWords(
+        { text: parts.filter(Boolean).join(' '), amount: item.amount, dates: [item.operationDate, item.valueDate] },
+        searchWords(needle)
+    );
 }
 
 export function normalizeTransactionFiles(value: unknown): TransactionFile[] {

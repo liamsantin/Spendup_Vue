@@ -6,7 +6,7 @@
 import type { Account } from '@/features/accounts/types';
 import { CURRENCIES } from '@/features/accounts/types';
 import { createPublicId, demoDb } from '@/features/demo/db';
-import { todayYmd } from '@/features/demo/recurring';
+import { isOpenDue, todayYmd } from '@/features/demo/recurring';
 import { addDays, computeProjection, projectionEndDate } from '@/features/projections/engine';
 import {
     PROJECTION_AMOUNT_MAX,
@@ -41,7 +41,7 @@ import {
     type UpdateProjectionPayload
 } from '@/features/projections/types';
 import { recurringAmountAt } from '@/features/recurring-payments/price-changes';
-import type { RecurringExpense, RecurringIncome } from '@/features/recurring-payments/types';
+import type { RecurringDue, RecurringExpense, RecurringIncome } from '@/features/recurring-payments/types';
 import { AppError } from '@/utils/errors/app-error';
 
 /** Projection telle qu'enregistrée : le résultat et la date de fin se recalculent à la lecture. */
@@ -472,26 +472,36 @@ function build(
     };
 }
 
-/** Récurrences proposées (actives, personnelles, de la devise, non terminées au départ), charges puis revenus. */
+/**
+ * Récurrences proposées (actives, personnelles, de la devise, non terminées au départ), charges puis revenus. Un virement
+ * permanent reste sur les comptes de la personne : il n'y est pas. Une échéance réglée ou ignorée (`dues`) n'est plus à venir.
+ */
 export function importCandidates(
     expenses: readonly RecurringExpense[],
     incomes: readonly RecurringIncome[],
     currency: string,
     start: string,
-    horizonMonths: number
+    horizonMonths: number,
+    dues: Record<string, RecurringDue[]> = {}
 ): Candidate[] {
     const end = projectionEndDate(start, horizonMonths);
+    const upcoming = (id: string, dates: string[]) => {
+        const settled = new Set((dues[id] ?? []).filter((due) => !isOpenDue(due)).map((due) => due.scheduledAt));
+        const first = dates.findIndex((date) => !settled.has(date));
+        return first < 0 ? [] : dates.slice(first);
+    };
     const kept = <T extends RecurringExpense | RecurringIncome>(items: readonly T[]) =>
         items
             .filter((r) => r.isActive && !r.isFamily && r.currency === currency && (!r.endDate || r.endDate >= start))
             .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 
-    const fromExpenses = kept(expenses).map((e) => {
+    const outgoing = expenses.filter((e) => e.expenseType !== 'virement');
+    const fromExpenses = kept(outgoing).map((e) => {
         if (e.frequency === 'quotidien') return refused('recurringExpense', e, false, 'dailyCadence');
         const cadence = cadenceOf(e.frequency);
         const dates = datesBetween(e.startDate, e.endDate, cadence, seriesDayOf(e.startDate, e.nextDueDate), start, nextYear(end));
         const amountAt = (d: string) => round2(Math.abs(recurringAmountAt(e.plannedAmount, e.priceChanges, d)));
-        return build('recurringExpense', e, false, cadence, dates, amountAt, end);
+        return build('recurringExpense', e, false, cadence, upcoming(e.publicId, dates), amountAt, end);
     });
     const fromIncomes = kept(incomes).map((i) => {
         if (i.frequency === 'personnalise') return refused('recurringIncome', i, true, 'customCadence');
@@ -504,7 +514,7 @@ export function importCandidates(
             start,
             nextYear(end)
         );
-        return build('recurringIncome', i, true, cadence, dates, () => round2(Math.abs(i.plannedAmount)), end);
+        return build('recurringIncome', i, true, cadence, upcoming(i.publicId, dates), () => round2(Math.abs(i.plannedAmount)), end);
     });
     return [...fromExpenses, ...fromIncomes];
 }
@@ -748,9 +758,14 @@ function duplicate(source: DemoProjection): ProjectionDetail {
     return detail(copy);
 }
 
-function candidatesFor(projection: DemoProjection): Candidate[] {
+function currentCandidates(currency: string, start: string, horizonMonths: number): Candidate[] {
     const db = demoDb();
-    return importCandidates(db.recurringExpenses, db.recurringIncomes, projection.currency, projection.startDate, projection.horizonMonths);
+    const dues = { ...db.expenseDues, ...db.incomeDues };
+    return importCandidates(db.recurringExpenses, db.recurringIncomes, currency, start, horizonMonths, dues);
+}
+
+function candidatesFor(projection: DemoProjection): Candidate[] {
+    return currentCandidates(projection.currency, projection.startDate, projection.horizonMonths);
 }
 
 function routeLines(projection: DemoProjection, method: string, lineId: string | undefined, body: unknown): Result | null {
@@ -829,9 +844,7 @@ export function routeProjections(method: string, path: string, query: URLSearchP
             start = query.get('startDate') ? date(query.get('startDate'), 'La date de départ est invalide.') : todayYmd();
             horizon = normalizeHorizon(query.get('horizonMonths') ?? 12);
         }
-        const items = importCandidates(db.recurringExpenses, db.recurringIncomes, currency, start, horizon).map((c) =>
-            candidateResponse(c, imported.has(c.publicId))
-        );
+        const items = currentCandidates(currency, start, horizon).map((c) => candidateResponse(c, imported.has(c.publicId)));
         return ok({ currency, startDate: start, horizonMonths: horizon, items } satisfies ProjectionImportCandidateList);
     }
 

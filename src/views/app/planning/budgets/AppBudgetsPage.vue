@@ -16,6 +16,7 @@ import type { BudgetPeriode } from '@/features/budgets/types';
 import BudgetDetail, { type BudgetDetailTab } from '@/features/budgets/components/BudgetDetail.vue';
 import { budgetPublicIdFromPath } from '@/features/budgets/paths';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
+import { useFamilyManagement } from '@/features/family/sharing';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
@@ -31,6 +32,7 @@ function openSend(preselected: string[]) {
 }
 
 const { t, locale } = useI18n();
+const { canManage } = useFamilyManagement();
 const route = useRoute();
 const router = useRouter();
 const store = useBudgetsStore();
@@ -221,7 +223,7 @@ if (!categoriesStore.initialized) {
                 {{ t('budgetsPage.actions.send') }}
             </button>
             <button
-                v-if="!notFound && detailItem"
+                v-if="!notFound && detailItem && canManage(detailItem)"
                 type="button"
                 class="su-btn su-btn--ink"
                 :disabled="store.acting"

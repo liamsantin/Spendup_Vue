@@ -9,6 +9,7 @@ import { PencilIcon, TrashIcon } from 'vue-tabler-icons';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { dayOfYmd, formatShortDayMonth, formatSignedPlannedAmount, isExpenseTemplate } from '@/features/recurring-payments/format';
 import { recurringTypeVisual } from '@/features/recurring-payments/components/list/recurring-icons';
+import { recurringCurrentAmount } from '@/features/recurring-payments/price-changes';
 import type { RecurringExpense, RecurringIncome, RecurringKind } from '@/features/recurring-payments/types';
 import TagChips from '@/features/tags/components/list/TagChips.vue';
 
@@ -65,7 +66,7 @@ const nextLabel = computed(() =>
 );
 
 const amountLabel = computed(() =>
-    formatSignedPlannedAmount(props.template.plannedAmount, props.kind, props.template.currency, locale.value)
+    formatSignedPlannedAmount(recurringCurrentAmount(props.template), props.kind, props.template.currency, locale.value)
 );
 
 const subLabel = computed(() => {

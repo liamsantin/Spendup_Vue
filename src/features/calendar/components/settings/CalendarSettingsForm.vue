@@ -9,6 +9,7 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { accountsApi } from '@/features/accounts/api';
+import { isOwnActiveAccount } from '@/features/accounts/rights';
 import { calendarApi } from '@/features/calendar/api';
 import { useCalendarPreferences } from '@/features/calendar/composables/useCalendarPreferences';
 import {
@@ -160,7 +161,7 @@ async function reload() {
         calendars.value = list.items
             .filter((item) => !isSubscriptionCalendar(item))
             .map((item) => ({ title: item.name, value: item.publicId }));
-        accounts.value = accountList.items.filter((a) => a.isActive !== false).map((a) => ({ title: a.name, value: a.publicId }));
+        accounts.value = accountList.items.filter(isOwnActiveAccount).map((a) => ({ title: a.name, value: a.publicId }));
         const next = toDraft(prefs);
         draft.value = next;
         baseline.value = snapshot(next);

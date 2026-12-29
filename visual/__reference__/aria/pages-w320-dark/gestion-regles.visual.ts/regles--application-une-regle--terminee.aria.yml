@@ -1,51 +1,8 @@
 - link "Aller au contenu":
   - /url: "#main-content"
-- dialog "Menu":
-  - navigation "Menu":
-    - link "Spend.Up":
-      - /url: /
-    - button "Fermer le menu"
-    - list:
-      - listitem:
-        - link "Tableau de bord":
-          - /url: /app
-      - listitem:
-        - button "Finances"
-      - listitem:
-        - button "Récurrences"
-      - listitem:
-        - button "Planification"
-      - listitem:
-        - button "Patrimoine"
-      - listitem:
-        - button "Référentiels" [expanded]
-        - list:
-          - listitem:
-            - link "Catégories":
-              - /url: /app/gestion/categories
-          - listitem:
-            - link "Tiers":
-              - /url: /app/gestion/tiers
-          - listitem:
-            - link "Tags":
-              - /url: /app/gestion/tags
-          - listitem:
-            - link "Règles":
-              - /url: /app/gestion/regles
-          - listitem:
-            - link "Fichiers":
-              - /url: /app/gestion/files
-          - listitem:
-            - link "Contrats":
-              - /url: /app/gestion/contrats
-      - listitem:
-        - button "Réseau"
-    - list:
-      - listitem:
-        - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -108,8 +65,11 @@
   - button "Ajouter"
   - button "Planning"
   - button "Menu"
-- status
+- status: Règles appliquées.
 - alert
+- paragraph: Règles appliquées.
+- button "Annuler"
+- button "Fermer"
 - dialog "Appliquer « Courses Migros »":
   - heading "Appliquer « Courses Migros »" [level=2]
   - text: Seules vos propres transactions sont concernées. Par défaut, seuls les champs vides sont remplis.

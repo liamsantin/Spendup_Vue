@@ -1,32 +1,8 @@
 - link "Aller au contenu":
   - /url: "#main-content"
-- dialog "Menu":
-  - navigation "Menu":
-    - link "Spend.Up":
-      - /url: /
-    - button "Fermer le menu"
-    - list:
-      - listitem:
-        - link "Tableau de bord":
-          - /url: /app
-      - listitem:
-        - button "Finances"
-      - listitem:
-        - button "Récurrences"
-      - listitem:
-        - button "Planification"
-      - listitem:
-        - button "Patrimoine"
-      - listitem:
-        - button "Référentiels"
-      - listitem:
-        - button "Réseau"
-    - list:
-      - listitem:
-        - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -70,16 +46,20 @@
   - text: CHF
   - paragraph: /Montant mensuel de votre extrait de compte AVS\. La 13e rente est ajoutée au calcul \(× \d+ \/ \d+\)\./
   - text: Votre certificat LPP indique
+  - 'button "Certificat de prévoyance : Document que votre caisse de pension vous remet chaque année pour résumer votre situation dans le 2e pilier."'
   - combobox "Votre certificat LPP indique": Seulement mon avoir actuel
   - text: Avoir de vieillesse actuel
+  - 'button "Avoir de vieillesse : Capital épargné à votre nom dans votre caisse de pension (2e pilier), intérêts compris."'
   - textbox "Avoir de vieillesse actuel"
   - text: CHF
   - paragraph: Avoir LPP d’aujourd’hui, selon votre certificat. Il est projeté jusqu’à l’âge de référence au minimum légal, avec votre salaire.
   - text: Taux de conversion de votre caisse (%)
+  - 'button "Taux de conversion : Pourcentage qui transforme le capital épargné dans votre caisse de pension en rente annuelle au moment de la retraite."'
   - textbox "Taux de conversion de votre caisse (%)":
     - /placeholder: "6.8"
   - paragraph: Celui de votre caisse. Laissez vide pour le minimum légal de la part obligatoire.
   - text: Capital 3e pilier a
+  - 'button "3e pilier (3a) : Épargne de retraite privée et facultative, déductible du revenu imposable jusqu’à un maximum annuel, mais en principe bloquée."'
   - textbox "Capital 3e pilier a"
   - text: CHF
   - paragraph: Total de vos avoirs 3a, actuel ou projeté. Laissez vide si vous n’en avez pas.

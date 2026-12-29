@@ -12,6 +12,7 @@ import { getErrorMessage } from '@/utils/errors/app-error';
 import { resolveCategoryIcon } from '@/features/categories/icons';
 import { DEFAULT_CATEGORY_PLAN, type CategoryPlanNodeDef } from '@/features/categories/plans';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
+import { inScope } from '@/features/family/scope';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -62,7 +63,7 @@ function normalizeLabel(value: string): string {
 
 function rootAlreadyPresent(name: string, type: CategoryPlanNodeDef['type']): boolean {
     const needle = normalizeLabel(name);
-    return store.items.some((item) => item.type === type && normalizeLabel(item.name) === needle);
+    return store.items.some((item) => inScope(item, false) && item.type === type && normalizeLabel(item.name) === needle);
 }
 
 const shopItems = computed<ShopItem[]>(() =>

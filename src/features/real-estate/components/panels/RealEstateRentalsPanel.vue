@@ -14,10 +14,15 @@ import RealEstateRentalFormModal from '@/features/real-estate/components/modals/
 import RealEstatePanelFrame from '@/features/real-estate/components/panels/RealEstatePanelFrame.vue';
 import RealEstateRowMenu from '@/features/real-estate/components/panels/RealEstateRowMenu.vue';
 
-const props = defineProps<{
-    assetPublicId: string;
-    currency: string;
-}>();
+const props = withDefaults(
+    defineProps<{
+        assetPublicId: string;
+        currency: string;
+        /** Faux : lecture seule (bien du foyer, simple membre). */
+        canManage?: boolean;
+    }>(),
+    { canManage: true }
+);
 
 const { t, locale } = useI18n();
 const store = useRealEstateStore();
@@ -79,6 +84,7 @@ watch(
         :empty-text="emptyText"
         :error="errorText"
         :disabled="store.acting"
+        :can-add="canManage"
         @add="panel.openCreate"
         @dismiss="panel.dismissError"
     >
@@ -116,7 +122,12 @@ watch(
                     <td class="is-num">{{ money(rental.deposit, rental.currency) }}</td>
                     <td :class="statusTone(rental.status)">{{ t(`realEstatePage.rentalStatuses.${rental.status}`) }}</td>
                     <td class="is-actions">
-                        <RealEstateRowMenu :disabled="store.acting" @edit="panel.openEdit(rental)" @delete="panel.requestDelete(rental)" />
+                        <RealEstateRowMenu
+                            v-if="canManage"
+                            :disabled="store.acting"
+                            @edit="panel.openEdit(rental)"
+                            @delete="panel.requestDelete(rental)"
+                        />
                     </td>
                 </tr>
             </tbody>

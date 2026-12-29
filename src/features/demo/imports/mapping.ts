@@ -3,11 +3,11 @@
  * Portage de `Application/Imports/ImportMappings.cs` de l'API, pour un CSV.
  */
 import type { ImportMapping, ImportMappingColumns, ImportMappingField } from '@/features/imports/types';
-import { normalizeEncodingName, parseSeparator, refuse, separatorToApi, type ImportTable } from '@/features/demo/imports/csv';
+import { normalizeEncodingName, parseSeparator, refuse, separatorToApi, type ImportTable } from '@/features/imports/reading/csv';
 import { IMPORT_FIELDS } from '@/features/demo/imports/headers';
 import { AUTO_MAPPING_SPEC, type ImportInterpretation, type ImportMappingSpec } from '@/features/demo/imports/interpreter';
-import { isBlank, normalizeText, trimNet } from '@/features/demo/imports/text';
-import { isValidDateFormat } from '@/features/demo/imports/values';
+import { isBlank, normalizeText, trimNet } from '@/features/imports/reading/text';
+import { isValidDateFormat } from '@/features/imports/reading/values';
 
 export const MAX_COLUMN_REFERENCE_LENGTH = 150;
 

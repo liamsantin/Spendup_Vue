@@ -13,6 +13,8 @@ import {
     isDueSettled,
     type UpcomingDueSort
 } from '@/features/recurring-payments/format';
+import { ConvertedTotalNote } from '@/features/exchange-rates';
+import { useRecurringTotals } from '@/features/recurring-payments/composables/useRecurringTotals';
 import { recurringTypeVisual } from '@/features/recurring-payments/components/list/recurring-icons';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import type { RecurringUpcomingRow } from '@/features/recurring-payments/types';
@@ -42,6 +44,12 @@ function parseYmd(value: string): Date | null {
     return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
 }
 
+const netOf = (row: RecurringUpcomingRow) => ({
+    amount: row.kind === 'income' ? row.due.plannedAmount : -row.due.plannedAmount,
+    currency: row.currency
+});
+const { currency, usedRates, totalOf, totalLabel } = useRecurringTotals(() => props.rows.map(netOf));
+
 const days = computed<Day[]>(() => {
     const groups = new Map<string, RecurringUpcomingRow[]>();
     for (const row of props.rows) {
@@ -55,15 +63,17 @@ const days = computed<Day[]>(() => {
     const monthFormat = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'short' });
     return [...groups.entries()].map(([key, rows]) => {
         const date = parseYmd(key);
-        const net = rows.reduce((sum, row) => sum + (row.kind === 'income' ? row.due.plannedAmount : -row.due.plannedAmount), 0);
+        const nets = rows.map(netOf);
         const weekday = date ? `${weekdayFormat.format(date)} · ${monthFormat.format(date)}` : '';
         return {
             key,
             dayNumber: key.slice(8, 10).replace(/^0/, ''),
             weekday: weekday.charAt(0).toUpperCase() + weekday.slice(1),
             rows,
-            total: formatSignedPlannedAmount(net, net >= 0 ? 'income' : 'expense', rows[0].currency, locale.value),
-            totalTone: net >= 0 ? 'su-pos' : 'su-neg'
+            total: totalLabel(nets, (amount, code) =>
+                formatSignedPlannedAmount(amount, amount >= 0 ? 'income' : 'expense', code, locale.value)
+            ),
+            totalTone: totalOf(nets).total >= 0 ? 'su-pos' : 'su-neg'
         };
     });
 });
@@ -158,6 +168,7 @@ function amountLabel(row: RecurringUpcomingRow): string {
                 <span class="upcoming-row__amount" :class="row.kind === 'income' ? 'su-pos' : 'su-neg'">{{ amountLabel(row) }}</span>
             </button>
         </div>
+        <ConvertedTotalNote v-if="byDay" :rates="usedRates" :currency="currency" />
     </div>
 </template>
 

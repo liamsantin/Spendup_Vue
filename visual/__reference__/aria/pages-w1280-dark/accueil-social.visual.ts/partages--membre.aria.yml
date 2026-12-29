@@ -48,7 +48,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -77,11 +77,11 @@
   - heading "Partagé avec moi" [level=2]
   - list:
     - listitem:
-      - button "Compte du ménage Compte · Foyer · editor":
+      - button "Compte du ménage Compte · Foyer · Éditeur":
         - strong: Compte du ménage
         - text: ""
     - listitem:
-      - button "Cagnotte colocation Compte prêté · Compte prêté · viewer":
+      - button "Cagnotte colocation Compte prêté · Lecteur":
         - strong: Cagnotte colocation
         - text: ""
       - button "Quitter"

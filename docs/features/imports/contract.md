@@ -1,15 +1,15 @@
 # Imports — contrat front
 
 > Code : `src/features/imports/`  
-> Statut : Live (V1, camt depuis le lot 1) · Relu : 2026-12-24  
-> Voir aussi : `features/transactions/contract.md`, `features/accounts/contract.md`, `features/recurring-payments/contract.md`, `features/notifications/contract.md`, `architecture/realtime.md`
+> Statut : Live (V1, camt depuis le lot 1) · Relu : 2026-12-25  
+> Voir aussi : `features/transactions/contract.md`, `features/accounts/contract.md`, `features/recurring-payments/contract.md`, `features/notifications/contract.md`, `architecture/realtime.md`. Autres données (comptes, tiers, budgets…) : `features/data-imports/contract.md`
 
 ## Boundaries
 
 | Couche   | Détail                                                                                                                                                      |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Routes   | `/app/finances/imports` (historique) · `/app/finances/imports/modeles` (modèles) · `/app/finances/imports/:publicId` (écran d’un import)                    |
-| Views    | `AppImportsPage` (Page Shell + onglets Historique / Modèles) · `AppImportDetailPage` (Page Shell, onglets de lignes dans le hero)                           |
+| Views    | `AppImportsPage` (Page Shell + onglets Historique / Modèles / Données) · `AppImportDetailPage` (Page Shell, onglets de lignes dans le hero)                 |
 | Nav      | Sidebar **Finances** → **Import**                                                                                                                           |
 | Store    | `useImportsStore` (split `stores/internal/` : state · crud · lines · templates · realtime · lifecycle)                                                      |
 | API      | `importsApi` / `importTemplatesApi` via **`fetchWrapper`** (`postForm` pour l’upload) — `/api/imports`, `/api/import-templates`                             |
@@ -36,7 +36,7 @@ Enveloppe `{ success, message, result }` sauf `DELETE` (`204`). `400` = message 
 
 | Méthode | Endpoint                                          | Notes                                                                                                                                                                                                                                                                                                             |
 | ------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| POST    | `/api/imports`                                    | Multipart `file`, `accountPublicId` (facultatif pour un relevé camt), `mapping` (JSON string) **ou** `importTemplatePublicId` (refusés pour un camt), `paymentMethodPublicId?` (moyen par défaut, du compte cible)                                                                                                |
+| POST    | `/api/imports`                                    | Multipart `file`, `accountPublicId` (facultatif pour un relevé camt), `mapping` (JSON string) **ou** `importTemplatePublicId` (refusés pour un camt), `paymentMethodPublicId?` (moyen par défaut, du compte cible), `dataImportPublicId?` (relevé créé par un import de données : annulé avec lui)                |
 | GET     | `/api/imports`                                    | `status`, `accountPublicId`, `page`, `pageSize` (20, max 100) — récents d’abord                                                                                                                                                                                                                                   |
 | GET     | `/api/imports/{id}`                               | `Import` (compteurs, analyse)                                                                                                                                                                                                                                                                                     |
 | GET     | `/api/imports/{id}/lines`                         | `status`, `q` (≤ 100), `sort` (`lineNumber` · `date` · `amount` · `status`, `-` = desc), 50 / 200                                                                                                                                                                                                                 |
@@ -90,7 +90,9 @@ Lignes : `validee` (écrite au commit) · `aValider` (doute : doublon, catégori
 - Commit : `unresolved > 0` → modale « N lignes seront ignorées », puis `ignoreUnresolved: true`. `balanceCheck: mismatch` **ne bloque pas**.
 - Commit : `linkedInternalTransfers` (lignes reliées à leur contrepartie sur un autre compte, hors revenus et dépenses) et `detectedRecurrences` affichés dans le résultat ; `ImportResultPanel` liste les suggestions `propose` de l’import (`RecurringSuggestionsPanel`, `GET /api/recurring-suggestions?importPublicId=`) — créer la récurrence ou ignorer. Voir `features/recurring-payments/contract.md`.
 - Échéance récurrente : rapprochée à l’analyse (`line.recurringDue`) ; la modale de ligne liste les candidates (`…/recurring-dues`) et envoie `recurringDue` (`null` = détacher). Réglée au commit.
-- Moyen de paiement : défaut choisi à l’upload (moyens du compte cible) ; valeur du fichier non reconnue → `unmatchedPaymentMethodName`, créée au commit sauf retrait explicite (`PATCH … paymentMethodPublicId: null`). Idem tiers (`unmatchedTierName`).
+- Moyen de paiement : défaut choisi à l’upload (moyens du compte cible) ; valeur du fichier non reconnue → `unmatchedPaymentMethodName`, créée au commit sauf retrait explicite (`PATCH … paymentMethodPublicId: null`). Idem tiers (`unmatchedTierName`), sauf pour un simple membre sur un compte commun : il n’ajoute rien à l’annuaire du foyer.
+- Compte commun (`isFamily`) : la modale de ligne ne propose que les catégories et tiers du foyer ; sinon, seulement les personnels.
+- `issues[].message`, `analysis.errors[].message` et la description d’un modèle fourni arrivent dans la langue de l’écran (`Accept-Language`) : affichés tels quels.
 - Alias tiers / moyens (`features/aliases`, `AliasManager`, `/api/tiers|payment-methods/{id}/aliases`) : pris en compte à la prochaine analyse. Regex : validation locale permissive (`isPlausibleDotNetRegex`), l’API (.NET) tranche.
 - « Date future » : jugée dans le **fuseau des réglages utilisateur** (`todayYmdInTimeZone`), comme l’API. Montant nul et date de valeur antérieure bloquent le PATCH alors que l’API passerait seulement la ligne en `erreur` : choix d’UX assumé.
 - Revert : confirmation avec le nombre (`counts.validated`), mention des TX retouchées et du relevé de solde retiré.
@@ -117,6 +119,10 @@ Les transactions créées ont `source: "import"` (pastille « Importée » dans 
 
 - Pas de sélection multiple de lignes (`linePublicIds`) dans l’UI : actions groupées par statut et « même libellé » depuis la modale d’une ligne.
 - Le mapping d’un modèle n’est pas éditable (nom, banque, actif seulement) : il vient de l’import d’origine.
+
+## Lecture des fichiers
+
+`imports/reading/` (`csv.ts`, `text.ts`, `values.ts`) : encodage, séparateur, dates et montants, mêmes règles que l’API. Partagé par la démo (`features/demo/imports`) et l’import de données (`features/data-imports`) : une correction profite aux deux.
 
 ## Tests critiques
 

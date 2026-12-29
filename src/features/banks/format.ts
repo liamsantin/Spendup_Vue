@@ -27,6 +27,11 @@ export function isResolvableIban(value: string | null | undefined): boolean {
     return (BANK_RESOLVABLE_IBAN_COUNTRIES as readonly string[]).includes(iban.slice(0, 2));
 }
 
+/** Numéro de clearing d'un IBAN CH / LI complet, sinon `null`. Il suffit à retrouver la banque, sans envoyer l'IBAN. */
+export function iidOfIban(value: string | null | undefined): string | null {
+    return isResolvableIban(value) ? normalizeIban(value).slice(4, 9) : null;
+}
+
 export function bankChoiceFromTier(tier: Pick<Tier, 'publicId' | 'name' | 'bank'>): BankChoice {
     return {
         kind: 'tier',

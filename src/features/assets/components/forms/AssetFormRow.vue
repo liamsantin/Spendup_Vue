@@ -5,12 +5,16 @@
  */
 defineOptions({ name: 'AssetFormRow' });
 
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
+
 withDefaults(
     defineProps<{
         label: string;
         forId?: string;
         required?: boolean;
         hint?: string | null;
+        /** Terme du glossaire expliqué à côté du libellé. */
+        term?: string | null;
         /** Pour les champs qui n’affichent pas eux-mêmes l’erreur (date, sélecteur de tier, interrupteur). */
         error?: string | null;
     }>(),
@@ -18,6 +22,7 @@ withDefaults(
         forId: undefined,
         required: false,
         hint: null,
+        term: null,
         error: null
     }
 );
@@ -25,7 +30,10 @@ withDefaults(
 
 <template>
     <div class="asset-form-row">
-        <label class="asset-form-row__label" :for="forId"> {{ label }}<template v-if="required"> *</template> </label>
+        <div class="su-label-tip">
+            <label class="asset-form-row__label" :for="forId"> {{ label }}<template v-if="required"> *</template> </label>
+            <GlossaryTip :term="term" />
+        </div>
         <div class="asset-form-row__field">
             <slot />
             <p v-if="error" class="asset-form-row__error">{{ error }}</p>

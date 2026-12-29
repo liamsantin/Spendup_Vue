@@ -56,6 +56,7 @@ const asset = computed(() => {
     return found;
 });
 
+const canManage = computed(() => asset.value?.canManage !== false);
 const currency = computed(() => asset.value?.currency ?? '');
 const money = (amount: number) => formatAssetValue(amount, currency.value, locale.value);
 
@@ -225,7 +226,7 @@ watch(
     () => [asset.value?.publicId, route.query.edit] as const,
     ([id, edit]) => {
         if (edit !== '1' || !id) return;
-        editOpen.value = true;
+        editOpen.value = canManage.value;
         const query = { ...route.query };
         delete query.edit;
         void router.replace({ path: route.path, query });
@@ -233,7 +234,7 @@ watch(
 );
 
 function openEdit() {
-    if (!asset.value) return;
+    if (!asset.value || !canManage.value) return;
     editOpen.value = true;
 }
 
@@ -288,7 +289,12 @@ defineExpose({ openEdit, reload: loadAsset });
                 <VehicleMileagesPanel v-else-if="activeTab === 'mileages'" :asset="asset" />
                 <VehicleMaintenancesPanel v-else-if="activeTab === 'maintenances'" :asset="asset" />
                 <AssetTransactionsPanel v-else-if="activeTab === 'transactions'" :asset-public-id="asset.publicId" />
-                <AssetAttachmentsPanel v-else-if="activeTab === 'attachments'" :asset-public-id="asset.publicId" />
+                <AssetAttachmentsPanel
+                    v-else-if="activeTab === 'attachments'"
+                    :asset-public-id="asset.publicId"
+                    :can-edit="canManage"
+                    :household="asset.isFamily === true"
+                />
             </div>
 
             <AssetFormModal v-model="editOpen" :asset="asset" form-only @saved="loadAsset" />

@@ -9,6 +9,7 @@ import {
 } from '@/features/personal-loans/payload';
 import { PERSONAL_LOAN_NOT_FOUND_MESSAGE, type ListPersonalLoansQuery, type PersonalLoan } from '@/features/personal-loans/types';
 import { listCacheKey, type PersonalLoansState } from '@/features/personal-loans/stores/internal/personal-loans-state';
+import { undoable } from '@/features/undo/undo';
 
 function payloadErrorMessage(code: string): string {
     switch (code) {
@@ -216,7 +217,7 @@ export function createPersonalLoansCrud(state: PersonalLoansState) {
         clearError();
         rememberLocalMutation(publicId);
         try {
-            await personalLoansApi.remove(publicId);
+            await undoable('loanDeleted', (undoId) => personalLoansApi.remove(publicId, undoId), refreshTotals);
             removeItemLocal(publicId);
             notifyDeleted(publicId);
             refreshTotals();

@@ -14,6 +14,7 @@ import { useCategoriesStore } from '@/features/categories/stores/categories-stor
 import { categorySelectItems } from '@/features/categories/payload';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import { inScope } from '@/features/family/scope';
 import RecurringTemplateForm, {
     type RecurringTemplateFormFieldErrors
 } from '@/features/recurring-payments/components/forms/RecurringTemplateForm.vue';
@@ -23,17 +24,18 @@ import {
     buildUpdateExpensePayload,
     buildUpdateIncomePayload,
     emptyRecurringForm,
+    expenseToForm,
+    incomeToForm,
     isExpenseFormDirty,
-    priceChangeRows,
     isIncomeFormDirty,
     type RecurringPayloadErrorCode,
     type RecurringTemplateFormFields
 } from '@/features/recurring-payments/payload';
 import { canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
 import { isDueSettled, isExpenseTemplate, todayLocalYmd } from '@/features/recurring-payments/format';
-import { sanitizeTagPublicIds } from '@/features/tags/format';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
+import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
 import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
 import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
@@ -55,11 +57,10 @@ import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 import {
     RECURRING_EXPENSE_FREQUENCIES,
-    RECURRING_EXPENSE_SETTLED_DUE_STATUS,
     RECURRING_EXPENSE_TYPES,
     RECURRING_INCOME_FREQUENCIES,
-    RECURRING_INCOME_SETTLED_DUE_STATUS,
     RECURRING_INCOME_TYPES,
+    RECURRING_SETTLED_DUE_STATUSES,
     type RecurringExpense,
     type RecurringExpenseType,
     type RecurringIncome,
@@ -166,11 +167,17 @@ const documentProposalText = computed(() => {
 /** Tiers du créancier ou de l'assureur : retrouvé par IBAN ou nom, sinon créé (avec son IBAN) au clic « Appliquer ». */
 async function tierFor(name: string | null, iban: string | null): Promise<string | null> {
     if (!name && !iban) return null;
-    const known =
-        matchTier(await tiersStore.searchForPicker(name ?? ''), name, iban) ?? matchTier(await tiersStore.searchForPicker(''), name, iban);
+    // dans l'annuaire du foyer pour une charge commune, sinon dans le sien
+    const find = async (term: string) =>
+        matchTier(
+            (await tiersStore.searchForPicker(term)).filter((tier) => inScope(tier, form.family)),
+            name,
+            iban
+        );
+    const known = (await find(name ?? '')) ?? (await find(''));
     if (known) return known.publicId;
     if (!name) return null;
-    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name, iban: iban ?? '' });
+    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name, iban: iban ?? '', family: form.family });
     return created.publicId;
 }
 
@@ -220,7 +227,11 @@ const editExpense = ref<RecurringExpense | null>(null);
 /** D1 : une charge d'assurance liée à un contrat lit son numéro de police et ses dates sur le contrat. */
 const insuranceContract = computed(() => (editExpense.value ? contractsStore.findForExpense(editExpense.value.publicId) : null));
 const editIncome = ref<RecurringIncome | null>(null);
-const accountLocked = ref(false);
+/** Une échéance réglée fige les comptes, sauf celui que la personne ne voit plus : elle en choisit un autre. */
+const settled = ref(false);
+const isKnownAccount = (publicId?: string | null) => accountsStore.accounts.some((item) => item.publicId === publicId);
+const accountLocked = computed(() => settled.value && isKnownAccount((editExpense.value ?? editIncome.value)?.accountPublicId));
+const targetLocked = computed(() => settled.value && isKnownAccount(editExpense.value?.targetAccountPublicId));
 const resolvedKind = ref<RecurringKind>('expense');
 const createStep = ref<'kind' | 'type' | 'form'>('form');
 const pickingKind = computed(() => !isEdit.value && createStep.value === 'kind');
@@ -378,49 +389,6 @@ function clearFieldErrors() {
     fieldErrors.priceChanges = null;
 }
 
-function fillFromExpense(item: RecurringExpense) {
-    Object.assign(form, emptyRecurringForm('expense', item.accountPublicId));
-    form.name = item.name;
-    form.expenseType = item.expenseType as RecurringTemplateFormFields['expenseType'];
-    form.expenseFrequency = item.frequency as RecurringTemplateFormFields['expenseFrequency'];
-    form.plannedAmount = String(item.plannedAmount);
-    form.startDate = item.startDate;
-    form.endDate = item.endDate;
-    form.isActive = item.isActive;
-    form.paymentMethodPublicId = item.paymentMethodPublicId ?? '';
-    form.categoryPublicId = item.categoryPublicId ?? '';
-    form.tierPublicId = item.tierPublicId ?? '';
-    form.tagPublicIds = sanitizeTagPublicIds(item.tagPublicIds);
-    form.notes = item.notes ?? '';
-    const insurance = item.insurance;
-    form.insuranceType = insurance?.insuranceType ?? '';
-    form.insuranceRenewalDate = insurance?.renewalDate ?? null;
-    form.insuranceFranchise = insurance?.franchise == null ? '' : String(insurance.franchise);
-    form.insuranceGrossPremium = insurance?.grossPremium == null ? '' : String(insurance.grossPremium);
-    form.insurancePremiumSubsidy = insurance?.premiumSubsidy == null ? '' : String(insurance.premiumSubsidy);
-    form.insurancePolicyNumber = insurance?.policyNumber ?? '';
-    form.targetAccountPublicId = item.targetAccountPublicId ?? '';
-    form.priceChanges = priceChangeRows(item.priceChanges);
-    form.family = item.isFamily === true;
-}
-
-function fillFromIncome(item: RecurringIncome) {
-    Object.assign(form, emptyRecurringForm('income', item.accountPublicId));
-    form.name = item.name;
-    form.incomeType = item.incomeType as RecurringTemplateFormFields['incomeType'];
-    form.incomeFrequency = item.frequency as RecurringTemplateFormFields['incomeFrequency'];
-    form.plannedAmount = String(item.plannedAmount);
-    form.startDate = item.startDate;
-    form.endDate = item.endDate;
-    form.isActive = item.isActive;
-    form.paymentMethodPublicId = item.paymentMethodPublicId ?? '';
-    form.categoryPublicId = item.categoryPublicId ?? '';
-    form.tierPublicId = item.tierPublicId ?? '';
-    form.notes = item.notes ?? '';
-    form.paymentDay = item.paymentDay == null ? '' : String(item.paymentDay);
-    form.family = item.isFamily === true;
-}
-
 function setFamilyShared(value: boolean) {
     form.family = value;
     if (!writableAccounts.value.some((item) => item.publicId === form.accountPublicId)) {
@@ -431,17 +399,19 @@ function setFamilyShared(value: boolean) {
     if (form.categoryPublicId && !categoryItems.value.some((item) => item.value === form.categoryPublicId)) {
         form.categoryPublicId = '';
     }
+    form.tierPublicId = '';
 }
 
-async function detectAccountLock(kind: RecurringKind, publicId: string) {
+/** Une échéance réglée fige le compte. Lue à part : la liste du store est celle de l'onglet Échéances. */
+async function detectSettled(kind: RecurringKind, publicId: string) {
+    const api = kind === 'expense' ? recurringExpensesApi : recurringIncomesApi;
     try {
-        const dues = await store.loadDues(kind, publicId, {
-            status: kind === 'expense' ? RECURRING_EXPENSE_SETTLED_DUE_STATUS : RECURRING_INCOME_SETTLED_DUE_STATUS,
-            pageSize: 1
-        });
-        accountLocked.value = dues.some((due) => isDueSettled(due, kind));
+        const pages = await Promise.all(
+            RECURRING_SETTLED_DUE_STATUSES[kind].map((status) => api.listDues(publicId, { status, pageSize: 1 }))
+        );
+        settled.value = pages.some((page) => page.items.some((due) => isDueSettled(due, kind)));
     } catch {
-        accountLocked.value = false;
+        settled.value = false;
     }
 }
 
@@ -469,21 +439,21 @@ async function resetForm() {
     documentReading.clear();
     localError.message = null;
     clearFieldErrors();
-    accountLocked.value = false;
+    settled.value = false;
     const expense = editExpense.value;
     const income = editIncome.value;
     if (expense) {
         resolvedKind.value = 'expense';
         createStep.value = 'form';
-        fillFromExpense(expense);
-        await detectAccountLock('expense', expense.publicId);
+        Object.assign(form, expenseToForm(expense));
+        await detectSettled('expense', expense.publicId);
         return;
     }
     if (income) {
         resolvedKind.value = 'income';
         createStep.value = 'form';
-        fillFromIncome(income);
-        await detectAccountLock('income', income.publicId);
+        Object.assign(form, incomeToForm(income));
+        await detectSettled('income', income.publicId);
         return;
     }
     if (props.kind) {
@@ -642,6 +612,7 @@ async function onSave() {
                     :category-items="categoryItems"
                     :field-errors="fieldErrors"
                     :account-locked="accountLocked"
+                    :target-locked="targetLocked"
                     :pause-hint="t('recurrencesPage.form.pauseHint')"
                     :insurance-contract="insuranceContract"
                 />

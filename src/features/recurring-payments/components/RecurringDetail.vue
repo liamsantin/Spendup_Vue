@@ -35,7 +35,8 @@ import { LAMAL_COMPARISON_PATH } from '@/features/insurance/lamal';
 import ContractExpenseBlock from '@/features/contracts/components/ContractExpenseBlock.vue';
 import { groupTransactionsWithFiles, listAllLinkedTransactions } from '@/features/recurring-payments/linked-transaction-files';
 import type { RecurringDetailTab } from '@/features/recurring-payments/paths';
-import { canConfirmRecurringOnAccount } from '@/features/recurring-payments/rights';
+import { useFamilyManagement } from '@/features/family/sharing';
+import { canConfirmRecurringOnAccount, canEditRecurring } from '@/features/recurring-payments/rights';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import type { RecurringDue, RecurringKind } from '@/features/recurring-payments/types';
 import LinkedTransactionFiles from '@/features/transactions/components/LinkedTransactionFiles.vue';
@@ -59,6 +60,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
+const { canManage } = useFamilyManagement();
 const accountsStore = useAccountsStore();
 const store = useRecurringPaymentsStore();
 
@@ -89,7 +91,12 @@ const income = computed(() => (template.value && !isExpenseTemplate(template.val
 const dues = computed(() => {
     void store.duesEpoch;
     const loaded = store.getDues(props.kind, props.publicId);
-    if (loaded.length) return loaded;
+    if (loaded.length) {
+        // une échéance encore ouverte reste proposée (confirmer, lier) même plus ancienne que les pages chargées
+        const known = new Set(loaded.map((due) => due.publicId));
+        const open = (template.value?.upcomingDues ?? []).filter((due) => !known.has(due.publicId) && isDueOpen(due, props.kind));
+        return [...open, ...loaded];
+    }
     if (visibleDues.value.length && visibleDuesFor.value === props.publicId.trim()) return visibleDues.value;
     return template.value?.upcomingDues ?? [];
 });
@@ -101,10 +108,24 @@ const dueGroups = computed(() => {
     ].filter((group) => group.items.length);
 });
 
+const hasMoreDues = computed(() => store.hasMoreDues(props.kind, props.publicId));
+
+async function loadMoreDues() {
+    localError.value = null;
+    try {
+        await store.loadMoreDues(props.kind, props.publicId);
+    } catch (e: unknown) {
+        localError.value = getErrorMessage(e);
+    }
+}
+
 const account = computed(() =>
     template.value ? (accountsStore.accounts.find((item) => item.publicId === template.value!.accountPublicId) ?? null) : null
 );
 const canConfirm = computed(() => canConfirmRecurringOnAccount(account.value));
+const canEdit = computed(
+    () => !!template.value && canManage(template.value) && canEditRecurring(template.value.accountPublicId, accountsStore.accounts)
+);
 const linkableDues = computed(() => dues.value.filter((due) => isDueLinkable(due, props.kind)));
 const canLinkTransactions = computed(() => canConfirm.value && linkableDues.value.length > 0);
 
@@ -369,14 +390,14 @@ async function openTransaction(due: RecurringDue) {
 }
 
 function openEdit() {
-    if (template.value && canConfirm.value) editOpen.value = true;
+    if (canEdit.value) editOpen.value = true;
 }
 
 function openLink() {
     if (canLinkTransactions.value) linkOpen.value = true;
 }
 
-defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canLink: canLinkTransactions });
+defineExpose({ openEdit, openLink, reload: loadDetail, canEdit, canLink: canLinkTransactions });
 </script>
 
 <template>
@@ -525,6 +546,11 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                         </div>
                     </section>
                 </div>
+                <div v-if="hasMoreDues" class="su-more">
+                    <button type="button" class="su-btn su-btn--ghost" :disabled="store.loadingDues" @click="loadMoreDues">
+                        {{ t('recurrencesPage.loadMore') }}
+                    </button>
+                </div>
             </div>
 
             <!-- ── Justificatifs ── -->
@@ -545,7 +571,8 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                 v-else-if="tab === 'attachments'"
                 :source="attachmentSource"
                 :title="t('recurrencesPage.detail.filesOnTemplate')"
-                :can-edit="canConfirm"
+                :can-edit="canConfirm && canManage(template)"
+                :household="template.isFamily === true"
             >
                 <template #default="{ openFile }">
                     <section class="entity-attachments__block">

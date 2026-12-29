@@ -41,7 +41,7 @@ export const paymentMethodsApi = {
         return fetchWrapper.put(`/api/payment-methods/${encodeURIComponent(publicId)}`, body) as Promise<PaymentMethod>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/payment-methods/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/payment-methods/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

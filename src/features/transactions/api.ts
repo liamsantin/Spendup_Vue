@@ -1,3 +1,4 @@
+import { attachReadable } from '@/features/files/household-pieces';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type { DetectInternalTransfersResult, TransactionInternalTransfer } from '@/features/transactions/internal-transfers';
 import type { LinkReimbursementPayload, ReimbursementCandidate, TransactionReimbursements } from '@/features/transactions/reimbursements';
@@ -69,7 +70,7 @@ export const transactionsApi = {
     },
 
     create(body: CreateTransactionPayload) {
-        return fetchWrapper.post('/api/transactions', body) as Promise<Transaction>;
+        return attachReadable(() => fetchWrapper.post('/api/transactions', body) as Promise<Transaction>);
     },
 
     update(publicId: string, body: UpdateTransactionPayload) {
@@ -77,9 +78,11 @@ export const transactionsApi = {
     },
 
     /** `unlockPeriod` confirme la suppression dans une période verrouillée. */
-    remove(publicId: string, unlockPeriod = false) {
+    remove(publicId: string, unlockPeriod = false, undoId?: string) {
         return fetchWrapper.delete(
-            `/api/transactions/${encodeURIComponent(publicId)}${unlockPeriod ? '?unlockPeriod=true' : ''}`
+            `/api/transactions/${encodeURIComponent(publicId)}${unlockPeriod ? '?unlockPeriod=true' : ''}`,
+            undefined,
+            { undoId }
         ) as Promise<void>;
     },
 
@@ -97,8 +100,10 @@ export const transactionsApi = {
     },
 
     /** Retire la ventilation du lecteur ; la transaction garde la catégorie de la plus grosse part. */
-    clearSplit(txPublicId: string) {
-        return fetchWrapper.delete(`/api/transactions/${encodeURIComponent(txPublicId)}/split`) as Promise<TransactionSplitResult>;
+    clearSplit(txPublicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/transactions/${encodeURIComponent(txPublicId)}/split`, undefined, {
+            undoId
+        }) as Promise<TransactionSplitResult>;
     },
 
     reimbursements(txPublicId: string) {
@@ -152,9 +157,9 @@ export const transactionsApi = {
     },
 
     attachFile(txPublicId: string, filePublicId: string) {
-        return fetchWrapper.post(`/api/transactions/${encodeURIComponent(txPublicId)}/files`, {
-            filePublicId
-        }) as Promise<Transaction>;
+        return attachReadable(
+            () => fetchWrapper.post(`/api/transactions/${encodeURIComponent(txPublicId)}/files`, { filePublicId }) as Promise<Transaction>
+        );
     },
 
     detachFile(txPublicId: string, filePublicId: string) {

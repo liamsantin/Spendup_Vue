@@ -32,6 +32,8 @@ import type { TierFormFields, TierVaultField } from '@/features/tiers/payload';
 import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 export type TierFormFieldErrors = {
     name?: string | null;
@@ -437,7 +439,10 @@ function toggleRole(role: TierRole) {
             </div>
         </div>
         <div class="tier-form__row">
-            <label class="tier-form__label" for="tier-form-iban">{{ t('tiersPage.form.fields.iban') }}</label>
+            <div class="su-label-tip">
+                <label class="tier-form__label" for="tier-form-iban">{{ t('tiersPage.form.fields.iban') }}</label>
+                <GlossaryTip term="iban" />
+            </div>
             <div class="tier-form__field">
                 <AppTextField
                     id="tier-form-iban"
@@ -476,6 +481,8 @@ function toggleRole(role: TierRole) {
                 />
             </div>
         </div>
+        <!-- Page Banques : la banque d'un compte est toujours un tier personnel. -->
+        <FamilyShareSwitch v-if="!isEdit && !lockIdentity" v-model="form.family" kind="tier" />
     </div>
 </template>
 
@@ -521,8 +528,14 @@ function toggleRole(role: TierRole) {
     font-size: 0.875rem;
 }
 
-.tier-form__label {
+.tier-form__label,
+.su-label-tip {
     padding-top: 10px;
+}
+
+/* le « ? » suit la ligne du texte */
+.su-label-tip .tier-form__label {
+    padding-top: 0;
 }
 
 .tier-form__label {

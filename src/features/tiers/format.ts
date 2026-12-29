@@ -216,6 +216,13 @@ export function isDuplicateTierName(name: string, items: readonly Tier[], exclud
     });
 }
 
+/** Où lever le blocage d’une suppression refusée, d’après le message du serveur (traduit dans les quatre langues). */
+export function tierDeleteBlocker(message: string): 'accounts' | 'contracts' | 'transactions' {
+    if (/in?stitut/i.test(message)) return 'accounts';
+    if (/contra[ct]|vertrag/i.test(message)) return 'contracts';
+    return 'transactions';
+}
+
 export function tierSelectItems(
     items: readonly Tier[],
     options: { noneTitle: string } = { noneTitle: '' }

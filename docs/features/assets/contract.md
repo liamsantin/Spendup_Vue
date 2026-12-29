@@ -51,16 +51,17 @@ Racine + **exactement un** détail non nul selon `type` (`vehicle`, `crypto`, `v
 - `type` et `currency` **figés** après création (PUT : devise stockée renvoyée, `type` absent). Devise omise à la création = settings.
 - Requête : seul le détail du type est envoyé. Détails obligatoires : véhicule (`brand`, `model`, `vehicleType`), crypto (`name`, `symbol` en majuscules, `quantity`), objet (`itemType`), épargne (`savingsType`), immobilier (`propertyType`, `country` 2 lettres).
 - PUT état complet avec `isActive` (`false` = cédé : reste en liste `state=sold`, sort du patrimoine net).
-- **Épargne adossée** (`savingsAccount.accountPublicId`) : comptes `isOwned && isActive && myRole === 'owner'`. La valeur est masquée dans le formulaire (elle suit le solde, `isValueFromAccount`), le PUT renvoie la valeur courante ; pas d’onglet Valorisations.
+- **Épargne adossée** (`savingsAccount.accountPublicId`) : bien personnel, comptes personnels `isOwned && isActive && myRole === 'owner'` ; bien du foyer, comptes actifs du foyer que l’on peut modifier (`myRole` autre que `viewer`). À la création, la devise de l’épargne devient celle du compte choisi et ne se choisit plus ; en modification, seuls les comptes de la devise de l’actif sont proposés. La valeur est masquée dans le formulaire (elle suit le solde, `isValueFromAccount`), le PUT renvoie la valeur courante ; pas d’onglet Valorisations.
 - Valorisations / relevés / entretiens : dates non futures (fuseau settings), valeurs ≥ 0, prochain entretien ≥ date. La dernière valorisation ne peut pas être supprimée (bouton désactivé, 400 sinon). Toute écriture refetch l’actif (`estimatedValue`, `lastValuationDate`, `currentMileage`) ; un entretien invalide les relevés.
-- Entretien : garage via `TierPicker` (tier possédé) ; `transactionPublicId` **sans sélecteur** pour l’instant : conservé tel quel en édition, `null` en création.
+- **Droits** : `canManage` faux (simple membre, bien du foyer) = lecture seule, sans menu, Modifier, ajout ni suppression sur le bien, ses valorisations, relevés, entretiens et justificatifs. Champ absent = vrai.
+- Entretien : garage via `TierPicker` (tiers du foyer pour un bien du foyer, personnel sinon) ; `transactionPublicId` **sans sélecteur** pour l’instant : conservé tel quel en édition, `null` en création.
 
 Codes d’erreur client (`AssetPayloadErrorCode`) → libellés `assetsPage.form.errors.<code>`.
 
 ## UI
 
 - `AssetsDirectory` : grille 3 colonnes (2 tablette, 1 mobile) d’`AssetListItem` ; `defineExpose({ openCreate })`.
-- `AssetListItem` : carré 36 px teinté (`assetTypeTile`), nom, « type · détail court », valeur + devise, date de dernière valorisation, « cédé » ; menu Modifier / Supprimer.
+- `AssetListItem` : carré 36 px teinté (`assetTypeTile`), nom, « type · détail court », valeur + devise, date de dernière valorisation, « cédé » ; menu Modifier / Supprimer (si `canManage`).
 - `AssetFormModal` (`modelValue`, `asset?`, `lockedType?`, `defaultType?` ; emits `update:modelValue`, `saved`) : création `AppModalBase`, fiche `AppModalTabs` : Détails · Valorisations (sauf `isValueFromAccount`) · Relevés + Entretiens (véhicule).
 - `AssetFinancingBlock` (`asset`) : dettes actives liées, restant dû et valeur nette dans la devise de l’actif ; les autres devises sont converties au cours du jour (`useConvertedTotal`), cours et montants sans cours connu dits par `ConvertedTotalNote`.
 - `AssetValuationsPanel` (`asset`) exporté pour la fiche Immobilier.

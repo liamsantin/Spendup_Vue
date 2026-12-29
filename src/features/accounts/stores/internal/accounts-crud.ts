@@ -18,6 +18,7 @@ import {
     isVaultActiveForWrites
 } from '@/features/accounts/vault-fields';
 import { withFreshPublicId } from '@/features/vault/public-id';
+import { undoable } from '@/features/undo/undo';
 
 function normalizeAccount(account: Account): Account {
     return {
@@ -215,12 +216,13 @@ export function createAccountsCrud(state: AccountsState) {
 
     /**
      * Coffre ouvert et champs du socle saisis : le client choisit le `publicId`, chiffre avec cet AAD et
-     * envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Sinon, POST en clair.
+     * envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Sinon, ou pour un compte du
+     * foyer que chaque membre doit pouvoir lire, POST en clair.
      * @param payload Payload de création en clair.
      * @returns Le compte créé, champs déchiffrés.
      */
     async function createAccountWithVault(payload: CreateAccountPayload): Promise<Account> {
-        if (!hasSensitiveCreateFields(payload) || !(await isVaultActiveForWrites())) {
+        if (payload.family || !hasSensitiveCreateFields(payload) || !(await isVaultActiveForWrites())) {
             return prepareAccount(await accountsApi.create(payload));
         }
         const created = await withFreshPublicId(async (publicId) => {
@@ -243,8 +245,8 @@ export function createAccountsCrud(state: AccountsState) {
             const local = requireLocalAccount(accounts.value, selectedAccount.value, publicId);
             assertAccountAllowed(canEditAccount(local));
             const sanitized = sanitizeUpdateAccountPayload(local, payload);
-            // Un editor n’a pas la clé du propriétaire : il écrit en clair, comme avant.
-            const body = local.isOwned ? await encryptAccountPayload(publicId, sanitized) : sanitized;
+            // Un editor n’a pas la clé du propriétaire, et un compte du foyer se lit à plusieurs : en clair.
+            const body = local.isOwned && !local.isFamily ? await encryptAccountPayload(publicId, sanitized) : sanitized;
             const account = await prepareAccount(await accountsApi.update(publicId, body));
             upsertAccount(account);
             bumpDetailData(publicId);
@@ -284,6 +286,13 @@ export function createAccountsCrud(state: AccountsState) {
         }
     }
 
+    function reloadAfterUndo(publicId: string) {
+        return async () => {
+            await loadAccounts(true);
+            bumpDetailData(publicId);
+        };
+    }
+
     /**
      * Archive un compte (soft).
      * @param publicId Identifiant public du compte à archiver.
@@ -295,7 +304,12 @@ export function createAccountsCrud(state: AccountsState) {
         try {
             const local = requireLocalAccount(accounts.value, selectedAccount.value, publicId);
             assertAccountAllowed(canArchiveAccount(local));
-            const account = await prepareAccount(await accountsApi.archive(publicId));
+            const archived = await undoable(
+                'accountArchived',
+                (undoId) => accountsApi.archive(publicId, undoId),
+                reloadAfterUndo(publicId)
+            );
+            const account = await prepareAccount(archived);
             upsertAccount(account);
             bumpDetailData(publicId);
             return account;
@@ -318,7 +332,12 @@ export function createAccountsCrud(state: AccountsState) {
         try {
             const local = requireLocalAccount(accounts.value, selectedAccount.value, publicId);
             assertAccountAllowed(canRestoreAccount(local));
-            const account = await prepareAccount(await accountsApi.restore(publicId));
+            const restored = await undoable(
+                'accountRestored',
+                (undoId) => accountsApi.restore(publicId, undoId),
+                reloadAfterUndo(publicId)
+            );
+            const account = await prepareAccount(restored);
             upsertAccount(account);
             bumpDetailData(publicId);
             return account;

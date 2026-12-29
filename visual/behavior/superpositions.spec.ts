@@ -1004,7 +1004,7 @@ test.describe('surcouches empilées', () => {
         // Au clavier (focus visible) : ✕ puis l'aide ; l'infobulle s'ouvre après 100 ms.
         await page.keyboard.press('Tab');
         await page.keyboard.press('Tab');
-        await expect(dialog.locator('.tax-help__btn')).toBeFocused();
+        await expect(dialog.locator('.help-tip__btn')).toBeFocused();
         await expect(activeTooltip(page)).toBeVisible();
         await settle(page);
         await page.keyboard.press('Escape');

@@ -28,6 +28,7 @@
 
 - `labelContains` : au moins 2 lettres ou chiffres ; casse, accents et ponctuation ignorés côté API.
 - Au moins une action : catégorie, tier ou nature fiscale (`buildRulePayload` le vérifie avant l’API).
+- Règle du foyer (`family: true` à la création, propriétaire et admins) : catégories et tiers du foyer seulement ; elle ne s’applique qu’aux comptes communs.
 - `sens` : `debit` (dépenses), `credit` (revenus), `tous`. Le formulaire ne propose que les catégories et natures compatibles avec le sens ; l’API reste l’arbitre.
 - Montants : bornes positives, `minAmount ≤ maxAmount`, saisie « 1'000,50 » acceptée.
 - Application : toujours une simulation (`dryRun: true`) avant l’écriture ; par défaut seuls les champs vides sont remplis.

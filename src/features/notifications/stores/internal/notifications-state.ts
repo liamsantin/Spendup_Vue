@@ -34,6 +34,9 @@ export type LiveFriendChip = {
  */
 export function createNotificationsState() {
     const items = ref<AppNotification[]>([]);
+    /** Notifications reportées : lues à l'ouverture de leur liste. */
+    const snoozedItems = ref<AppNotification[]>([]);
+    const snoozedCount = ref(0);
     const unreadCount = ref(0);
     const page = ref(1);
     const pageSize = ref(DEFAULT_PAGE_SIZE);
@@ -71,7 +74,7 @@ export function createNotificationsState() {
     /** Contenu du badge (`undefined` si aucun non lu). */
     const badgeContent = computed(() => (unreadCount.value > 0 ? unreadCount.value : undefined));
     const hasMore = computed(() => items.value.length < totalCount.value);
-    const hasItems = computed(() => items.value.length > 0 || totalCount.value > 0 || unreadCount.value > 0);
+    const hasItems = computed(() => items.value.length + totalCount.value + unreadCount.value + snoozedCount.value > 0);
 
     /**
      * Applique le compteur non lus (plancher à 0).
@@ -101,8 +104,17 @@ export function createNotificationsState() {
         return true;
     }
 
+    /** Notification revenue dans la boîte : elle n'est plus parmi les reportées. */
+    function forgetSnoozed(id: number) {
+        snoozedItems.value = snoozedItems.value.filter((item) => item.id !== id);
+        snoozedCount.value = Math.max(0, snoozedCount.value - 1);
+    }
+
     return {
         items,
+        snoozedItems,
+        snoozedCount,
+        forgetSnoozed,
         unreadCount,
         page,
         pageSize,

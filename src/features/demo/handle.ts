@@ -16,19 +16,25 @@ import type { Budget, BudgetRollover, CreateBudgetPayload, UpdateBudgetPayload }
 import type { CategorizationRule, CategorizationRuleSens } from '@/features/categorization-rules/types';
 import type { CreateCategoryPayload, UpdateCategoryPayload } from '@/features/categories/types';
 import type { CreateSavingsGoalPayload, UpdateSavingsGoalPayload } from '@/features/savings-goals/types';
-import type { CreateTransactionPayload, UpdateTransactionPayload } from '@/features/transactions/types';
+import type { CreateTagPayload, UpdateTagPayload } from '@/features/tags/types';
+import type { CreateTransactionPayload, Transaction, UpdateTransactionPayload } from '@/features/transactions/types';
 import { isTransactionSort, sortTransactions } from '@/features/transactions/format';
 import { invalidPlanningFields } from '@/features/user-settings/planning';
 import type { UserSettings } from '@/features/user-settings/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
-import { mortgageOf, routeWealth } from '@/features/demo/wealth';
+import { detachExpense, refreshLiability, routeWealth } from '@/features/demo/wealth';
+import { realEstateSummary, rentedAssetOf, routeRealEstate } from '@/features/demo/real-estate';
 import { routeContracts } from '@/features/demo/contracts';
 import { routeProjections } from '@/features/demo/projections';
+import { routeNotifications } from '@/features/demo/notifications';
 import { routeExchanges } from '@/features/demo/exchanges';
 import { routeTax } from '@/features/demo/tax';
 import { routeCalendar } from '@/features/demo/calendar';
-import { routeFamily } from '@/features/demo/family';
+import { demoManagesFamily, routeFamily } from '@/features/demo/family';
+import { categoryInPlan, tierInPlan } from '@/features/demo/plan';
+import { inScope } from '@/features/family/scope';
 import { routeLegacy } from '@/features/demo/legacy';
+import { routeDataImports } from '@/features/demo/data-imports';
 import { routeImports } from '@/features/demo/imports/routes';
 import { routeBalanceSnapshots } from '@/features/demo/balance-snapshots';
 import { releaseLockedPeriods, touchesOf, type DemoMovement } from '@/features/demo/reconciliation';
@@ -50,10 +56,18 @@ import {
     duesFromIncome,
     expenseFromPayload,
     incomeFromPayload,
+    isOpenDue,
     refreshExpenseUpcoming,
     refreshIncomeUpcoming
 } from '@/features/demo/recurring';
-import type { CreateRecurringExpensePayload, CreateRecurringIncomePayload, RecurringDue } from '@/features/recurring-payments/types';
+import { duesOf, linkRecurrence, reopenDueOf, settleDueWith, type DemoDue } from '@/features/demo/recurring-links';
+import type {
+    ConfirmDueBody,
+    CreateRecurringExpensePayload,
+    CreateRecurringIncomePayload,
+    RecurringDue,
+    RecurringKind
+} from '@/features/recurring-payments/types';
 import {
     DEMO_BANKS,
     applyMovement,
@@ -72,6 +86,7 @@ import {
     refreshGoals
 } from '@/features/demo/db';
 import { demoExchangeRates, resolveDemoExchange } from '@/features/demo/exchange-rates';
+import { returnAccount, returnBudget, returnGoal } from '@/features/demo/family-return';
 import { demoMonthInsights, demoYearForecast } from '@/features/demo/insights';
 import {
     demoCompoundCreate,
@@ -90,7 +105,11 @@ import {
     demoRetirementSimulate
 } from '@/features/demo/retirement';
 import { demoLamalCompare, demoLamalContext, demoLamalDeleteSaved, demoLamalSave } from '@/features/demo/lamal';
+import { demoCountries } from '@/features/demo/countries';
 import { demoLegalParameters } from '@/features/demo/legal-parameters';
+import { demoSearch, transactionSearchTarget } from '@/features/demo/search';
+import { matchesSearchWords, searchWords } from '@/utils/helpers/search-words';
+import { undoDemoAction, withDemoUndo } from '@/features/demo/undo';
 import { demoRepaymentSimulation } from '@/features/demo/repayment';
 import { demoSavingsProjection } from '@/features/demo/savings-projection';
 import type { LamalComparisonRequest } from '@/features/insurance/lamal';
@@ -133,8 +152,10 @@ function stamp() {
  * Résout un appel domaine comme l’API, sans réseau.
  * @returns Le corps déjà dépaqueté (même contrat que `fetchWrapper`).
  */
-export function handleDemoRequest(method: string, url: string, body?: unknown): unknown {
-    const result = dispatch(method.toUpperCase(), pathOf(url), body);
+/** `undoId` : identifiant d'annulation que le front envoie à l'API dans l'en-tête `X-Undo-Id`. */
+export function handleDemoRequest(method: string, url: string, body?: unknown, undoId?: string): unknown {
+    const run = () => dispatch(method.toUpperCase(), pathOf(url), body);
+    const result = undoId ? withDemoUndo(undoId, run) : run();
     if (result.status === 204) return undefined;
     return copyOf(result.body);
 }
@@ -152,6 +173,8 @@ function copyOf(body: unknown): unknown {
 function dispatch(method: string, target: { path: string; query: URLSearchParams }, body: unknown): DemoResult {
     const { path, query } = target;
     const db = demoDb();
+    // le restant d'un passif relié à sa mensualité suit les échéances payées
+    for (const liability of db.liabilities) refreshLiability(liability);
 
     if (path === '/api/settings' && method === 'GET') return ok(db.settings);
     if (path === '/api/settings' && (method === 'PUT' || method === 'PATCH')) {
@@ -188,38 +211,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     }
     if (path === '/api/vault/migrate' && method === 'GET') return ok({ items: [], remaining: 0 });
 
-    if (path === '/api/notifications/unread-count' && method === 'GET') {
-        return ok({ unreadCount: db.notifications.filter((item) => !item.isRead).length });
-    }
-    if (path === '/api/notifications' && method === 'GET') {
-        const page = pageOf(db.notifications, query);
-        return ok({ ...page, unreadCount: db.notifications.filter((item) => !item.isRead).length });
-    }
-    if (path === '/api/notifications/read-all' && method === 'POST') {
-        const unread = db.notifications.filter((item) => !item.isRead);
-        const readAt = new Date().toISOString();
-        for (const item of unread) {
-            item.isRead = true;
-            item.readAt = readAt;
-        }
-        return ok({ markedCount: unread.length, unreadCount: 0 });
-    }
-    const notificationRead = /^\/api\/notifications\/(\d+)\/read$/.exec(path);
-    if (notificationRead && method === 'POST') {
-        const item = db.notifications.find((entry) => entry.id === Number(notificationRead[1]));
-        if (!item) return notFound('Notification introuvable.');
-        if (!item.isRead) {
-            item.isRead = true;
-            item.readAt = new Date().toISOString();
-        }
-        return ok(item);
-    }
-    if (path === '/api/notifications' && method === 'DELETE') {
-        const deletedCount = db.notifications.length;
-        db.notifications = [];
-        return ok({ deletedCount });
-    }
-
+    const notifications = routeNotifications(method, path, query, body);
+    if (notifications) return notifications;
     const tax = routeTax(method, path, body, query);
     if (tax) return tax;
     const calendar = routeCalendar(method, path, query, body);
@@ -228,6 +221,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (family) return family;
     const legacy = routeLegacy(method, path, body);
     if (legacy) return legacy;
+    const dataImports = routeDataImports(method, path, query, body, handleDemoRequest);
+    if (dataImports) return dataImports;
     const imports = routeImports(method, path, body, query);
     if (imports) return imports;
     const contracts = routeContracts(method, path, body);
@@ -236,6 +231,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (projections) return projections;
     const wealth = routeWealth(method, path, query, body);
     if (wealth) return wealth;
+    const realEstate = routeRealEstate(method, path, query, body);
+    if (realEstate) return realEstate;
     const exchanges = routeExchanges(method, path, query, body, { createCategory, createBudget, request: handleDemoRequest });
     if (exchanges) return exchanges;
     const filesResult = dispatchFiles(method, path, query, body);
@@ -260,6 +257,7 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (accountAction && method === 'POST' && accountAction.action === 'family') {
         return ok(moveAccountToFamily(accountAction.id, body as { recurrences?: { publicId?: string; action?: string }[] } | null));
     }
+    if (accountAction && method === 'POST' && accountAction.action === 'personal') return ok(returnAccount(accountAction.id));
     if (accountAction && method === 'POST' && (accountAction.action === 'archive' || accountAction.action === 'restore')) {
         return ok(setActive(accountAction.id, accountAction.action === 'restore'));
     }
@@ -272,7 +270,7 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     const reimbursements = routeReimbursements(method, path, body);
     if (reimbursements) return reimbursements;
     if (path === '/api/transactions/receipt-suggestion' && method === 'POST')
-        return ok(receiptSuggestion(body as { merchant?: string; amount?: number | null }));
+        return ok(receiptSuggestion(body as Parameters<typeof receiptSuggestion>[0]));
     if (path === '/api/transactions/internal-transfers/detect' && method === 'POST') {
         const linked = detectInternalTransfers(demoDb());
         refreshBudgets(demoDb());
@@ -336,6 +334,10 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
         return noContent();
     }
     if (path === '/api/liabilities/repayment-simulation' && method === 'POST') return ok(demoRepaymentSimulation(body as RepaymentRequest));
+    if (path === '/api/countries' && method === 'GET') return ok(demoCountries());
+    if (path === '/api/search' && method === 'GET') return ok(demoSearch(query));
+    const undo = match(path, '/api/undo/:id');
+    if (undo && method === 'POST') return ok(undoDemoAction(undo.id));
     if (path === '/api/legal-parameters' && method === 'GET')
         return ok(demoLegalParameters(query.get('year') ? Number(query.get('year')) : null));
     if (path === '/api/compound-interest/simulate' && method === 'POST')
@@ -374,6 +376,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
 
     if (path === '/api/budgets' && method === 'GET') return ok(listBudgets(query));
     if (path === '/api/budgets' && method === 'POST') return ok(createBudget(body as CreateBudgetPayload));
+    const budgetReturn = match(path, '/api/budgets/:id/personal');
+    if (budgetReturn && method === 'POST') return ok(returnBudget(budgetReturn.id));
     const budgetId = match(path, '/api/budgets/:id');
     if (budgetId && method === 'GET') return ok(findBudget(budgetId.id));
     if (budgetId && method === 'PUT') return ok(updateBudget(budgetId.id, body as UpdateBudgetPayload));
@@ -386,6 +390,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (path === '/api/savings-goals' && method === 'POST') return ok(createGoal(body as CreateSavingsGoalPayload));
     const goalProjection = match(path, '/api/savings-goals/:id/projection');
     if (goalProjection && method === 'GET') return ok(demoSavingsProjection(findGoal(goalProjection.id), query));
+    const goalReturn = match(path, '/api/savings-goals/:id/personal');
+    if (goalReturn && method === 'POST') return ok(returnGoal(goalReturn.id));
     const goalId = match(path, '/api/savings-goals/:id');
     if (goalId && method === 'GET') return ok(findGoal(goalId.id));
     if (goalId && method === 'PUT') return ok(updateGoal(goalId.id, body as UpdateSavingsGoalPayload));
@@ -395,7 +401,7 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     }
 
     if (path === '/api/assets' && method === 'GET') return ok(listAssets(query));
-    if (path === '/api/assets' && method === 'POST') return ok(createAsset(body as CreateAssetPayload));
+    if (path === '/api/assets' && method === 'POST') return ok(assetResponse(createAsset(body as CreateAssetPayload)));
     const assetResult = dispatchAsset(method, path, query, body);
     if (assetResult) return assetResult;
 
@@ -439,11 +445,13 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (path.startsWith('/api/categorization-rules')) locked();
 
     if (path === '/api/tags' && method === 'GET') return ok({ items: db.tags, totalCount: db.tags.length });
+    if (path === '/api/tags' && method === 'POST') return ok(createTag(body as CreateTagPayload));
     const tagId = match(path, '/api/tags/:id');
-    if (tagId && method === 'GET') {
-        const item = db.tags.find((row) => row.publicId === tagId.id);
-        if (!item) notFound();
-        return ok(item);
+    if (tagId && method === 'GET') return ok(findTag(tagId.id));
+    if (tagId && method === 'PUT') return ok(updateTag(tagId.id, body as UpdateTagPayload));
+    if (tagId && method === 'DELETE') {
+        removeTag(tagId.id);
+        return noContent();
     }
 
     const tierAliases = match(path, '/api/tiers/:id/aliases');
@@ -615,7 +623,7 @@ function listTransactions(query: URLSearchParams) {
     const type = query.get('type');
     const from = query.get('from');
     const to = query.get('to');
-    const search = query.get('search')?.trim().toLowerCase();
+    const search = searchWords(query.get('search') ?? '');
     if (account) items = items.filter((tx) => tx.movements.some((move) => move.accountPublicId === account));
     if (category) items = items.filter((tx) => tx.categoryPublicId === category);
     if (tag) items = items.filter((tx) => tx.tagPublicIds.includes(tag));
@@ -626,7 +634,7 @@ function listTransactions(query: URLSearchParams) {
     if (type) items = items.filter((tx) => tx.type === type);
     if (from) items = items.filter((tx) => tx.operationDate >= from);
     if (to) items = items.filter((tx) => tx.operationDate <= to);
-    if (search) items = items.filter((tx) => tx.label.toLowerCase().includes(search) || String(tx.amount ?? '').includes(search));
+    if (search.length) items = items.filter((tx) => matchesSearchWords(transactionSearchTarget(tx), search));
     // filtres appliqués par l'API avant la pagination (C-F4)
     const minAmount = query.get('minAmount');
     const maxAmount = query.get('maxAmount');
@@ -664,13 +672,13 @@ function createTransaction(body: CreateTransactionPayload) {
     const source = findAccount(body.accountPublicId);
     const target = body.type === 'transfert' && body.counterpartyAccountPublicId ? findAccount(body.counterpartyAccountPublicId) : null;
     const exchange = resolveDemoExchange(source, target, body.amount, body);
-    const tx = {
+    const tx: Transaction = {
         publicId: createPublicId(),
         type: body.type,
-        status: 'validee' as const,
-        source: 'manuelle' as const,
-        recurringExpensePublicId: body.recurringExpensePublicId ?? null,
-        recurringIncomePublicId: body.recurringIncomePublicId ?? null,
+        status: 'validee',
+        source: 'manuelle',
+        recurringExpensePublicId: null,
+        recurringIncomePublicId: null,
         duePublicId: null,
         duePlannedAmount: null,
         label: body.label,
@@ -680,8 +688,8 @@ function createTransaction(body: CreateTransactionPayload) {
         operationDate: body.operationDate,
         valueDate: body.valueDate ?? body.operationDate,
         paymentMethodPublicId: body.paymentMethodPublicId ?? null,
-        categoryPublicId: body.categoryPublicId ?? null,
-        tierPublicId: body.tierPublicId ?? null,
+        categoryPublicId: categoryInPlan(body.categoryPublicId, source.isFamily === true)?.publicId ?? null,
+        tierPublicId: tierInPlan(body.tierPublicId, source.isFamily === true)?.publicId ?? null,
         createdByUserPublicId: DEMO_USER_PUBLIC_ID,
         createdByDisplayName: 'Sacha Démo',
         createdByPhotoUrl: null,
@@ -702,6 +710,7 @@ function createTransaction(body: CreateTransactionPayload) {
     releaseLockedPeriods(db, touchesOf(tx, tx.operationDate), [], body.unlockPeriod);
     db.transactions.unshift(tx);
     applyMovement(tx, 1);
+    linkRecurrence(db, tx, body);
     refreshBudgets(db);
     refreshGoals(db);
     return tx;
@@ -737,8 +746,15 @@ function updateTransaction(id: string, body: UpdateTransactionPayload) {
     const tx = findTx(id);
     const accountId = tx.movements[0]?.accountPublicId ?? '';
     const counterparty = tx.type === 'transfert' ? tx.movements[1]?.accountPublicId : null;
-    const exchange = resolveDemoExchange(findAccount(accountId), counterparty ? findAccount(counterparty) : null, body.amount, body);
-    const movements = buildMovements(tx.type, accountId, body.amount, counterparty, exchange?.counterpartyAmount);
+    const source = findAccount(accountId);
+    const category = categoryInPlan(body.categoryPublicId, source.isFamily === true);
+    const tier = tierInPlan(body.tierPublicId, source.isFamily === true);
+    const exchange = resolveDemoExchange(source, counterparty ? findAccount(counterparty) : null, body.amount, body);
+    const movements =
+        tx.type === 'transfert' && !counterparty
+            ? // part d'un virement dont l'autre compte est resté au foyer
+              [{ accountPublicId: accountId, amount: body.amount, sens: tx.movements[0].sens }]
+            : buildMovements(tx.type, accountId, body.amount, counterparty, exchange?.counterpartyAmount);
     const moved = tx.operationDate !== body.operationDate || movements.some((move, i) => move.amount !== tx.movements[i]?.amount);
     if (moved) {
         const touches = [...touchesOf(tx, tx.operationDate), ...touchesOf({ movements }, body.operationDate)];
@@ -751,10 +767,9 @@ function updateTransaction(id: string, body: UpdateTransactionPayload) {
     tx.operationDate = body.operationDate;
     tx.valueDate = body.valueDate;
     tx.paymentMethodPublicId = body.paymentMethodPublicId;
-    tx.categoryPublicId = body.categoryPublicId;
-    tx.tierPublicId = body.tierPublicId;
-    tx.recurringExpensePublicId = body.recurringExpensePublicId;
-    tx.recurringIncomePublicId = body.recurringIncomePublicId;
+    tx.categoryPublicId = category?.publicId ?? null;
+    tx.tierPublicId = tier?.publicId ?? null;
+    linkRecurrence(db, tx, body);
     tx.savingsGoalPublicId = body.savingsGoalPublicId;
     tx.assetPublicId = body.assetPublicId;
     tx.tagPublicIds = body.tagPublicIds ?? [];
@@ -777,6 +792,7 @@ function removeTransaction(id: string, unlockPeriod: boolean) {
     const tx = findTx(id);
     releaseLockedPeriods(db, touchesOf(tx, tx.operationDate), [], unlockPeriod);
     applyMovement(tx, -1);
+    reopenDueOf(db, tx);
     db.transactions = db.transactions.filter((item) => item.publicId !== id);
     refreshBudgets(db);
     refreshGoals(db);
@@ -802,6 +818,8 @@ function dispatchFiles(method: string, path: string, query: URLSearchParams, bod
         const family = form?.get('family') === 'true';
         return ok(uploadDemoFile(readUploadedFile(body), typeof preferred === 'string' ? preferred : null, family));
     }
+    // la démo n'a pas de Coffre : rien à ouvrir pour le foyer
+    if (path === '/api/files/to-open' && method === 'GET') return ok({ publicIds: [] });
     const content = match(path, '/api/files/:id/content');
     if (content && method === 'GET') return ok(demoFileContent(content.id));
     if (content && method === 'DELETE') {
@@ -1067,10 +1085,16 @@ function assertRecurrenceAccount(family: boolean, accountPublicId: string) {
     if (!family && account.isFamily === true) throw new AppError('Une récurrence personnelle ne peut pas viser un compte du foyer.', 400);
 }
 
+/** Une récurrence est dans la devise de son compte. */
+function accountCurrency(accountPublicId: string): string {
+    return demoDb().accounts.find((row) => row.publicId === accountPublicId)?.currency ?? 'CHF';
+}
+
 function createExpense(body: CreateRecurringExpensePayload) {
     const db = demoDb();
     assertRecurrenceAccount(body.family === true && db.family != null, body.accountPublicId);
-    const created = expenseFromPayload(createPublicId(), { ...body, family: body.family === true && db.family != null });
+    const family = body.family === true && db.family != null;
+    const created = expenseFromPayload(createPublicId(), { ...body, family }, accountCurrency(body.accountPublicId));
     const dues = duesFromExpense(created);
     // Facture lue : la référence de paiement va sur la première échéance (comme l'API).
     const first = body.paymentReference ? dues.find((due) => due.scheduledAt === created.startDate) : undefined;
@@ -1084,12 +1108,26 @@ function createExpense(body: CreateRecurringExpensePayload) {
 function updateExpense(id: string, body: CreateRecurringExpensePayload) {
     const current = findExpense(id);
     assertRecurrenceAccount(current.isFamily === true, body.accountPublicId);
-    const next = expenseFromPayload(id, { ...body, family: current.isFamily === true });
+    const known = demoDb().expenseDues[id] ?? [];
+    const next = expenseFromPayload(id, { ...body, family: current.isFamily === true }, accountCurrency(body.accountPublicId));
+    const moved =
+        current.accountPublicId !== next.accountPublicId ||
+        (current.targetAccountPublicId ?? null) !== (next.targetAccountPublicId ?? null) ||
+        (current.expenseType === 'virement') !== (next.expenseType === 'virement');
+    if (moved && known.some((due) => due.transactionPublicId)) {
+        throw new AppError(
+            "Les comptes d'une charge récurrente, et le fait qu'elle soit un virement, ne peuvent plus être modifiés après une échéance payée.",
+            400
+        );
+    }
+    if (current.currency !== next.currency && demoDb().liabilities.some((row) => row.recurringExpensePublicId === id)) {
+        throw new AppError(`Cette charge rembourse un passif en ${current.currency} : choisissez un compte dans cette devise.`, 400);
+    }
     next.createdAt = current.createdAt;
     next.updatedAt = stamp();
     // Un PUT sans fiche conserve la fiche existante (comme l'API) tant que la charge reste une assurance.
     if (body.expenseType === 'assurance' && !body.insurance) next.insurance = current.insurance ?? null;
-    const dues = duesFromExpense(next);
+    const dues = duesFromExpense(next, known);
     demoDb().expenseDues[id] = dues;
     refreshExpenseUpcoming(next, dues);
     const index = demoDb().recurringExpenses.findIndex((item) => item.publicId === id);
@@ -1100,6 +1138,7 @@ function updateExpense(id: string, body: CreateRecurringExpensePayload) {
 function removeExpense(id: string) {
     findExpense(id);
     const db = demoDb();
+    detachExpense(id);
     db.recurringExpenses = db.recurringExpenses.filter((item) => item.publicId !== id);
     delete db.expenseDues[id];
 }
@@ -1116,6 +1155,7 @@ function listIncomes(query: URLSearchParams) {
         if ((query.get('from') || query.get('to')) && !duesInRange(dues, query).length) return false;
         return true;
     });
+    for (const item of items) refreshIncomeUpcoming(item, db.incomeDues[item.publicId] ?? []);
     return pageOf(items, query);
 }
 
@@ -1130,7 +1170,7 @@ function createIncome(body: CreateRecurringIncomePayload) {
     const db = demoDb();
     const family = body.family === true && db.family != null;
     assertRecurrenceAccount(family, body.accountPublicId);
-    const created = incomeFromPayload(createPublicId(), { ...body, family });
+    const created = incomeFromPayload(createPublicId(), { ...body, family }, accountCurrency(body.accountPublicId));
     const dues = duesFromIncome(created);
     db.incomeDues[created.publicId] = dues;
     refreshIncomeUpcoming(created, dues);
@@ -1141,10 +1181,14 @@ function createIncome(body: CreateRecurringIncomePayload) {
 function updateIncome(id: string, body: CreateRecurringIncomePayload) {
     const current = findIncome(id);
     assertRecurrenceAccount(current.isFamily === true, body.accountPublicId);
-    const next = incomeFromPayload(id, { ...body, family: current.isFamily === true });
+    const known = demoDb().incomeDues[id] ?? [];
+    if (current.accountPublicId !== body.accountPublicId && known.some((due) => due.transactionPublicId)) {
+        throw new AppError("Le compte d'un revenu récurrent ne peut plus être modifié après une échéance encaissée.", 400);
+    }
+    const next = incomeFromPayload(id, { ...body, family: current.isFamily === true }, accountCurrency(body.accountPublicId));
     next.createdAt = current.createdAt;
     next.updatedAt = stamp();
-    const dues = duesFromIncome(next);
+    const dues = duesFromIncome(next, known);
     demoDb().incomeDues[id] = dues;
     refreshIncomeUpcoming(next, dues);
     const index = demoDb().recurringIncomes.findIndex((item) => item.publicId === id);
@@ -1159,30 +1203,53 @@ function removeIncome(id: string) {
     delete db.incomeDues[id];
 }
 
-function listDues(kind: 'expense' | 'income', id: string, query: URLSearchParams) {
+function listDues(kind: RecurringKind, id: string, query: URLSearchParams) {
     if (kind === 'expense') findExpense(id);
     else findIncome(id);
-    const dues = kind === 'expense' ? (demoDb().expenseDues[id] ?? []) : (demoDb().incomeDues[id] ?? []);
-    return pageOf(duesInRange(dues, query), query);
+    const dues = duesInRange(duesOf(demoDb(), kind)[id] ?? [], query);
+    // les plus récentes d'abord : la page d'une longue série ne s'arrête pas aux plus anciennes
+    if (query.get('order') === 'desc') dues.reverse();
+    return pageOf(dues, query);
 }
 
-function settleDue(kind: 'expense' | 'income', id: string, dueId: string, action: string, body: unknown) {
-    const dues = kind === 'expense' ? demoDb().expenseDues[id] : demoDb().incomeDues[id];
-    const due = dues?.find((item) => item.publicId === dueId);
+function settleDue(kind: RecurringKind, id: string, dueId: string, action: string, body: unknown) {
+    const due = duesOf(demoDb(), kind)[id]?.find((item) => item.publicId === dueId);
     if (!due) notFound('Échéance introuvable.');
     if (action === 'skip') {
+        if (!isOpenDue(due)) throw new AppError('Cette échéance ne peut plus être ignorée.', 400);
         due.status = kind === 'expense' ? 'canceled' : 'annule';
     } else if (action === 'confirm') {
-        const amount =
-            body && typeof body === 'object' && 'amount' in body && typeof body.amount === 'number' ? body.amount : due.plannedAmount;
-        due.status = kind === 'expense' ? 'payee' : 'encaisse';
-        due.actualAmount = amount;
+        if (!isOpenDue(due)) throw new AppError('Cette échéance ne peut plus être confirmée.', 400);
+        confirmDue(kind, id, due, (body ?? {}) as ConfirmDueBody);
     } else {
         locked();
     }
-    if (kind === 'expense') refreshExpenseUpcoming(findExpense(id), dues ?? []);
-    else refreshIncomeUpcoming(findIncome(id), dues ?? []);
+    if (kind === 'expense') findExpense(id);
+    else findIncome(id);
     return due;
+}
+
+/** Confirmer crée l'opération, sur le compte de la récurrence (ou entre les deux comptes d'un virement permanent). */
+function confirmDue(kind: RecurringKind, id: string, due: DemoDue, body: ConfirmDueBody) {
+    const expense = kind === 'expense' ? findExpense(id) : null;
+    const template = expense ?? findIncome(id);
+    const target = expense?.expenseType === 'virement' ? expense.targetAccountPublicId : null;
+    const tx = createTransaction({
+        type: kind === 'income' ? 'revenu' : target ? 'transfert' : 'depense',
+        label: template.name,
+        amount: body.amount ?? due.plannedAmount,
+        operationDate: body.paymentDate ?? localYmd(new Date()),
+        accountPublicId: template.accountPublicId,
+        counterpartyAccountPublicId: target ?? undefined,
+        paymentMethodPublicId: body.paymentMethodPublicId ?? template.paymentMethodPublicId ?? undefined,
+        categoryPublicId: template.categoryPublicId ?? undefined,
+        tierPublicId: template.tierPublicId ?? undefined,
+        tagPublicIds: expense?.tagPublicIds,
+        assetPublicId: expense ? undefined : rentedAssetOf(id),
+        unlockPeriod: body.unlockPeriod
+    });
+    settleDueWith(kind, id, due, tx);
+    due.notes = body.notes?.trim() || due.notes;
 }
 
 function listTiers(query: URLSearchParams) {
@@ -1231,17 +1298,20 @@ function ruleFrom(body: unknown, current?: CategorizationRule): CategorizationRu
     const name = String(raw.name ?? current?.name ?? '').trim();
     const labelContains = String(raw.labelContains ?? current?.labelContains ?? '').trim();
     if (!name || !labelContains) throw new AppError('Le nom et le texte sont requis.', 400);
+    /** Absent : la valeur reste ; `null` : elle est effacée. */
+    const kept = <Value>(key: string, before: Value | null | undefined, read: (value: unknown) => Value): Value | null =>
+        raw[key] === undefined ? (before ?? null) : raw[key] === null ? null : read(raw[key]);
     const sens = raw.sens === 'debit' || raw.sens === 'credit' || raw.sens === 'tous' ? raw.sens : (current?.sens ?? 'tous');
     return {
         publicId: current?.publicId ?? createPublicId(),
         name,
         labelContains,
-        minAmount: raw.minAmount == null ? (current?.minAmount ?? null) : Number(raw.minAmount),
-        maxAmount: raw.maxAmount == null ? (current?.maxAmount ?? null) : Number(raw.maxAmount),
+        minAmount: kept('minAmount', current?.minAmount, Number),
+        maxAmount: kept('maxAmount', current?.maxAmount, Number),
         sens: sens as CategorizationRuleSens,
-        categoryPublicId: (raw.categoryPublicId as string | null | undefined) ?? current?.categoryPublicId ?? null,
-        tierPublicId: (raw.tierPublicId as string | null | undefined) ?? current?.tierPublicId ?? null,
-        taxNature: (raw.taxNature as string | null | undefined) ?? current?.taxNature ?? null,
+        categoryPublicId: kept('categoryPublicId', current?.categoryPublicId, String),
+        tierPublicId: kept('tierPublicId', current?.tierPublicId, String),
+        taxNature: kept('taxNature', current?.taxNature, String),
         priority: raw.priority == null ? (current?.priority ?? 0) : Number(raw.priority) || 0,
         isActive: raw.isActive == null ? (current?.isActive ?? true) : raw.isActive !== false,
         isFamily: current?.isFamily ?? (raw.family === true && demoDb().family != null),
@@ -1269,6 +1339,50 @@ function removeRule(id: string) {
     const rules = demoDb().categorizationRules;
     if (!rules.some((item) => item.publicId === id)) notFound('Règle introuvable.');
     demoDb().categorizationRules = rules.filter((item) => item.publicId !== id);
+}
+
+function findTag(id: string) {
+    return demoDb().tags.find((item) => item.publicId === id) ?? notFound('Tag introuvable.');
+}
+
+function tagName(raw: string, exceptId: string | null = null) {
+    const name = raw.trim();
+    if (!name) throw new AppError('Le nom du tag est obligatoire.', 400);
+    const taken = demoDb().tags.some((item) => item.publicId !== exceptId && item.name.toLowerCase() === name.toLowerCase());
+    if (taken) throw new AppError('Un tag porte déjà ce nom.', 400);
+    return name;
+}
+
+function createTag(body: CreateTagPayload) {
+    const created = {
+        publicId: createPublicId(),
+        name: tagName(body.name),
+        color: body.color ?? null,
+        transactionCount: 0,
+        recurringExpenseCount: 0,
+        createdAt: stamp(),
+        updatedAt: null
+    };
+    demoDb().tags.push(created);
+    return created;
+}
+
+function updateTag(id: string, body: UpdateTagPayload) {
+    const item = findTag(id);
+    item.name = tagName(body.name, id);
+    item.color = body.color;
+    item.updatedAt = stamp();
+    return item;
+}
+
+/** Comme l'API : le tag est aussi retiré de ce qui le portait. */
+function removeTag(id: string) {
+    const db = demoDb();
+    findTag(id);
+    for (const item of [...db.transactions, ...db.recurringExpenses]) {
+        item.tagPublicIds = item.tagPublicIds.filter((tag) => tag !== id);
+    }
+    db.tags = db.tags.filter((item) => item.publicId !== id);
 }
 
 function createTier(body: CreateTierPayload) {
@@ -1320,6 +1434,9 @@ function removeTier(id: string) {
     const used =
         db.transactions.some((tx) => tx.tierPublicId === id) || db.accounts.some((account) => account.institutionTierPublicId === id);
     if (used) throw new AppError('Ce tiers est utilisé par un compte ou une transaction.', 400);
+    if (db.contracts.some((contract) => contract.tierPublicId === id)) {
+        throw new AppError('Impossible de supprimer un tier lié à un contrat. Déliez-le d’abord.', 400);
+    }
     db.tiers = db.tiers.filter((item) => item.publicId !== id);
     delete db.aliases[id];
 }
@@ -1432,22 +1549,26 @@ function listBanks(query: URLSearchParams) {
 }
 
 /** Ticket lu (démo) : alias ou nom du tier dans le commerçant, règle « contient », sinon dernière catégorie du tier. */
-function receiptSuggestion(body: { merchant?: string; amount?: number | null }) {
+function receiptSuggestion(body: { accountPublicId?: string; merchant?: string; amount?: number | null }) {
     const db = demoDb();
+    // compte commun : règles et tiers du foyer seulement, comme à l'import
+    const family = db.accounts.find((item) => item.publicId === body.accountPublicId)?.isFamily === true;
+    const tiers = db.tiers.filter((t) => inScope(t, family));
     const plain = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const merchant = plain(body.merchant ?? '');
     if (!merchant.trim()) return { tierPublicId: null, categoryPublicId: null };
     const amount = body.amount == null ? null : Math.abs(body.amount);
     const rule = db.categorizationRules.find(
         (r) =>
+            inScope(r, family) &&
             r.isActive &&
             r.sens !== 'credit' &&
             merchant.includes(plain(r.labelContains)) &&
             (amount === null || ((r.minAmount ?? 0) <= amount && amount <= (r.maxAmount ?? Infinity)))
     );
     const tier =
-        db.tiers.find((t) => (db.aliases[t.publicId] ?? []).some((a) => a.isActive && merchant.includes(plain(a.value)))) ??
-        db.tiers.find((t) => merchant.includes(plain(t.name))) ??
+        tiers.find((t) => (db.aliases[t.publicId] ?? []).some((a) => a.isActive && merchant.includes(plain(a.value)))) ??
+        tiers.find((t) => merchant.includes(plain(t.name))) ??
         null;
     const tierPublicId = tier?.publicId ?? rule?.tierPublicId ?? null;
     const lastOfTier = tierPublicId
@@ -1607,7 +1728,7 @@ function assertBudgetCategory(family: boolean, categoryPublicId: string | null |
 function createBudget(body: CreateBudgetPayload) {
     const family = body.family === true && demoDb().family != null;
     assertBudgetCategory(family, body.categoryPublicId);
-    const bounds = periodBounds(body.periode, body.startDate);
+    const bounds = periodBounds(body.periode, body.startDate, body.endDate, localYmd(new Date()));
     const created = {
         publicId: createPublicId(),
         name: body.name,
@@ -1636,7 +1757,7 @@ function createBudget(body: CreateBudgetPayload) {
 function updateBudget(id: string, body: UpdateBudgetPayload) {
     const item = findBudget(id);
     assertBudgetCategory(item.isFamily === true, body.categoryPublicId);
-    const bounds = periodBounds(body.periode, body.startDate);
+    const bounds = periodBounds(body.periode, body.startDate, body.endDate, localYmd(new Date()));
     item.name = body.name;
     item.limitAmount = body.limitAmount;
     item.periode = body.periode;
@@ -1707,7 +1828,8 @@ function updateGoal(id: string, body: UpdateSavingsGoalPayload) {
     item.targetDate = body.targetDate;
     item.accountPublicId = body.accountPublicId;
     item.currency = body.currency;
-    if (body.status) item.status = body.status;
+    // sans « abandonné », l'objectif reprend : en cours, ou atteint
+    item.status = body.status === 'abandonne' ? 'abandonne' : 'active';
     item.updatedAt = stamp();
     refreshGoals(demoDb());
     return item;
@@ -1752,8 +1874,8 @@ function dispatchAsset(method: string, path: string, query: URLSearchParams, bod
 
     const assetId = match(path, '/api/assets/:id');
     if (!assetId) return null;
-    if (method === 'GET') return ok(findAsset(assetId.id));
-    if (method === 'PUT') return ok(updateAsset(assetId.id, body as UpdateAssetPayload));
+    if (method === 'GET') return ok(assetResponse(findAsset(assetId.id)));
+    if (method === 'PUT') return ok(assetResponse(updateAsset(assetId.id, body as UpdateAssetPayload)));
     if (method === 'DELETE') {
         removeAsset(assetId.id);
         return noContent();
@@ -2008,34 +2130,23 @@ function listAssets(query: URLSearchParams) {
     if (active === 'true') items = items.filter((item) => item.isActive);
     if (active === 'false') items = items.filter((item) => !item.isActive);
     return {
-        items: items.map((item) => ({ ...item, realEstate: item.realEstate ? { ...item.realEstate, summary: null } : null })),
+        items: items.map((item) => ({
+            ...assetResponse(item),
+            realEstate: item.realEstate ? { ...item.realEstate, summary: null } : null
+        })),
         totalCount: items.length
     };
+}
+
+/** `canManage` : son propre bien, ou un bien du foyer pour un responsable. */
+function assetResponse(asset: Asset) {
+    return { ...asset, canManage: asset.isFamily !== true || demoManagesFamily() };
 }
 
 function findAsset(id: string) {
     const item = demoDb().assets.find((row) => row.publicId === id);
     if (!item) notFound('Actif introuvable.');
-    if (item.realEstate) {
-        const mortgage = mortgageOf(item);
-        item.realEstate.summary = {
-            mortgageRemaining: mortgage.remaining,
-            mortgageExcludedCount: 0,
-            mortgageConverted: mortgage.converted,
-            equity: item.estimatedValue - mortgage.remaining,
-            isRented: false,
-            monthlyRent: 0,
-            monthlyRentalCharges: 0,
-            monthlyCharges: 0,
-            maintenanceTotal: 0,
-            unitsCount: 0,
-            chargesCount: 0,
-            maintenanceCount: 0,
-            documentsCount: 0,
-            rentalsCount: 0,
-            activeRentalsCount: 0
-        };
-    }
+    if (item.realEstate) item.realEstate.summary = realEstateSummary(item);
     return item;
 }
 

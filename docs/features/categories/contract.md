@@ -6,13 +6,13 @@
 
 ## Boundaries
 
-| Couche   | Détail                                                             |
-| -------- | ------------------------------------------------------------------ |
-| Route    | `/app/gestion/categories` → `AppCategoriesPage` (Page Shell)       |
-| Nav      | Sidebar **Gestion** → sous-menu **Catégories**                     |
-| Store    | `useCategoriesStore`                                               |
-| API      | `categoriesApi` via **`fetchWrapper`**                             |
-| Realtime | SignalR `categoryChanged` (acteur inclus, propriétaire uniquement) |
+| Couche   | Détail                                                       |
+| -------- | ------------------------------------------------------------ |
+| Route    | `/app/gestion/categories` → `AppCategoriesPage` (Page Shell) |
+| Nav      | Sidebar **Gestion** → sous-menu **Catégories**               |
+| Store    | `useCategoriesStore`                                         |
+| API      | `categoriesApi` via **`fetchWrapper`**                       |
+| Realtime | SignalR `categoryChanged` (acteur inclus, membres du foyer)  |
 
 Taxonomie **personnelle** : pas de partage, pas de catalogue système. Un nouvel utilisateur démarre avec un arbre vide.
 

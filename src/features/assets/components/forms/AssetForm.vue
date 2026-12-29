@@ -38,6 +38,8 @@ const props = withDefaults(
         accountItems?: { title: string; value: string }[];
         fieldErrors?: AssetFieldErrors;
         currencyHint?: string | null;
+        /** Devise imposée par le compte lié. */
+        currencyLocked?: boolean;
     }>(),
     {
         typeLocked: false,
@@ -45,7 +47,8 @@ const props = withDefaults(
         valueFromAccount: false,
         accountItems: () => [],
         fieldErrors: () => ({}),
-        currencyHint: null
+        currencyHint: null,
+        currencyLocked: false
     }
 );
 
@@ -133,7 +136,7 @@ const err = (key: string) => props.fieldErrors[key] || undefined;
                 v-model="form.currency"
                 :items="currencyItems"
                 :label="t('assetsPage.form.fields.currency')"
-                :disabled="isEdit"
+                :disabled="isEdit || currencyLocked"
                 hide-details="auto"
                 :error="!!err('currency')"
                 :error-messages="err('currency')"

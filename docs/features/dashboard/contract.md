@@ -1,7 +1,7 @@
 # Dashboard — contrat front
 
 > Code : `src/features/dashboard/`  
-> Statut : active · Relu : 2026-12-24
+> Statut : active · Relu : 2026-12-25
 
 ## Boundaries
 
@@ -22,12 +22,14 @@ Lecture seule : comptes, transactions, fichiers (`usage`), amis, notifications, 
 ## Invariants
 
 - Raccourcis de la colonne droite = modules **live** (dont `budgets` et `goals`).
+- Carte budgets et page Budgets : le total du mois compte le montant disponible (`availableAmount`, report compris) et n’additionne pas un budget dont la catégorie parente a déjà un budget mensuel dans la même somme (`selectMonthBudgets`).
 - `defaultDashboardView` reste dans **user-settings** : `overview` (ordre par défaut), `budget` (carte budgets dans la colonne principale), `transactions` (transactions récentes en tête de la colonne principale).
 - Masquage `hideSensitiveAmounts` centralisé dans `formatAccountBalance` / `formatAmountNumber` / `splitAmountParts` (`features/accounts/format.ts`) : toutes les pages qui passent par ces formats sont masquées (`••••`).
 - « Aujourd’hui » (mois en cours, échéances, carte calendrier) calculé dans le fuseau des réglages (`todayInTimeZone` / `useTodayYmd`).
 - Mois financier (`financialMonthStartDay`, S) : chiffres du mois (`useDashboardMonth` / `monthToDateRanges`), carte « Reste à dépenser » et page Mois (`useFinancialMonth`) suivent `financial-month.ts`. `insightsApi.month` reçoit le mois financier (`YYYY-MM` = mois du jour S) et un `to` dans la période (sinon 400 de l'API). Période précédente : même nombre de jours depuis son début, bornée à sa fin. Avec S ≠ 1, libellés de période (« 25 nov. – 24 déc. », clés `dashboard.financialMonth.*`) ; S = 1 : mois civil, comportement et textes inchangés. Les prévisions annuelles restent en mois civils.
 - Autres devises (lot 1, 1.1) : l'API convertit chaque opération au cours de son jour. « Mon mois » et la carte « Reste à dépenser » disent ce qui en vient (`convertedCurrencies`) et citent la source ; `otherCurrencies` = montants sans cours connu, hors des totaux. Voir `features/exchange-rates/contract.md`.
 - Carte calendrier : l'alerte de solde projeté dit « sous {montant} » quand le solde plancher (`lowBalanceThreshold`) est > 0.
+- Carte « Pour bien démarrer » (`features/onboarding`) en tête de la colonne principale, bloc `getting-started` des Préférences.
 - Pas d’écriture métier depuis le dashboard.
 
 ## Tests

@@ -9,7 +9,8 @@ const api = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/calendar/api', () => ({ calendarApi: api }));
-vi.mock('@/features/accounts/api', () => ({ accountsApi: { list: vi.fn().mockResolvedValue({ items: [] }) } }));
+const accounts = vi.hoisted(() => ({ list: vi.fn() }));
+vi.mock('@/features/accounts/api', () => ({ accountsApi: accounts }));
 vi.mock('@/features/categories/api', () => ({ categoriesApi: { list: vi.fn().mockResolvedValue({ items: [] }) } }));
 vi.mock('vue-i18n', () => ({
     useI18n: () => ({ t: (key: string, params?: { n?: number }) => (params?.n != null ? `${key}:${params.n}` : key) })
@@ -45,6 +46,29 @@ describe('onglet Sources', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         api.sources.mockResolvedValue({ profile: 'equilibre', items: [source] });
+        accounts.list.mockResolvedValue({ items: [] });
+    });
+
+    it('ne filtre que sur ses comptes et ceux du foyer, pas sur un compte prêté par un ami', async () => {
+        accounts.list.mockResolvedValue({
+            items: [
+                { publicId: 'mine', name: 'Le mien', isActive: true, isOwned: true, isFamily: false },
+                { publicId: 'joint', name: 'Commun', isActive: true, isOwned: false, isFamily: true },
+                { publicId: 'lent', name: 'Prêté', isActive: true, isOwned: false, isFamily: false },
+                { publicId: 'old', name: 'Archivé', isActive: false, isOwned: true, isFamily: false }
+            ]
+        });
+        const wrapper = mountSettings();
+        await flushPromises();
+        const filter = wrapper
+            .findAllComponents({ name: 'AppSelectField' })
+            .find((field) => field.attributes('id') === 'cal-source-accounts-recurringExpense');
+        expect(filter?.props()).toMatchObject({
+            items: [
+                { title: 'Le mien', value: 'mine' },
+                { title: 'Commun', value: 'joint' }
+            ]
+        });
     });
 
     it('partage une source avec la famille', async () => {

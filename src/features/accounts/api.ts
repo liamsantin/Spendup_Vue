@@ -41,9 +41,17 @@ export const accountsApi = {
         return fetchWrapper.put(`/api/accounts/${encodeURIComponent(publicId)}`, body) as Promise<Account>;
     },
 
-    /** Met un compte personnel en commun. `recurrences` convertit ou détache chaque récurrence qui le retient. */
-    moveToFamily(publicId: string, recurrences?: { publicId: string; action: 'convertir' | 'detacher' }[]) {
-        const body = recurrences?.length ? { recurrences } : undefined;
+    /**
+     * Met un compte personnel en commun. `recurrences` convertit ou détache chaque récurrence qui le retient ; `opened` porte les
+     * champs du Coffre déchiffrés (`openForFamily`).
+     */
+    moveToFamily(
+        publicId: string,
+        recurrences: { publicId: string; action: 'convertir' | 'detacher' }[] = [],
+        opened: { iban?: string; accountNumber?: string } = {}
+    ) {
+        const fields = { ...(recurrences.length ? { recurrences } : {}), ...opened };
+        const body = Object.keys(fields).length ? fields : undefined;
         return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/family`, body) as Promise<Account>;
     },
 
@@ -51,12 +59,12 @@ export const accountsApi = {
         return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/primary`) as Promise<Account>;
     },
 
-    archive(publicId: string) {
-        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/archive`) as Promise<Account>;
+    archive(publicId: string, undoId?: string) {
+        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/archive`, undefined, { undoId }) as Promise<Account>;
     },
 
-    restore(publicId: string) {
-        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/restore`) as Promise<Account>;
+    restore(publicId: string, undoId?: string) {
+        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/restore`, undefined, { undoId }) as Promise<Account>;
     },
 
     remove(publicId: string) {

@@ -3,8 +3,8 @@
  * Portage de `Application/Imports/Parsing/ImportHeaderDictionary.cs` de l'API.
  */
 import type { ImportMappingField } from '@/features/imports/types';
-import type { ImportRow } from '@/features/demo/imports/csv';
-import { normalizeText } from '@/features/demo/imports/text';
+import type { ImportRow } from '@/features/imports/reading/csv';
+import { normalizeText } from '@/features/imports/reading/text';
 
 /** Champs dans l'ordre de l'API (`ImportField`). */
 export const IMPORT_FIELDS: ImportMappingField[] = [

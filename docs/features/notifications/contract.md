@@ -1,7 +1,7 @@
 # Notifications — contrat front
 
 > Code : `src/features/notifications/`  
-> Statut : active · Relu : 2026-08-18  
+> Statut : active · Relu : 2026-12-25  
 > Voir aussi : `architecture/realtime.md`, `architecture/http.md`, `patterns/app-page-shell.md`
 
 ## Boundaries
@@ -25,6 +25,9 @@ Exports publics : voir `index.ts` (`notificationsApi`, store, normalize/link/chi
 | POST    | `/api/notifications/{id}/read`                |
 | POST    | `/api/notifications/read-all`                 |
 | DELETE  | `/api/notifications`                          |
+| GET     | `/api/notifications?snoozed=true`             |
+| POST    | `/api/notifications/{id}/snooze`              |
+| DELETE  | `/api/notifications/{id}/snooze`              |
 
 Réponses list/read : passer par `normalize*` (metadata JSON string → objet).
 
@@ -32,21 +35,33 @@ Réponses list/read : passer par `normalize*` (metadata JSON string → objet).
 
 Hub `{apiBase}/hubs/realtime` — détails `architecture/realtime.md`.
 
-| Event                     | Effet                                             |
-| ------------------------- | ------------------------------------------------- |
-| `notificationReceived`    | upsert inbox / badge / chips                      |
-| `friendshipChanged`       | listeners only — **pas** de badge                 |
-| `accountChanged`          | fan-out stores comptes / PM / transactions        |
-| `categoryChanged`         | fan-out store catégories (acteur inclus)          |
-| `tagChanged`              | fan-out store tags (acteur inclus)                |
-| `recurringExpenseChanged` | fan-out store récurrences (acteur inclus)         |
-| `recurringIncomeChanged`  | fan-out store récurrences (acteur inclus)         |
-| `budgetChanged`           | fan-out store budgets (acteur inclus)             |
-| `savingsGoalChanged`      | fan-out store objectifs d’épargne (acteur inclus) |
-| `importChanged`           | fan-out store imports (créateur, acteur inclus)   |
-| `importTemplateChanged`   | fan-out store imports (modèles, acteur inclus)    |
-| `inboxCleared`            | reset liste                                       |
-| `sessionEnded`            | `forceReLogin` (all devices ou device match)      |
+| Event                     | Effet                                              |
+| ------------------------- | -------------------------------------------------- |
+| `notificationReceived`    | upsert inbox / badge / chips                       |
+| `friendshipChanged`       | listeners only — **pas** de badge                  |
+| `accountChanged`          | fan-out stores comptes / PM / transactions         |
+| `categoryChanged`         | fan-out store catégories (acteur inclus)           |
+| `tagChanged`              | fan-out store tags (acteur inclus)                 |
+| `recurringExpenseChanged` | fan-out store récurrences (acteur inclus)          |
+| `recurringIncomeChanged`  | fan-out store récurrences (acteur inclus)          |
+| `budgetChanged`           | fan-out store budgets (acteur inclus)              |
+| `savingsGoalChanged`      | fan-out store objectifs d’épargne (acteur inclus)  |
+| `importChanged`           | fan-out store imports (créateur, acteur inclus)    |
+| `importTemplateChanged`   | fan-out store imports (modèles, acteur inclus)     |
+| `inboxCleared`            | reset liste                                        |
+| `unreadCountChanged`      | badge seul (lecture, report, purge faits ailleurs) |
+| `sessionEnded`            | `forceReLogin` (all devices ou device match)       |
+
+## Reporter (lot 2, 2.4)
+
+- Demain, dans 3 jours, la semaine prochaine (`SnoozeMenu`) : l’API calcule la date dans le fuseau des réglages. La notification quitte la boîte, puis revient **une seule fois** à la date choisie, non lue et en tête.
+- `canSnooze` vient de l’API : faux pour la sécurité du compte et l’accès d’urgence au dossier pour les proches.
+- Reporter de nouveau remplace la date ; « Remettre dans la boîte » l’annule.
+- `snoozedCount` accompagne la liste : le lien « reportées » s’affiche sans autre requête.
+
+## Changements sans temps réel
+
+`dispatchLocal` et `dispatchLocalAccountChanged` rejouent un changement pour la session courante, avec le même fan-out que SignalR. À utiliser quand l’API n’annonce rien à l’auteur (`accountChanged` : compte commun créé, mis en commun, retiré ou quitté compris), n’annonce qu’une fois par type (import de données), ou en démo.
 
 ## Invariants
 
@@ -74,4 +89,4 @@ Hub `{apiBase}/hubs/realtime` — détails `architecture/realtime.md`.
 ## Tests critiques
 
 - `stores/__tests__/notifications-store.test.ts`
-- `__tests__/link.test.ts`
+- `__tests__/link.test.ts`, `__tests__/snooze.test.ts`

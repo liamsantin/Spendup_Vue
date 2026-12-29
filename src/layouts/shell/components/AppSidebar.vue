@@ -442,12 +442,18 @@ void props;
         width: min(calc(100vw - 48px), 320px);
         border-right: 1px solid var(--ink);
         transform: translateX(-100%);
+        /* fermé, le volet sort aussi du clavier et des lecteurs d'écran, une fois le glissement fini */
+        visibility: hidden;
         pointer-events: none;
-        transition: transform 0.28s var(--ease);
+        transition:
+            transform 0.28s var(--ease),
+            visibility 0s linear 0.28s;
     }
     .is-expanded .surface {
         transform: none;
+        visibility: visible;
         pointer-events: auto;
+        transition: transform 0.28s var(--ease);
     }
 
     .rail,

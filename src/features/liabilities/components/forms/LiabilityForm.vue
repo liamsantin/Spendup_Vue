@@ -14,6 +14,8 @@ import { TierPicker } from '@/features/tiers';
 import { LIABILITY_CURRENCIES, LIABILITY_NAME_MAX, LIABILITY_TYPES } from '@/features/liabilities/types';
 import type { LiabilityFormFields } from '@/features/liabilities/payload';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
+import { LIABILITY_TYPE_TERMS, termFor } from '@/features/glossary/placements';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -100,7 +102,10 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="liability-form__row">
-            <label for="liability-form-type" class="liability-form__label">{{ t('liabilitiesPage.form.fields.type') }} *</label>
+            <div class="su-label-tip">
+                <label for="liability-form-type" class="liability-form__label">{{ t('liabilitiesPage.form.fields.type') }} *</label>
+                <GlossaryTip :term="termFor(LIABILITY_TYPE_TERMS, form.type)" />
+            </div>
             <div class="liability-form__field">
                 <AppSelect
                     id="liability-form-type"
@@ -120,6 +125,7 @@ const plannedEndDateModel = computed({
                 <TierPicker
                     :id="`${fieldId}-lender`"
                     v-model="form.lenderTierPublicId"
+                    :family="form.family"
                     :label="t('liabilitiesPage.form.fields.lender')"
                     :none-label="t('liabilitiesPage.form.noLender')"
                     hide-details="auto"
@@ -274,9 +280,12 @@ const plannedEndDateModel = computed({
         </div>
 
         <div v-if="form.recurringExpensePublicId" class="liability-form__row">
-            <label class="liability-form__label" for="liability-form-amortization">{{
-                t('liabilitiesPage.form.fields.amortizationPerDue')
-            }}</label>
+            <div class="su-label-tip">
+                <label class="liability-form__label" for="liability-form-amortization">{{
+                    t('liabilitiesPage.form.fields.amortizationPerDue')
+                }}</label>
+                <GlossaryTip term="amortization" />
+            </div>
             <div class="liability-form__field">
                 <AppTextField
                     id="liability-form-amortization"

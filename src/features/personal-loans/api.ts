@@ -34,7 +34,7 @@ export const personalLoansApi = {
         return fetchWrapper.put(`/api/personal-loans/${encodeURIComponent(publicId)}`, body) as Promise<PersonalLoan>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/personal-loans/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/personal-loans/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

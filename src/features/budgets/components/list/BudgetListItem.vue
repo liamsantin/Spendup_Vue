@@ -19,6 +19,7 @@ import {
 } from '@/features/budgets/format';
 import { BUDGET_ALERT_OVER_PERCENT, type Budget } from '@/features/budgets/types';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
+import { useFamilyManagement } from '@/features/family/sharing';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
@@ -35,6 +36,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
+const { canManage } = useFamilyManagement();
 const categoriesStore = useCategoriesStore();
 
 const isGlobal = computed(() => !props.budget.categoryPublicId);
@@ -100,7 +102,7 @@ function onActivate(event: MouseEvent) {
                 <span class="budget-row__spent">{{ spentText }}</span>
                 <span class="budget-row__limit"> / {{ limitText }}</span>
             </p>
-            <div class="budget-row__actions" @click.stop>
+            <div v-if="canManage(budget)" class="budget-row__actions" @click.stop>
                 <AppMenu location="bottom end" :offset="4">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')">

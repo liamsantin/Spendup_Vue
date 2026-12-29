@@ -1,51 +1,8 @@
 - link "Aller au contenu":
   - /url: "#main-content"
-- dialog "Menu":
-  - navigation "Menu":
-    - link "Spend.Up":
-      - /url: /
-    - button "Fermer le menu"
-    - list:
-      - listitem:
-        - link "Tableau de bord":
-          - /url: /app
-      - listitem:
-        - button "Finances"
-      - listitem:
-        - button "Récurrences"
-      - listitem:
-        - button "Planification"
-      - listitem:
-        - button "Patrimoine"
-      - listitem:
-        - button "Référentiels" [expanded]
-        - list:
-          - listitem:
-            - link "Catégories":
-              - /url: /app/gestion/categories
-          - listitem:
-            - link "Tiers":
-              - /url: /app/gestion/tiers
-          - listitem:
-            - link "Tags":
-              - /url: /app/gestion/tags
-          - listitem:
-            - link "Règles":
-              - /url: /app/gestion/regles
-          - listitem:
-            - link "Fichiers":
-              - /url: /app/gestion/files
-          - listitem:
-            - link "Contrats":
-              - /url: /app/gestion/contrats
-      - listitem:
-        - button "Réseau"
-    - list:
-      - listitem:
-        - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -101,8 +58,11 @@
   - button "Ajouter"
   - button "Planning"
   - button "Menu"
-- status
+- status: Contrat suspendu.
 - alert
+- paragraph: Contrat suspendu.
+- button "Annuler"
+- button "Fermer"
 - button "Préparer la lettre de résiliation"
 - button "Envoyer à un ami"
 - button "Enregistrer une résiliation"

@@ -12,9 +12,9 @@
 | Nav      | Sidebar **Gestion** → sous-menu **Tiers**                                        |
 | Store    | `useTiersStore` (split `stores/internal/` : state · crud · realtime · lifecycle) |
 | API      | `tiersApi` via **`fetchWrapper`**                                                |
-| Realtime | SignalR `tierChanged` (acteur inclus, groupe utilisateur, sans inbox)            |
+| Realtime | SignalR `tierChanged` (acteur inclus, membres du foyer, sans inbox)              |
 
-Annuaire **personnel** : pas de partage, aucune dépendance à un compte. Un tier s’attache à une transaction via `tierPublicId`.
+Annuaire **personnel**, plus celui du **foyer** (`isFamily`, `family: true` à la création, propriétaire et admins). Aucune dépendance à un compte. Un tier s’attache à une transaction via `tierPublicId`.
 
 ## Modèle
 
@@ -28,13 +28,13 @@ Les rôles sont indépendants de la nature. En réponse, le volet de la nature e
 
 ## HTTP
 
-| Méthode | Endpoint                | Notes                                                                                                                                                     |
-| ------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET     | `/api/tiers`            | Paginé (`page`, `pageSize` ≤ 200), tri nom puis id. Filtres `nature`, `role`, `search` (contient, casse ignorée, tronqué à 100)                           |
-| GET     | `/api/tiers/{publicId}` | `404` si inconnu, supprimé ou d’un autre utilisateur (jamais `403`)                                                                                       |
-| POST    | `/api/tiers`            | `200` avec le `TierResponse` complet (`website` normalisé `https://…`)                                                                                    |
-| PUT     | `/api/tiers/{publicId}` | **État complet** : `null` vide un champ, `roles` remplace tout, changer `nature` recrée le volet                                                          |
-| DELETE  | `/api/tiers/{publicId}` | `204`. Soft-delete. `400` + message affichable si une transaction vivante **ou** un compte vivant (y compris archivé) référence le tier comme institution |
+| Méthode | Endpoint                | Notes                                                                                                                                                                                                                   |
+| ------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET     | `/api/tiers`            | Paginé (`page`, `pageSize` ≤ 200), tri nom puis id. Filtres `nature`, `role`, `search` (contient, casse ignorée, tronqué à 100)                                                                                         |
+| GET     | `/api/tiers/{publicId}` | `404` si inconnu, supprimé ou d’un autre utilisateur (jamais `403`)                                                                                                                                                     |
+| POST    | `/api/tiers`            | `200` avec le `TierResponse` complet (`website` normalisé `https://…`)                                                                                                                                                  |
+| PUT     | `/api/tiers/{publicId}` | **État complet** : `null` vide un champ, `roles` remplace tout, changer `nature` recrée le volet                                                                                                                        |
+| DELETE  | `/api/tiers/{publicId}` | `204`. Soft-delete. `400` + message affichable si un élément vivant y est lié (transaction, récurrence, contrat, dette, prêt, véhicule, immobilier) **ou** si un compte vivant (y compris archivé) l’a pour institution |
 
 ## Validation client (`payload.ts`)
 
@@ -77,14 +77,14 @@ Le formulaire n’affiche qu’un volet, selon la nature. À la création, le ty
 ## Transactions
 
 - `Transaction.tierPublicId: string | null` ; `tierPublicId?` sur create ; **état complet** sur PUT (`null` détache).
-- Sélecteur `TierPicker` : recherche serveur (`search`), création rapide via `TierFormModal` (POST) puis sélection.
+- Sélecteur `TierPicker` : recherche serveur (`search`), création rapide via `TierFormModal` (POST) puis sélection. Prop `family` : `true` = tiers du foyer seulement (création rapide réservée aux responsables), `false` = tiers personnels seulement, absente = les deux.
 - Filtre liste : `GET /api/transactions?tierPublicId=` (`?tier=` dans l’URL). `404` → filtre retiré.
 - Badge « Ma contrepartie : {name} » dans `TransactionListItem`.
 - Compte partagé : la contrepartie est personnelle. `null` reçu d’un co-détenteur ≠ « sans contrepartie » ; on ne peut pas poser le tier d’un autre.
 
 ## Parcours couverts
 
-1. Gestion → Tiers : onglets Tous / natures (`?nature=`), liste paginée, recherche par nom (debounce), filtre rôle (`?q&role`), création (menu sur Tous, type de l’onglet sinon), édition, suppression (400 affiché tel quel + lien « Voir les transactions » ou « Voir les comptes » si le message mentionne une institution).
+1. Gestion → Tiers : onglets Tous / natures (`?nature=`), liste paginée, recherche par nom (debounce), filtre rôle (`?q&role`), création (menu sur Tous, type de l’onglet sinon), édition, suppression (400 affiché tel quel + lien « Voir les comptes », « Voir les contrats » ou « Voir les transactions » selon le message, `tierDeleteBlocker`).
 2. Formulaire tier : à la création le type est choisi (menu, onglet ou première étape) ; les rôles ne sont demandés qu’en édition.
 3. Formulaire transaction : sélecteur de contrepartie avec recherche et création rapide.
 4. Liste transactions : badge contrepartie, filtre par tier.

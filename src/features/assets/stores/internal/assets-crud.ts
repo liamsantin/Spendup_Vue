@@ -11,6 +11,7 @@ import { ASSET_NOT_FOUND_MESSAGE, type Asset, type ListAssetsQuery } from '@/fea
 import { listCacheKey, type AssetsState } from '@/features/assets/stores/internal/assets-state';
 import { decryptAssetFields, encryptAssetPayload, needsAssetVaultWrite } from '@/features/assets/vault-fields';
 import { withFreshPublicId } from '@/features/vault/public-id';
+import { undoable } from '@/features/undo/undo';
 
 export const ASSET_NOT_FOUND_CODE = 'asset_not_found';
 export const ASSET_SUB_RESOURCE_NOT_FOUND_MESSAGE = 'Élément introuvable.';
@@ -211,10 +212,11 @@ export function createAssetsCrud(state: AssetsState) {
 
     /**
      * Coffre ouvert et champ chiffrable saisi : le client choisit le `publicId`, chiffre avec cet AAD et
-     * envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Sinon, POST en clair.
+     * envoie tout en un seul `POST` (409 `CONFLICT` sur l’identifiant → nouvel identifiant). Sinon, ou pour un bien du foyer
+     * que chaque membre doit pouvoir lire, POST en clair.
      */
     async function createAssetWithVault(payload: Parameters<typeof assetsApi.create>[0]): Promise<Asset> {
-        if (!(await needsAssetVaultWrite(payload))) {
+        if (payload.family || !(await needsAssetVaultWrite(payload))) {
             return prepareAsset(await assetsApi.create(payload));
         }
         const created = await withFreshPublicId(async (publicId) =>
@@ -258,7 +260,8 @@ export function createAssetsCrud(state: AssetsState) {
             if (!built.ok) {
                 throw new AppError(assetPayloadErrorMessage(built.code), 400, built.code);
             }
-            const updated = await prepareAsset(await assetsApi.update(publicId, await encryptAssetPayload(publicId, built.payload)));
+            const body = current?.isFamily ? built.payload : await encryptAssetPayload(publicId, built.payload);
+            const updated = await prepareAsset(await assetsApi.update(publicId, body));
             upsertItem(updated, { replaceSummary: true });
             touchHydratedListCaches();
             rememberLocalMutation(updated.publicId);
@@ -277,7 +280,11 @@ export function createAssetsCrud(state: AssetsState) {
         beginActing();
         clearError();
         try {
-            await assetsApi.remove(publicId);
+            await undoable(
+                'assetDeleted',
+                (undoId) => assetsApi.remove(publicId, undoId),
+                () => refetchActive()
+            );
             removeItemLocal(publicId);
             touchHydratedListCaches();
             rememberLocalMutation(publicId);

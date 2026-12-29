@@ -32,11 +32,11 @@ export const budgetsApi = {
         return fetchWrapper.post('/api/budgets', body) as Promise<Budget>;
     },
 
-    update(publicId: string, body: UpdateBudgetPayload) {
-        return fetchWrapper.put(`/api/budgets/${encodeURIComponent(publicId)}`, body) as Promise<Budget>;
+    update(publicId: string, body: UpdateBudgetPayload, undoId?: string) {
+        return fetchWrapper.put(`/api/budgets/${encodeURIComponent(publicId)}`, body, { undoId }) as Promise<Budget>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/budgets/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/budgets/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

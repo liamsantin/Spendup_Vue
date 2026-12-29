@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canConfirmRecurringOnAccount, canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
+import { canConfirmRecurringOnAccount, canEditRecurring, canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
 import type { Account } from '@/features/accounts/types';
 
 function account(partial: Partial<Account> = {}): Account {
@@ -36,5 +36,15 @@ describe('recurring rights', () => {
     it('refuse viewer et compte archivé', () => {
         expect(canWriteRecurringOnAccount(account({ myRole: 'viewer' }))).toBe(false);
         expect(canWriteRecurringOnAccount(account({ isActive: false }))).toBe(false);
+    });
+
+    it('sans compte visible : se modifie pour en choisir un, sans pouvoir se régler', () => {
+        expect(canEditRecurring('', [account()])).toBe(true);
+        expect(canEditRecurring('compte-d-un-ami', [account()])).toBe(true);
+        expect(canConfirmRecurringOnAccount(undefined)).toBe(false);
+        expect(canEditRecurring('a1', [account({ myRole: 'viewer' })])).toBe(false);
+        expect(canEditRecurring('a1', [account({ isActive: false })])).toBe(false);
+        // Comptes pas encore chargés : rien ne dit que le sien est perdu.
+        expect(canEditRecurring('a1', [])).toBe(false);
     });
 });

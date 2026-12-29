@@ -184,7 +184,7 @@
   "tag": "div",
   "styles": {
    "display": "block",
-   "position": "static",
+   "position": "relative",
    "box-sizing": "border-box",
    "width": "248px",
    "height": "42px",

@@ -82,7 +82,7 @@ describe('TaxAssessmentsSection — lecture du PDF de la décision', () => {
         const file = await choosePdf(wrapper);
 
         expect(readAssessmentPdf).toHaveBeenCalledWith(file);
-        expect(uploadFile).toHaveBeenCalledWith(file);
+        expect(uploadFile).toHaveBeenCalledWith(file, undefined, { household: false });
         expect(createAssessment).not.toHaveBeenCalled();
         expect(wrapper.find('[data-test="tax-assessment-read"]').text()).toContain('taxPage.assessments.read.checkOk');
 

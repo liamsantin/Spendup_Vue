@@ -51,7 +51,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -82,9 +82,9 @@
     - text: ""
   - navigation "Sections du bien":
     - button "Informations"
-    - button "Lots 0"
-    - button "Charges 0"
-    - button "Travaux 0"
+    - button "Lots 1"
+    - button "Charges 1"
+    - button "Travaux 1"
     - button "Documents 0"
     - button "Baux 0"
     - button "Transactions"

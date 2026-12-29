@@ -45,7 +45,7 @@ export const tiersApi = {
         return fetchWrapper.put(`/api/tiers/${encodeURIComponent(publicId)}`, body) as Promise<Tier>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/tiers/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/tiers/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

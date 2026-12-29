@@ -11,7 +11,9 @@ import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { TAX_NATURE_CODES, taxNatureCodesForType } from '@/features/categories/tax-natures';
+import { categoriesInScope } from '@/features/categories/format';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
 import TierPicker from '@/features/tiers/components/forms/TierPicker.vue';
 import { categorizationRulesApi } from '@/features/categorization-rules/api';
 import {
@@ -61,7 +63,7 @@ const categoryItems = computed(() => {
         (form.sens === 'credit' && type === 'revenu') ||
         form.sens === 'tous';
     const items: { title: string; value: string }[] = [{ title: t('rulesPage.form.noCategory'), value: '' }];
-    for (const root of categoriesStore.items) {
+    for (const root of categoriesInScope(categoriesStore.items, form.family)) {
         if (fits(root.type)) items.push({ title: root.name, value: root.publicId });
         for (const child of root.children ?? []) {
             if (fits(child.type)) items.push({ title: `↳ ${child.name}`, value: child.publicId });
@@ -82,6 +84,14 @@ const taxNatureItems = computed(() => {
         ...codes.map((code) => ({ title: t(`taxNatures.${code}`), value: code }))
     ];
 });
+
+/** Une règle du foyer range dans les catégories et tiers du foyer : les choix de l'autre plan sont retirés. */
+function setFamily(value: boolean) {
+    if (value === form.family) return;
+    form.family = value;
+    form.categoryPublicId = '';
+    form.tierPublicId = '';
+}
 
 function reset() {
     error.value = null;
@@ -105,7 +115,7 @@ watch(
 async function onSave() {
     error.value = null;
     for (const key of Object.keys(fieldErrors) as RuleFormField[]) fieldErrors[key] = null;
-    const built = buildRulePayload(form);
+    const built = buildRulePayload(form, { create: !editing.value });
     if (!built.ok) {
         const message = t(`rulesPage.form.errors.${built.code}`);
         if (built.field) fieldErrors[built.field] = message;
@@ -137,6 +147,8 @@ async function onSave() {
         mobile-layout="fullscreen"
     >
         <AppAlert v-if="error" type="error" class="mb-4" closable @dismiss="error = null">{{ error }}</AppAlert>
+
+        <FamilyShareSwitch v-if="!editing" :model-value="form.family" kind="rule" @update:model-value="setFamily" />
 
         <div class="rule-form">
             <p class="rule-form__section">{{ t('rulesPage.form.when') }}</p>
@@ -188,7 +200,13 @@ async function onSave() {
                 searchable
                 :search-placeholder="t('rulesPage.form.categorySearch')"
             />
-            <TierPicker v-model="form.tierPublicId" :label="t('rulesPage.form.tier')" hide-details="auto" />
+            <TierPicker
+                v-model="form.tierPublicId"
+                :family="form.family"
+                :label="t('rulesPage.form.tier')"
+                float-label
+                hide-details="auto"
+            />
             <AppSelect
                 v-model="form.taxNature"
                 :items="taxNatureItems"

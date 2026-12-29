@@ -8,6 +8,7 @@
 import { detectInternalTransfers } from '@/features/demo/flows';
 import { AppError } from '@/utils/errors/app-error';
 import type { Account } from '@/features/accounts/types';
+import type { Category } from '@/features/categories/types';
 import type {
     BulkUpdateImportLinesPayload,
     CommitImportOptions,
@@ -43,13 +44,14 @@ import {
     refreshGoals,
     type DemoDb
 } from '@/features/demo/db';
-import { cellDisplay, rowIsBlank, type ImportTable } from '@/features/demo/imports/csv';
+import { cellDisplay, rowIsBlank, type ImportTable } from '@/features/imports/reading/csv';
 import { camtAccount, readCamt } from '@/features/demo/imports/camt';
 import { HEADER_SEARCH_ROWS, LABEL_MAX_LENGTH } from '@/features/demo/imports/interpreter';
 import { toMappingSpec } from '@/features/demo/imports/mapping';
 import { demoSourceType, MAX_LINES, readStatement } from '@/features/demo/imports/read';
 import { keepClosingBalance, pointStatementLines } from '@/features/demo/imports/statement-balance';
-import { normalizeText, labelKey } from '@/features/demo/imports/text';
+import { normalizeText, labelKey } from '@/features/imports/reading/text';
+import { categoryInPlan, tierInPlan } from '@/features/demo/plan';
 import { balanceAt, movementOn, releaseLockedPeriods, removeSnapshot, touchesOf, type DemoMovement } from '@/features/demo/reconciliation';
 import {
     DemoImportLookups,
@@ -70,6 +72,8 @@ export interface DemoImportJob {
     import: Import;
     lines: DemoImportLine[];
     fileHash: string;
+    /** Import de données dont ce relevé fait partie. */
+    dataImportPublicId: string | null;
 }
 
 type DemoResult = { status: number; body: unknown } | null;
@@ -684,7 +688,8 @@ export async function createDemoImport(body: unknown): Promise<Import> {
             analysis: result.analysis
         },
         lines: [],
-        fileHash
+        fileHash,
+        dataImportPublicId: formText(body, 'dataImportPublicId')
     };
     applyAnalysis(job, result, templatePublicId);
     db.imports.unshift(job);
@@ -801,20 +806,6 @@ function editContext(job: DemoImportJob) {
     return { account: targetAccount(job), today: today() };
 }
 
-function resolveCategory(publicId: string | null | undefined) {
-    if (!publicId || !publicId.trim()) return null;
-    const category = new DemoImportLookups(demoDb(), '', false).categoryById(publicId.trim());
-    if (!category) invalid('Catégorie introuvable.');
-    return category;
-}
-
-function resolveTier(publicId: string | null | undefined): Tier | null {
-    if (!publicId || !publicId.trim()) return null;
-    const tier = demoDb().tiers.find((item) => item.publicId === publicId.trim());
-    if (!tier) invalid('Tier introuvable.');
-    return tier;
-}
-
 /** Contrôles métier d'une ligne corrigée (`ImportLineEditing.ValidateAsync`). */
 function revalidate(line: DemoImportLine, context: { account: Account; today: string }): ImportIssue[] {
     line.type = typeFor(line.amount);
@@ -885,8 +876,9 @@ function updateLine(job: DemoImportJob, linePublicId: string, body: UpdateImport
     const hasEdits = edits.some((key) => has(request, key));
     if (request.reset && hasEdits) invalid('« reset » ne se combine pas avec des corrections.');
 
-    const category = has(request, 'categoryPublicId') ? resolveCategory(request.categoryPublicId) : null;
-    const tier = has(request, 'tierPublicId') ? resolveTier(request.tierPublicId) : null;
+    const common = context.account.isFamily === true;
+    const category = has(request, 'categoryPublicId') ? categoryInPlan(request.categoryPublicId, common) : null;
+    const tier = has(request, 'tierPublicId') ? tierInPlan(request.tierPublicId, common) : null;
     const method = has(request, 'paymentMethodPublicId') ? resolvePaymentMethod(request.paymentMethodPublicId, context.account) : null;
     if (has(request, 'recurringDue') && request.recurringDue) {
         // La démo ne rapproche pas les échéances récurrentes (décision 2 de la roadmap).
@@ -930,7 +922,7 @@ function updateLine(job: DemoImportJob, linePublicId: string, body: UpdateImport
 function applyEdits(
     line: DemoImportLine,
     request: UpdateImportLinePayload,
-    category: ReturnType<typeof resolveCategory>,
+    category: Category | null,
     tier: Tier | null,
     method: PaymentMethod | null
 ) {
@@ -993,8 +985,9 @@ function bulkUpdate(job: DemoImportJob, body: BulkUpdateImportLinesPayload) {
     if (ids.length > MAX_BULK_IDS) invalid(`Trop de lignes sélectionnées (${MAX_BULK_IDS} maximum).`);
     const statusFilter = parseLineStatus(request.status);
 
-    const category = action === 'setCategory' ? resolveCategory(request.categoryPublicId) : null;
-    const tier = action === 'setTier' ? resolveTier(request.tierPublicId) : null;
+    const common = context.account.isFamily === true;
+    const category = action === 'setCategory' ? categoryInPlan(request.categoryPublicId, common) : null;
+    const tier = action === 'setTier' ? tierInPlan(request.tierPublicId, common) : null;
     const method = action === 'setPaymentMethod' ? resolvePaymentMethod(request.paymentMethodPublicId, context.account) : null;
 
     let lines: DemoImportLine[];
@@ -1027,7 +1020,7 @@ function applyBulk(
     line: DemoImportLine,
     action: 'validate' | 'ignore' | 'setCategory' | 'setTier' | 'setPaymentMethod',
     context: { account: Account; today: string },
-    category: ReturnType<typeof resolveCategory>,
+    category: Category | null,
     tier: Tier | null,
     method: PaymentMethod | null
 ): boolean {
@@ -1069,16 +1062,16 @@ function applyBulk(
 // --- Aperçu, validation, annulation ------------------------------------------------------------
 
 /** Solde de clôture d'un CSV : dernière opération datée ; un export du plus récent au plus ancien met la plus récente en haut. */
-function lastLineBalance(job: DemoImportJob): number | null {
+function lastLineBalance(job: DemoImportJob): { balance: number; date: string } | null {
     const withBalance = job.lines.filter((line) => line.balance != null && line.operationDate).sort((a, b) => a.lineNumber - b.lineNumber);
     if (!withBalance.length) return null;
     const newestFirst = (withBalance[0].operationDate as string) > (withBalance.at(-1)?.operationDate as string);
     const lastDate = withBalance
         .map((line) => line.operationDate as string)
         .sort()
-        .at(-1);
+        .at(-1) as string;
     const sameDay = withBalance.filter((line) => line.operationDate === lastDate);
-    return (newestFirst ? sameDay[0] : sameDay.at(-1))?.balance ?? null;
+    return { balance: (newestFirst ? sameDay[0] : sameDay.at(-1))?.balance as number, date: lastDate };
 }
 
 function preview(job: DemoImportJob): ImportPreview {
@@ -1096,22 +1089,21 @@ function preview(job: DemoImportJob): ImportPreview {
     const before = account.currentBalance;
     const after = before == null ? null : roundCents(before + totalCredit - totalDebit);
 
-    // Un relevé camt date son solde de clôture : la comparaison se fait ce jour-là, pas avec le solde d'aujourd'hui.
+    // Solde de clôture daté par le relevé camt, sinon par la dernière opération : la comparaison se fait ce jour-là, pas avec
+    // le solde d'aujourd'hui.
     const { closingBalance = null, closingDate = null } = job.import.analysis.statement ?? {};
-    const dated = closingBalance != null && closingDate != null;
-    const bankClosing = dated ? closingBalance : lastLineBalance(job);
+    const closing = closingBalance != null && closingDate != null ? { balance: closingBalance, date: closingDate } : lastLineBalance(job);
     const atClosing =
-        dated && before != null
+        closing && before != null
             ? toCreate
-                  .filter((line) => line.operationDate && line.operationDate <= closingDate)
-                  .reduce((sum, line) => roundCents(sum + (line.amount ?? 0)), balanceAt(demoDb(), account, closingDate))
+                  .filter((line) => line.operationDate && line.operationDate <= closing.date)
+                  .reduce((sum, line) => roundCents(sum + (line.amount ?? 0)), balanceAt(demoDb(), account, closing.date))
             : null;
 
     let balanceDifference: number | null = null;
     let balanceCheck: ImportPreview['balanceCheck'] = 'unavailable';
-    const compared = dated ? atClosing : after;
-    if (bankClosing != null && compared != null) {
-        balanceDifference = roundCents(bankClosing - compared);
+    if (closing && atClosing != null) {
+        balanceDifference = roundCents(closing.balance - atClosing);
         balanceCheck = balanceDifference === 0 ? 'match' : 'mismatch';
     }
 
@@ -1124,10 +1116,10 @@ function preview(job: DemoImportJob): ImportPreview {
         periodTo: dates.at(-1) ?? null,
         balanceBefore: before,
         balanceAfter: after,
-        bankClosingBalance: bankClosing,
+        bankClosingBalance: closing?.balance ?? null,
         balanceCheck,
         balanceDifference,
-        bankClosingDate: dated ? closingDate : null,
+        bankClosingDate: closing?.date ?? null,
         balanceAtClosing: atClosing
     };
 }
@@ -1163,6 +1155,8 @@ function autoCreate(account: Account, lines: DemoImportLine[]) {
             const resolved = tierByKey.get(tierKey);
             if (known) {
                 if (!line.tierPublicId) line.tierPublicId = known.publicId;
+            } else if (!lookups.canAddTiers) {
+                // Il a pu cesser d'être admin depuis l'analyse : la ligne est écrite sans tier.
             } else if (resolved) {
                 if (!line.tierPublicId) line.tierPublicId = resolved.publicId;
             } else if (line.tierPublicId && lookups.tierById(line.tierPublicId)) {
@@ -1184,6 +1178,7 @@ function autoCreate(account: Account, lines: DemoImportLine[]) {
                     company: null,
                     organization: null,
                     bank: null,
+                    isFamily: lookups.family,
                     createdAt: now,
                     updatedAt: null
                 };

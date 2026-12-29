@@ -35,6 +35,35 @@ describe('projections de la démo (API simulée)', () => {
         resetDemoDb();
     });
 
+    it('C7 : import sans les virements permanents, à partir de la prochaine échéance non réglée', () => {
+        const start = todayYmd();
+        const next = new Date(`${start}T12:00:00`);
+        next.setDate(1);
+        next.setMonth(next.getMonth() + 1);
+        const first = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-05`;
+        const template = {
+            frequency: 'mensuel',
+            plannedAmount: 100,
+            startDate: first,
+            endDate: null,
+            isActive: true,
+            accountPublicId: 'ACCCOUR'
+        };
+        const create = (body: object) => call<{ publicId: string }>('POST', '/api/recurring-expenses', { ...template, ...body }).publicId;
+        const transfer = create({ name: 'Vers l’épargne', expenseType: 'virement', targetAccountPublicId: 'ACCSAVE' });
+        const gym = create({ name: 'Salle de sport', expenseType: 'abonnement' });
+        const candidate = (id: string) =>
+            call<ProjectionImportCandidateList>('GET', `/api/projections/import-candidates?startDate=${start}`).items.find(
+                (item) => item.publicId === id
+            );
+        expect(candidate(transfer)).toBeUndefined();
+        expect(candidate(gym)?.firstDate).toBe(first);
+
+        const dues = call<{ items: { publicId: string; scheduledAt: string }[] }>('GET', `/api/recurring-expenses/${gym}/dues`).items;
+        call('POST', `/api/recurring-expenses/${gym}/dues/${dues[0].publicId}/confirm`, {});
+        expect(candidate(gym)?.firstDate).toBe(dues[1].scheduledAt);
+    });
+
     it('liste : deux projections d’exemple, la plus récemment modifiée d’abord', () => {
         const { items, totalCount } = call<ProjectionList>('GET', '/api/projections');
         expect(totalCount).toBe(2);

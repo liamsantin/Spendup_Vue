@@ -3,9 +3,9 @@
  * Portage de `Application/Imports/Parsing/ImportInterpreter.cs` de l'API.
  */
 import type { ImportMappingField } from '@/features/imports/types';
-import { cellAt, cellDisplay, rowIsBlank, type ImportCell, type ImportRow, type ImportTable } from '@/features/demo/imports/csv';
+import { cellAt, cellDisplay, rowIsBlank, type ImportCell, type ImportRow, type ImportTable } from '@/features/imports/reading/csv';
 import { isHeaderCandidate, matchHeader, matchHeaderRow } from '@/features/demo/imports/headers';
-import { cleanLabel, normalizeText, trimNet } from '@/features/demo/imports/text';
+import { cleanLabel, normalizeText, trimNet } from '@/features/imports/reading/text';
 import {
     centsToNumber,
     decAbs,
@@ -16,7 +16,7 @@ import {
     parseDateText,
     toIsoDate,
     type Dec
-} from '@/features/demo/imports/values';
+} from '@/features/imports/reading/values';
 
 export const LABEL_MAX_LENGTH = 255;
 export const ORIGINAL_LABEL_MAX_LENGTH = 500;

@@ -1,3 +1,4 @@
+import { attachReadable } from '@/features/files/household-pieces';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type { TransactionFile } from '@/features/transactions/types';
 
@@ -40,7 +41,7 @@ export const entityFilesApi = {
     },
 
     attach(kind: AttachmentKind, publicId: string, filePublicId: string) {
-        return fetchWrapper.post(filesUrl(kind, publicId), { filePublicId }) as Promise<AttachmentFilesResult>;
+        return attachReadable(() => fetchWrapper.post(filesUrl(kind, publicId), { filePublicId }) as Promise<AttachmentFilesResult>);
     },
 
     detach(kind: AttachmentKind, publicId: string, filePublicId: string) {

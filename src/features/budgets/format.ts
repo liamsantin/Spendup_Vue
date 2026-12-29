@@ -64,7 +64,7 @@ export function formatPercentUsed(value: number, locale?: string): string {
 }
 
 /** Disponible de la période en cours : limite + report (lot 3d) ; hors période courante, la limite. */
-export function budgetAvailable(budget: Pick<Budget, 'isCurrent' | 'limitAmount' | 'availableAmount'>): number {
+export function budgetAvailable(budget: Pick<Budget, 'isCurrent' | 'limitAmount'> & { availableAmount?: number | null }): number {
     return budget.isCurrent && budget.availableAmount != null ? budget.availableAmount : budget.limitAmount;
 }
 

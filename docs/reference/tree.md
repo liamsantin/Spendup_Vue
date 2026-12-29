@@ -1,6 +1,6 @@
 # Inventaire — arborescence `src/`
 
-> Snapshot doc — le code prime en cas d’écart · Relu : 2026-12-24  
+> Snapshot doc — le code prime en cas d’écart · Relu : 2026-12-25  
 > Architecture : `architecture/layers.md`
 
 ```
@@ -23,7 +23,12 @@ src/
 │   ├── tiers/           # annuaire perso de contreparties (stores/internal/)
 │   ├── files/           # documents PDF perso (stores/internal/)
 │   ├── transactions/    # journal, pièces PDF (stores/internal/)
-│   ├── imports/         # imports de relevés CSV / XLSX / camt, modèles (stores/internal/)
+│   ├── imports/         # imports de relevés CSV / XLSX / camt, modèles (stores/internal/), lecture des fichiers (reading/)
+│   ├── data-imports/    # import par type de donnée : lecture, colonnes, plan, envoi, fichiers à remplir
+│   ├── onboarding/      # accueil guidé (pas de store)
+│   ├── glossary/        # termes suisses expliqués, une langue par fichier (data/)
+│   ├── search/          # recherche globale : API et appareil (UI dans layouts/shell)
+│   ├── undo/            # bandeau « Annuler » (X-Undo-Id)
 │   ├── exchange-rates/  # cours de change : lecture, arrondis, textes (pas de store)
 │   ├── savings-goals/   # objectifs d’épargne perso (stores/internal/)
 │   ├── legacy/          # dossier pour les proches chiffré (clé du dossier, stores/internal/ codec)

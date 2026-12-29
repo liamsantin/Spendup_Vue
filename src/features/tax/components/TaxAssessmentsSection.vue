@@ -12,10 +12,12 @@ import { useI18n } from 'vue-i18n';
 import { displayFileName } from '@/features/files/file-name-display';
 import { useFilesStore } from '@/features/files/stores/files-store';
 import { taxApi } from '@/features/tax/api';
+import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { proposePaymentMatches } from '@/features/tax/payment-match';
 import type { AssessmentAmountField, AssessmentRead } from '@/features/tax/reader/assessment';
 import { readAssessmentPdf } from '@/features/tax/reader/pdf';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
+import { parseTaxAmount } from '@/features/tax/format';
 import type {
     TaxAssessment,
     TaxAssessmentKind,
@@ -28,6 +30,7 @@ import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -36,6 +39,10 @@ const props = defineProps<{
     publicId: string;
     /** La déclaration est déposée : la décision ne se saisit qu'ensuite. */
     filed: boolean;
+    /** Dossier commun figé ou pas encore accepté : aucune action d'écriture proposée. */
+    readonly?: boolean;
+    /** Déclaration commune : l'autre adulte ouvre les pièces, elles partent en clair. */
+    joint?: boolean;
     /** Année du dossier : une décision lue d'une autre période fiscale est signalée. */
     year?: number;
     /** Lignes du catalogue, pour choisir celle d'un écart. */
@@ -44,11 +51,13 @@ const props = defineProps<{
 
 const emit = defineEmits<{
     changed: [status: TaxStatus];
+    open: [document: { filePublicId: string; fileName: string }];
 }>();
 
 const { t, locale } = useI18n();
 const money = useTaxMoney();
 const filesStore = useFilesStore();
+const vault = useVaultStore();
 
 const data = ref<TaxAssessments>({ items: [], status: 'deposee', settleSuggested: false });
 const candidates = ref<TaxInstallmentCandidate[]>([]);
@@ -57,6 +66,16 @@ const refundCandidates = ref<TaxInstallmentCandidate[]>([]);
 const picked = ref<Record<string, string | null>>({});
 const saving = ref(false);
 const error = ref('');
+
+/** Champs « montant » du formulaire et leur libellé. */
+const AMOUNT_LABELS = {
+    taxableIncome: 'incomeLabel',
+    taxableWealth: 'wealthLabel',
+    totalTax: 'totalTaxLabel',
+    installmentsPaid: 'installmentsLabel',
+    interest: 'interestLabel',
+    balance: 'balanceLabel'
+} as const;
 
 interface DeviationDraft {
     code: string;
@@ -98,12 +117,21 @@ const kindItems = computed(() =>
     }))
 );
 const lineItems = computed(() => props.lines.map((line) => ({ title: line.label, value: line.code })));
-const fileItems = computed(() =>
-    filesStore.items.map((file) => ({
+const fileItems = computed(() => {
+    const items = filesStore.items.map((file) => ({
         title: displayFileName(file.publicId, file.nameOriginal, t('vault.unreadable')),
         value: file.publicId
-    }))
-);
+    }));
+    // la pièce du document repris peut venir de l'autre adulte : elle n'est pas dans cette bibliothèque
+    const current = data.value.items.find((item) => item.publicId === editing.value);
+    if (current?.filePublicId && !items.some((item) => item.value === current.filePublicId)) {
+        items.unshift({
+            title: displayFileName(current.filePublicId, current.fileName, t('vault.unreadable')),
+            value: current.filePublicId
+        });
+    }
+    return items;
+});
 
 function formatDate(iso: string): string {
     const date = new Date(`${iso}T00:00:00`);
@@ -112,13 +140,6 @@ function formatDate(iso: string): string {
 
 function labelOf(code: string): string {
     return props.lines.find((line) => line.code === code)?.label ?? code;
-}
-
-function parseAmount(raw: string): number | null {
-    const text = raw.replace(/[’'\s]/g, '').replace(',', '.');
-    if (!text) return null;
-    const value = Number(text);
-    return Number.isFinite(value) ? value : null;
 }
 
 const toItems = (list: TaxInstallmentCandidate[]) =>
@@ -197,27 +218,42 @@ async function run(action: () => Promise<TaxAssessments>): Promise<boolean> {
     }
 }
 
+/** Libellé du premier montant illisible. L'envoyer vide effacerait en silence celui déjà enregistré. */
+function unreadableAmount(): string | null {
+    const isUnreadable = (raw: string) => Number.isNaN(parseTaxAmount(raw));
+    for (const [field, label] of Object.entries(AMOUNT_LABELS) as [keyof typeof AMOUNT_LABELS, string][]) {
+        if (isUnreadable(draft.value[field])) return t(`taxPage.assessments.${label}`);
+    }
+    const row = draft.value.deviations.find((item) => isUnreadable(item.assessed));
+    return row ? labelOf(row.code) || t('taxPage.assessments.deviationAssessed') : null;
+}
+
 async function save() {
     if (!draft.value.issuedAt) {
         error.value = t('taxPage.assessments.invalid');
+        return;
+    }
+    const unreadable = unreadableAmount();
+    if (unreadable) {
+        error.value = t('taxPage.amountInvalid', { line: unreadable });
         return;
     }
     const body: TaxAssessmentPayload = {
         competence: draft.value.competence,
         kind: draft.value.kind,
         issuedAt: draft.value.issuedAt,
-        taxableIncome: parseAmount(draft.value.taxableIncome),
-        taxableWealth: parseAmount(draft.value.taxableWealth),
-        totalTax: parseAmount(draft.value.totalTax),
-        installmentsPaid: parseAmount(draft.value.installmentsPaid),
-        interest: parseAmount(draft.value.interest),
-        balance: parseAmount(draft.value.balance),
+        taxableIncome: parseTaxAmount(draft.value.taxableIncome),
+        taxableWealth: parseTaxAmount(draft.value.taxableWealth),
+        totalTax: parseTaxAmount(draft.value.totalTax),
+        installmentsPaid: parseTaxAmount(draft.value.installmentsPaid),
+        interest: parseTaxAmount(draft.value.interest),
+        balance: parseTaxAmount(draft.value.balance),
         paymentDueDate: draft.value.paymentDueDate || null,
         note: draft.value.note.trim() || null,
         filePublicId: draft.value.filePublicId,
         deviations: draft.value.deviations
-            .filter((row) => row.code && parseAmount(row.assessed) !== null)
-            .map((row) => ({ code: row.code, assessed: parseAmount(row.assessed) ?? 0, comment: row.comment ?? null }))
+            .filter((row) => row.code && parseTaxAmount(row.assessed) !== null)
+            .map((row) => ({ code: row.code, assessed: parseTaxAmount(row.assessed) ?? 0, comment: row.comment ?? null }))
     };
     const target = editing.value;
     const done = await run(() =>
@@ -311,10 +347,10 @@ async function readPdf(event: Event) {
         if (!read.competence && !editing.value) notes.push({ text: t('taxPage.assessments.read.noCompetence'), warn: true });
         notes.push({ text: t('taxPage.assessments.read.review'), warn: false });
         readNotes.value = notes;
-        // Le PDF est rangé dans la bibliothèque (chiffré par le Coffre s'il est ouvert) et joint au document.
+        // Le PDF est rangé dans la bibliothèque et joint au document ; chiffré par le Coffre, sauf sur une déclaration commune.
         if (!draft.value.filePublicId) {
             try {
-                draft.value.filePublicId = (await filesStore.uploadFile(file)).publicId;
+                draft.value.filePublicId = (await filesStore.uploadFile(file, undefined, { household: props.joint })).publicId;
             } catch {
                 readNotes.value.push({ text: t('taxPage.assessments.read.notStored'), warn: true });
             }
@@ -363,7 +399,7 @@ watch(() => props.publicId, load);
 
 <template>
     <section class="tax-form" data-test="tax-assessments">
-        <h2 class="tax-form__legend">{{ t('taxPage.assessments.heading') }}</h2>
+        <h2 class="tax-form__legend">{{ t('taxPage.assessments.heading') }}<GlossaryTip term="taxAssessment" /></h2>
         <p class="tax-muted">{{ t('taxPage.assessments.hint') }}</p>
         <p v-if="error" class="tax-check is-toCheck" role="alert">{{ error }}</p>
         <p v-if="!filed" class="tax-muted" data-test="tax-assessments-not-filed">{{ t('taxPage.assessments.notFiled') }}</p>
@@ -413,13 +449,13 @@ watch(() => props.publicId, load);
                 <ul v-if="item.transactions?.length" class="tax-pillar3a__list">
                     <li v-for="tx in item.transactions" :key="tx.publicId">
                         {{ tx.label }} · {{ formatDate(tx.date) }} · {{ money(tx.amount) }}
-                        <button type="button" class="su-btn" :disabled="saving" @click="unlink(item, tx.publicId)">
+                        <button v-if="!readonly" type="button" class="su-btn" :disabled="saving" @click="unlink(item, tx.publicId)">
                             {{ t('taxPage.assessments.unlink') }}
                         </button>
                     </li>
                 </ul>
                 <div
-                    v-if="(isOpenDue(item) && candidateItems.length) || (isOpenRefund(item) && refundItems.length)"
+                    v-if="!readonly && ((isOpenDue(item) && candidateItems.length) || (isOpenRefund(item) && refundItems.length))"
                     class="tax-form__field"
                 >
                     <AppSelectField
@@ -436,26 +472,36 @@ watch(() => props.publicId, load);
                     </button>
                 </div>
                 <p
-                    v-if="proposals[item.publicId] && picked[item.publicId] === proposals[item.publicId]"
+                    v-if="!readonly && proposals[item.publicId] && picked[item.publicId] === proposals[item.publicId]"
                     class="tax-fiche__detail"
                     data-test="tax-assessment-proposed"
                 >
                     {{ t('taxPage.installments.proposed') }}
                 </p>
                 <p v-if="item.filePublicId" class="tax-fiche__detail" data-test="tax-assessment-file">
-                    {{ displayFileName(item.filePublicId, item.fileName, t('vault.unreadable')) }}
+                    <button
+                        type="button"
+                        class="tax-fiche__open"
+                        @click="emit('open', { filePublicId: item.filePublicId, fileName: item.fileName ?? '' })"
+                    >
+                        {{ displayFileName(item.filePublicId, item.fileName, t('vault.unreadable')) }}
+                    </button>
                 </p>
                 <p v-if="item.note" class="tax-fiche__detail">{{ item.note }}</p>
             </div>
-            <button type="button" class="su-btn" :disabled="saving" @click="edit(item)">{{ t('taxPage.assessments.edit') }}</button>
-            <button type="button" class="su-btn" :disabled="saving" @click="remove(item)">{{ t('taxPage.assessments.remove') }}</button>
+            <template v-if="!readonly">
+                <button type="button" class="su-btn" :disabled="saving" @click="edit(item)">{{ t('taxPage.assessments.edit') }}</button>
+                <button type="button" class="su-btn" :disabled="saving" @click="remove(item)">
+                    {{ t('taxPage.assessments.remove') }}
+                </button>
+            </template>
         </article>
 
-        <p v-if="data.settleSuggested" class="tax-check" data-test="tax-assessments-settle-suggested">
+        <p v-if="data.settleSuggested && !readonly" class="tax-check" data-test="tax-assessments-settle-suggested">
             {{ t('taxPage.assessments.settleSuggested') }}
         </p>
 
-        <div v-if="data.items.length" class="tax-form__actions">
+        <div v-if="data.items.length && !readonly" class="tax-form__actions">
             <button v-if="data.status === 'taxee'" type="button" class="su-btn" :disabled="saving" @click="setStatus('contestee')">
                 {{ t('taxPage.assessments.contest') }}
             </button>
@@ -473,7 +519,7 @@ watch(() => props.publicId, load);
             </button>
         </div>
 
-        <form v-if="filed" class="tax-form" @submit.prevent="save">
+        <form v-if="filed && !readonly" class="tax-form" @submit.prevent="save">
             <div class="tax-form__actions">
                 <input
                     ref="pdfInput"
@@ -532,7 +578,10 @@ watch(() => props.publicId, load);
                 </div>
             </div>
             <div class="tax-form__row">
-                <label :for="`${fieldId}-income-label`" class="tax-form__label">{{ t('taxPage.assessments.incomeLabel') }}</label>
+                <div class="su-label-tip">
+                    <label :for="`${fieldId}-income-label`" class="tax-form__label">{{ t('taxPage.assessments.incomeLabel') }}</label
+                    ><GlossaryTip term="taxableIncome" />
+                </div>
                 <div class="tax-form__field">
                     <AppTextField
                         :id="`${fieldId}-income-label`"
@@ -651,6 +700,9 @@ watch(() => props.publicId, load);
                         variant="outlined"
                         hide-details
                     />
+                    <p v-if="joint && vault.exists" class="tax-fiche__detail" data-test="joint-files-note">
+                        {{ t('taxPage.joint.files') }}
+                    </p>
                 </div>
             </div>
             <div v-for="(row, index) in draft.deviations" :key="index" class="tax-form__row">

@@ -10,7 +10,7 @@ import { PlusIcon, TrashIcon } from 'vue-tabler-icons';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { AppError } from '@/utils/errors/app-error';
 import { categorySelectItems } from '@/features/categories/payload';
-import { filterCategoryTreeByType } from '@/features/categories/format';
+import { categoriesInScope, filterCategoryTreeByType } from '@/features/categories/format';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import {
     SPLIT_MAX_PARTS,
@@ -28,6 +28,8 @@ import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 const props = defineProps<{
     transaction: Transaction;
     disabled?: boolean;
+    /** Opération d'un compte commun : parts dans les catégories du foyer. */
+    family?: boolean;
     /** Lignes lues sur un ticket joint (catégories à choisir) : proposées comme ventilation de départ. */
     proposedRows?: SplitDraftRow[];
 }>();
@@ -51,7 +53,9 @@ const busy = computed(() => props.disabled || store.acting);
 const remaining = computed(() => splitRemaining(total.value, rows.value));
 
 const categoryItems = computed(() =>
-    categorySelectItems(filterCategoryTreeByType(categoriesStore.tree, 'depense'), { noneTitle: t('transactionsPage.split.pickCategory') })
+    categorySelectItems(filterCategoryTreeByType(categoriesInScope(categoriesStore.tree, props.family), 'depense'), {
+        noneTitle: t('transactionsPage.split.pickCategory')
+    })
 );
 
 function money(value: number): string {

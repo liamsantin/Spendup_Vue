@@ -76,6 +76,23 @@ describe('recurring link transactions', () => {
         expect(isTransactionLinkableToRecurrence(tx({ source: 'import' }), 'expense', 'acc-1', accounts)).toBe(true);
     });
 
+    it('accepte, pour un virement permanent, le virement entre ses deux comptes', () => {
+        const transfer = (credit: string) =>
+            tx({
+                type: 'transfert',
+                movements: [
+                    { accountPublicId: 'acc-1', amount: -42, sens: 'debit' },
+                    { accountPublicId: credit, amount: 42, sens: 'credit' }
+                ]
+            });
+        const both = [...accounts, { ...account(), publicId: 'epargne' }, { ...account(), publicId: 'autre' }];
+        const linkable = (credit: string, target?: string) =>
+            isTransactionLinkableToRecurrence(transfer(credit), 'expense', 'acc-1', both, target);
+        expect(linkable('epargne', 'epargne')).toBe(true);
+        expect(linkable('autre', 'epargne')).toBe(false);
+        expect(linkable('epargne')).toBe(false);
+    });
+
     it('refuse type / compte / source / lien existant', () => {
         expect(isTransactionLinkableToRecurrence(tx({ type: 'revenu' }), 'expense', 'acc-1', accounts)).toBe(false);
         expect(isTransactionLinkableToRecurrence(tx({ type: 'depense' }), 'income', 'acc-1', accounts)).toBe(false);

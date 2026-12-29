@@ -17,6 +17,7 @@ import {
     useSavingsGoalsStore
 } from '@/features/savings-goals';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
+import { useFamilyManagement } from '@/features/family/sharing';
 import type { SavingsGoalStatus } from '@/features/savings-goals/types';
 import SavingsGoalDetail, { type SavingsGoalDetailTab } from '@/features/savings-goals/components/SavingsGoalDetail.vue';
 import { SAVINGS_GOALS_PATHS as GOALS_PATHS, savingsGoalPublicIdFromPath } from '@/features/savings-goals/paths';
@@ -26,6 +27,7 @@ import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 const SEARCH_DEBOUNCE_MS = 300;
 
 const { t } = useI18n();
+const { canManage } = useFamilyManagement();
 const route = useRoute();
 const router = useRouter();
 const store = useSavingsGoalsStore();
@@ -179,7 +181,7 @@ if (!accountsStore.initialized) {
                 {{ t('common.back') }}
             </button>
             <button
-                v-if="!notFound && detailItem"
+                v-if="!notFound && detailItem && canManage(detailItem)"
                 type="button"
                 class="su-btn su-btn--ink"
                 :disabled="store.acting"

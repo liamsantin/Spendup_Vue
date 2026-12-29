@@ -21,6 +21,7 @@ import { userCurrency } from '@/features/user-settings/display-preferences';
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -242,7 +243,7 @@ onMounted(() => void load());
                     </div>
 
                     <template v-if="result.schedule?.length">
-                        <h3 class="repay__subhead">{{ t('repaymentSimulator.scheduleTitle') }}</h3>
+                        <h3 class="repay__subhead">{{ t('repaymentSimulator.scheduleTitle') }}<GlossaryTip term="amortization" /></h3>
                         <div class="su-table-wrap">
                             <table class="su-table">
                                 <thead>

@@ -72,6 +72,8 @@ export const useRecurringPaymentsStore = defineStore('recurringPayments', () => 
         deleteExpense: crud.deleteExpense,
         deleteIncome: crud.deleteIncome,
         loadDues: crud.loadDues,
+        loadMoreDues: crud.loadMoreDues,
+        hasMoreDues: crud.hasMoreDues,
         confirmDue: crud.confirmDue,
         linkDue: crud.linkDue,
         skipDue: crud.skipDue,

@@ -179,10 +179,10 @@ test.describe('Planning — impôts, fiche', () => {
     test('revenus et aide', async ({ page }) => {
         await openPage(page, DETAIL, TITLE);
         await snapStep(page, 1, 'revenus');
-        const help = page.getByRole('main').locator('.tax-help__btn').first();
+        const help = page.getByRole('main').getByRole('button', { name: /^Votre salaire net de l’année/ });
         await center(help);
         await help.hover();
-        const tip = page.locator('.tax-help__tip:visible');
+        const tip = page.locator('.app-tooltip.app-overlay--active > .app-overlay__content');
         await expect(tip).toHaveCount(1);
         // Placée pendant sa transition d’ouverture (échelle retirée par calcul), la bulle prend une largeur, donc des
         // retours à la ligne, qui varient d’un passage à l’autre (mesuré à 320 px). Fin de la transition, puis nouveau

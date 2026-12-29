@@ -124,12 +124,13 @@ const operator = LEGAL_OPERATOR;
                         police d’assurance, décompte de prestations, certificat de salaire ou de prévoyance, document fiscal, relevé de
                         compte, de carte ou de portefeuille, contrat de prêt ou hypothécaire, avis d’exécution, bail ou avis de hausse de
                         loyer. Ni la photo ni le document ne sont envoyés à personne pour cela. D’un relevé en PDF, seules les opérations
-                        lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. Pour reconnaître un document
-                        déposé et le retrouver par un mot qu’il contient, son texte est lu et gardé sur votre appareil seulement : jamais
-                        envoyé, chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion. Une page photographiée avec
-                        la caméra pour être lue est redressée sur votre appareil et n’est gardée que si vous l’ajoutez vous-même à vos
-                        documents. Dans l’app de bureau, la lecture peut passer par la reconnaissance de texte du système d’exploitation,
-                        qui travaille elle aussi sur l’appareil.
+                        lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. De même, le fichier Excel ou
+                        CSV dont vous reprenez vos données (comptes, catégories, budgets…) est lu sur votre appareil : seules les lignes que
+                        vous validez sont envoyées. Pour reconnaître un document déposé et le retrouver par un mot qu’il contient, son texte
+                        est lu et gardé sur votre appareil seulement : jamais envoyé, chiffré s’il vient de votre Coffre, effacé avec le
+                        document et à la déconnexion. Une page photographiée avec la caméra pour être lue est redressée sur votre appareil
+                        et n’est gardée que si vous l’ajoutez vous-même à vos documents. Dans l’app de bureau, la lecture peut passer par la
+                        reconnaissance de texte du système d’exploitation, qui travaille elle aussi sur l’appareil.
                     </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Les personnes que vous mentionnez</h3>
@@ -258,6 +259,21 @@ const operator = LEGAL_OPERATOR;
                         Les montants, dates, libellés et catégories ne sont pas chiffrés par le Coffre : ils servent aux calculs, aux
                         budgets et aux alertes. Ils restent protégés par le chiffrement de nos serveurs.
                     </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Votre foyer est l’exception. Un compte, un tiers ou un bien que vous mettez en commun, un fichier du dossier du
+                        foyer et une déclaration d’impôts commune se lisent à plusieurs : leurs champs ne sont pas chiffrés par le Coffre.
+                        Il en va de même, nom et contenu, des fichiers joints à un élément du foyer : bien, tiers, récurrence, crédit ou
+                        opération d’un compte commun, et des pièces d’une déclaration d’impôts commune, par exemple un certificat de
+                        salaire. Les membres du foyer les lisent (pour la déclaration commune, seulement les deux adultes concernés), et ils
+                        restent protégés par le chiffrement de nos serveurs, dont nous détenons les clés.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Un compte que vous mettez en commun, ou un fichier de votre Coffre que vous joignez à un élément du foyer ou à une
+                        déclaration commune, est déchiffré sur votre appareil au moment où vous le demandez. Les fichiers joints aux
+                        opérations de ce compte le sont aussitôt après, ou à la prochaine ouverture du Coffre de la personne qui les a
+                        ajoutés. Un fichier ainsi déchiffré le reste, même si vous le détachez ensuite. Vos éléments personnels, eux,
+                        restent chiffrés par le Coffre.
+                    </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
                         Si vous vous connectez uniquement avec Google, le Coffre s’active dès que vous définissez une phrase de Coffre ou un
                         mot de passe, dans Paramètres, Sécurité. Les champs du Coffre ne sont jamais partagés avec vos amis.
@@ -361,6 +377,12 @@ const operator = LEGAL_OPERATOR;
                         par le Coffre restent masqués pour lui.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Lorsque vous mettez un élément en commun avec votre foyer, tous ses membres le lisent en entier, y compris les
+                        champs que le Coffre chiffre d’habitude : IBAN, coordonnées, plaque, adresse ou notes. Ils ouvrent aussi les
+                        fichiers qui y sont joints. Une déclaration d’impôts commune et ses pièces ne se lisent qu’à deux : par vous et par
+                        l’adulte que vous désignez, dès sa création, et encore s’il la refuse ou si l’un de vous quitte le foyer.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Dans les échanges, vous pouvez envoyer à un ami ou à un membre de votre foyer une copie d’un fichier, d’une fiche
                         tiers, d’un plan de catégories ou de budgets, d’un modèle d’import, de règles de catégorisation, de tags, d’une
                         charge récurrente ou d’un objectif d’épargne, un modèle de contrat, le résultat d’un outil pour information, ou lui
@@ -436,6 +458,9 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">
                             Fichier et données brutes d’un import : supprimés dès que l’import est validé, annulé ou supprimé ; un import
                             jamais validé expire après 30 jours
+                        </li>
+                        <li class="mb-2">
+                            De quoi annuler une reprise de données (ce qu’elle a créé, et l’état d’avant de ce qu’elle a modifié) : 90 jours
                         </li>
                         <li class="mb-2">Journaux du serveur : 90 jours</li>
                         <li class="mb-2">Sauvegardes : les quotidiennes sont gardées 30 jours et les mensuelles 12 mois, puis effacées</li>

@@ -30,6 +30,7 @@ const { t, locale } = useI18n();
 const tileClass = computed(() => assetTypeTile(props.asset.type));
 const icon = computed(() => assetTypeIcon(props.asset.type));
 const sold = computed(() => !props.asset.isActive);
+const canManage = computed(() => props.asset.canManage !== false);
 
 /** Détail court selon le type (marque / modèle, quantité, type d’objet…). */
 const shortDetail = computed(() => {
@@ -82,7 +83,7 @@ function onActivate(event: MouseEvent) {
             <span class="su-tile" :class="tileClass" aria-hidden="true">
                 <component :is="icon" :size="18" stroke-width="1.6" />
             </span>
-            <div class="asset-card__actions" @click.stop>
+            <div v-if="canManage" class="asset-card__actions" @click.stop>
                 <AppMenu location="bottom end" :offset="4">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')">

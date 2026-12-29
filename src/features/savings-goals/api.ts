@@ -46,7 +46,7 @@ export const savingsGoalsApi = {
         return fetchWrapper.put(`/api/savings-goals/${encodeURIComponent(publicId)}`, body) as Promise<SavingsGoal>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/savings-goals/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/savings-goals/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     }
 };

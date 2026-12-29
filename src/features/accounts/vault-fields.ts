@@ -1,7 +1,7 @@
 /**
  * Champs du socle d’un compte (`iban`, `account_number`) : déchiffrés à la lecture, chiffrés à l’envoi
- * quand le Coffre est ouvert et que le compte appartient à l’utilisateur. Coffre absent ou verrouillé :
- * tout passe en clair, comme avant.
+ * quand le Coffre est ouvert et que le compte est personnel. Coffre absent ou verrouillé, ou compte du foyer
+ * (les autres membres n’ont pas la clé) : tout passe en clair.
  */
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { isCipher } from '@/features/vault/crypto';
@@ -34,6 +34,20 @@ export async function decryptAccountFields(account: Account): Promise<Account> {
         if (result.ok) next.accountNumber = result.value;
     }
     return next;
+}
+
+/**
+ * Compte personnel qui devient commun : ses champs chiffrés repartent en clair avec la demande, l’API ne peut pas les ouvrir.
+ * Un champ illisible sur cet appareil est omis : l’API refuse et demande d’ouvrir le Coffre.
+ * @param account Compte tel que renvoyé par l’API.
+ */
+export async function openForFamily(account: Account): Promise<{ iban?: string; accountNumber?: string }> {
+    const readable = await decryptAccountFields(account);
+    const opened = (stored: string | null | undefined, value: string | null | undefined) =>
+        isCipher(stored) && value && !isCipher(value) ? value : undefined;
+    const iban = opened(account.iban, readable.iban);
+    const accountNumber = opened(account.accountNumber, readable.accountNumber);
+    return { ...(iban ? { iban } : {}), ...(accountNumber ? { accountNumber } : {}) };
 }
 
 /** Vrai si le Coffre est ouvert : les champs du socle doivent partir chiffrés. */

@@ -51,6 +51,9 @@ export type CalendarOccurrence = {
     color: string | null;
     isRecurring: boolean;
     isModified: boolean;
+    /** Lieu et description de l'occurrence : ceux de l'exception, sinon de la série. Absents hors événement saisi. */
+    lieu?: string | null;
+    description?: string | null;
     /** Membre de la famille qui partage la source ; null pour ses propres éléments. */
     sharedBy?: string | null;
     /** Présent sur l'occurrence d'un événement ancré ouvert depuis une source : sert à libérer l'ancrage resté vide. */

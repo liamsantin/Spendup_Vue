@@ -5,6 +5,7 @@ defineOptions({ name: 'TaxFichesSection' });
 import { ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
+import { parseTaxAmount } from '@/features/tax/format';
 import type { TaxEntry, TaxEntryKind, TaxPerson } from '@/features/tax/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
@@ -26,6 +27,8 @@ const props = defineProps<{
     saving: boolean;
     /** Faux pour une déclaration déposée : les fiches ne se reportent plus sur les lignes. */
     canReport?: boolean;
+    /** Dossier commun figé ou pas encore accepté : aucune action d'écriture proposée. */
+    readonly?: boolean;
     /** Enregistre une fiche ; `true` si elle l'est (le brouillon est alors vidé). */
     add: (kind: TaxEntryKind, draft: TaxFicheDraft) => Promise<boolean>;
 }>();
@@ -66,8 +69,18 @@ function secondaryLabel(kind: TaxEntryKind): string {
     return '';
 }
 
+/** Montant illisible, par sorte de fiche : le texte tapé reste dans le champ. */
+const errors = ref<Record<string, string>>({});
+
 async function submit(kind: TaxEntryKind) {
     const draft = draftOf(kind);
+    const unreadable = Number.isNaN(parseTaxAmount(draft.amount))
+        ? amountLabel(kind)
+        : Number.isNaN(parseTaxAmount(draft.secondary))
+          ? secondaryLabel(kind)
+          : '';
+    errors.value = { ...errors.value, [kind]: unreadable ? t('taxPage.amountInvalid', { line: unreadable }) : '' };
+    if (unreadable) return;
     if (await props.add(kind, draft)) {
         draft.title = '';
         draft.detail = '';
@@ -88,11 +101,11 @@ async function submit(kind: TaxEntryKind) {
                 </div>
                 <p v-if="entry.amount != null" class="tax-fiche__amount">{{ money(entry.amount) }}</p>
                 <p v-if="entry.secondaryAmount != null" class="tax-fiche__amount">{{ money(entry.secondaryAmount) }}</p>
-                <button type="button" class="su-btn" :disabled="saving" @click="emit('remove', entry.publicId)">
+                <button v-if="!readonly" type="button" class="su-btn" :disabled="saving" @click="emit('remove', entry.publicId)">
                     {{ t('taxPage.fiches.remove') }}
                 </button>
             </article>
-            <form class="tax-form" @submit.prevent="submit(kind)">
+            <form v-if="!readonly" class="tax-form" @submit.prevent="submit(kind)">
                 <div class="tax-form__row">
                     <label :for="`${fieldId}-title-${kind}`" class="tax-form__label">{{ t('taxPage.fiches.title') }}</label>
                     <div class="tax-form__field">
@@ -141,6 +154,7 @@ async function submit(kind: TaxEntryKind) {
                         />
                     </div>
                 </div>
+                <p v-if="errors[kind]" class="tax-check is-toCheck" role="alert">{{ errors[kind] }}</p>
                 <div class="tax-form__actions">
                     <button type="submit" class="su-btn" :disabled="saving">{{ t('taxPage.fiches.save') }}</button>
                     <button

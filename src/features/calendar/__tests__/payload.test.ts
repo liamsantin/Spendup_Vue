@@ -146,6 +146,59 @@ describe('buildUpdateEventPayload', () => {
         });
     });
 
+    it('décale en heures locales : une occurrence d’été déplacée en hiver garde son heure', () => {
+        const event = timedEvent();
+        const occurrence = occurrenceOf(event, local(2026, 10, 19, 9), local(2026, 10, 19, 10));
+        const initial = eventToFormFields(event, occurrence);
+        // +7 jours, par-dessus le retour à l'heure d'hiver du 25.10.2026
+        const moved = { ...initial, startDate: '2026-10-26', endDate: '2026-10-26' };
+        const series = buildUpdateEventPayload(moved, { event, initial, scope: 'series', timezone: 'Europe/Zurich' });
+        expect(series.ok && series.payload).toMatchObject({ startUtc: local(2026, 3, 9, 9), endUtc: local(2026, 3, 9, 10) });
+    });
+
+    it('réécrit la règle qui portait l’ancien jour de la semaine ou l’ancien quantième', () => {
+        const event = timedEvent({ recurrenceRule: 'FREQ=WEEKLY;BYDAY=MO;COUNT=8' });
+        const occurrence = occurrenceOf(event, local(2026, 3, 16, 9), local(2026, 3, 16, 10));
+        const initial = eventToFormFields(event, occurrence);
+        const tuesday = { ...initial, startDate: '2026-03-17', endDate: '2026-03-17' };
+        const occurrenceStart = occurrenceStartOf(occurrence);
+        const ruleOf = (fields: typeof initial, scope: 'occurrence' | 'following' | 'series', evt = event) => {
+            const built = buildUpdateEventPayload(fields, { event: evt, initial, scope, occurrenceStart });
+            return built.ok ? built.payload.recurrenceRule : built.code;
+        };
+        expect(ruleOf(tuesday, 'series')).toBe('FREQ=WEEKLY;COUNT=8');
+        expect(ruleOf(tuesday, 'following')).toBe('FREQ=WEEKLY;COUNT=8');
+        expect(ruleOf(tuesday, 'occurrence')).toBeUndefined();
+        // même jour de la semaine, ou règle sans jour : rien à réécrire
+        expect(ruleOf({ ...initial, startDate: '2026-03-23', endDate: '2026-03-23' }, 'series')).toBeUndefined();
+        expect(ruleOf(tuesday, 'series', timedEvent({ recurrenceRule: 'FREQ=WEEKLY;COUNT=8' }))).toBeUndefined();
+
+        const monthly = timedEvent({ recurrenceRule: 'FREQ=MONTHLY;BYMONTHDAY=2' });
+        const opened = eventToFormFields(monthly);
+        const third = buildUpdateEventPayload(
+            { ...opened, startDate: '2026-03-03', endDate: '2026-03-03' },
+            { event: monthly, initial: opened, scope: 'series' }
+        );
+        expect(third.ok && third.payload.recurrenceRule).toBe('FREQ=MONTHLY');
+    });
+
+    it('part des textes de l’occurrence, et envoie le retour à ceux de la série', () => {
+        const event = timedEvent({ lieu: 'Salle A', description: 'Tapis' });
+        const base = occurrenceOf(event, local(2026, 3, 16, 9), local(2026, 3, 16, 10));
+        const occurrence = { ...base, title: 'Sport en plein air', lieu: 'Parc', description: null };
+        const initial = eventToFormFields(event, occurrence);
+        expect(initial).toMatchObject({ title: 'Sport en plein air', lieu: 'Parc', description: '' });
+
+        const back = buildUpdateEventPayload(
+            { ...initial, title: 'Sport', lieu: 'Salle A' },
+            { event, initial, scope: 'occurrence', occurrenceStart: occurrenceStartOf(occurrence) }
+        );
+        expect(back.ok && back.payload).toMatchObject({ title: 'Sport', lieu: 'Salle A' });
+        expect(back.ok && 'description' in back.payload).toBe(false);
+        // réponse d'une API qui ne donne pas ces champs : ceux de la série
+        expect(eventToFormFields(event, base)).toMatchObject({ lieu: 'Salle A', description: 'Tapis' });
+    });
+
     it('ne touche pas à la règle pour une seule occurrence, l’efface sinon', () => {
         const event = timedEvent();
         const initial = eventToFormFields(event);

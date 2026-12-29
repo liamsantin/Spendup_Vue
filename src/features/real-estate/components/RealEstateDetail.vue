@@ -54,6 +54,7 @@ const localError = ref<string | null>(null);
 const editOpen = ref(false);
 
 const asset = computed(() => assetsStore.findByPublicId(props.assetPublicId));
+const canManage = computed(() => asset.value?.canManage !== false);
 const details = computed(() => realEstateDetailsOf(asset.value));
 const summary = computed(() => asset.value?.realEstate?.summary ?? null);
 const currency = computed(() => asset.value?.currency ?? '');
@@ -224,7 +225,7 @@ watch(
 );
 
 function openEdit() {
-    if (!asset.value) return;
+    if (!asset.value || !canManage.value) return;
     editOpen.value = true;
 }
 
@@ -271,11 +272,26 @@ defineExpose({ openEdit, reload: loadAsset });
             </div>
 
             <div v-else class="re-detail__panel">
-                <RealEstateUnitsPanel v-if="activeTab === 'lots'" :asset-public-id="assetPublicId" />
-                <RealEstateChargesPanel v-else-if="activeTab === 'charges'" :asset-public-id="assetPublicId" :currency="currency" />
-                <RealEstateMaintenancePanel v-else-if="activeTab === 'travaux'" :asset-public-id="assetPublicId" :currency="currency" />
-                <RealEstateDocumentsPanel v-else-if="activeTab === 'documents'" :asset-public-id="assetPublicId" />
-                <RealEstateRentalsPanel v-else-if="activeTab === 'baux'" :asset-public-id="assetPublicId" :currency="currency" />
+                <RealEstateUnitsPanel v-if="activeTab === 'lots'" :asset-public-id="assetPublicId" :can-manage="canManage" />
+                <RealEstateChargesPanel
+                    v-else-if="activeTab === 'charges'"
+                    :asset-public-id="assetPublicId"
+                    :currency="currency"
+                    :can-manage="canManage"
+                />
+                <RealEstateMaintenancePanel
+                    v-else-if="activeTab === 'travaux'"
+                    :asset-public-id="assetPublicId"
+                    :currency="currency"
+                    :can-manage="canManage"
+                />
+                <RealEstateDocumentsPanel v-else-if="activeTab === 'documents'" :asset-public-id="assetPublicId" :can-manage="canManage" />
+                <RealEstateRentalsPanel
+                    v-else-if="activeTab === 'baux'"
+                    :asset-public-id="assetPublicId"
+                    :currency="currency"
+                    :can-manage="canManage"
+                />
                 <AssetTransactionsPanel v-else-if="activeTab === 'transactions'" :asset-public-id="assetPublicId" />
             </div>
 

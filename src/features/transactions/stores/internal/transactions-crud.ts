@@ -21,6 +21,7 @@ import {
     serverListFilters,
     type TransactionsState
 } from '@/features/transactions/stores/internal/transactions-state';
+import { undoable } from '@/features/undo/undo';
 
 export const TRANSACTION_NOT_FOUND_CODE = 'transaction_not_found';
 export const TRANSACTION_NOT_FOUND_MESSAGE = 'Cette transaction n’est plus disponible.';
@@ -416,7 +417,13 @@ export function createTransactionsCrud(state: TransactionsState) {
         beginActing();
         clearError();
         try {
-            const result = body ? await transactionsApi.setSplit(txPublicId, body) : await transactionsApi.clearSplit(txPublicId);
+            const result = body
+                ? await transactionsApi.setSplit(txPublicId, body)
+                : await undoable(
+                      'splitRemoved',
+                      (undoId) => transactionsApi.clearSplit(txPublicId, undoId),
+                      async () => upsertItem(normalizeTransaction(await transactionsApi.get(txPublicId)))
+                  );
             const known = state.allKnownItems().find((item) => item.publicId === txPublicId);
             if (known) upsertItem({ ...known, categoryPublicId: result.categoryPublicId, splits: result.splits });
             return result;
@@ -488,6 +495,24 @@ export function createTransactionsCrud(state: TransactionsState) {
         }
     }
 
+    /** Suppression annulée : liste, soldes, compteurs et échéances liées sont relus. */
+    async function reloadAfterDeletionUndone(accountIds: string[], known?: Transaction) {
+        invalidateAllLists();
+        refreshTagCountersIfLoaded();
+        await Promise.all([refetchActive(), refreshAccountBalances(accountIds)]);
+        const templates = [
+            ['expense', known?.recurringExpensePublicId],
+            ['income', known?.recurringIncomePublicId]
+        ] as const;
+        for (const [kind, templateId] of templates) {
+            if (!templateId) continue;
+            const { useRecurringPaymentsStore } = await import('@/features/recurring-payments/stores/recurring-payments-store');
+            await useRecurringPaymentsStore()
+                .loadDues(kind, templateId, { force: true })
+                .catch(() => undefined);
+        }
+    }
+
     async function deleteTransaction(publicId: string, options?: { unlockPeriod?: boolean }) {
         beginActing();
         clearError();
@@ -500,7 +525,11 @@ export function createTransactionsCrud(state: TransactionsState) {
                     throw new AppError(TRANSACTION_FORBIDDEN_MESSAGE, 403, TRANSACTION_FORBIDDEN_CODE);
                 }
             }
-            await transactionsApi.remove(publicId, options?.unlockPeriod);
+            await undoable(
+                'transactionDeleted',
+                (undoId) => transactionsApi.remove(publicId, options?.unlockPeriod, undoId),
+                () => reloadAfterDeletionUndone(accountIds, known)
+            );
             removeItemLocal(publicId);
             touchHydratedListCaches();
             refreshTagCountersIfLoaded();

@@ -51,7 +51,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -88,5 +88,8 @@
     - img
     - text: ""
   - paragraph: Aucun budget pour l’instant. Créez une première enveloppe.
-- status
+- status: Budget supprimé.
 - alert
+- paragraph: Budget supprimé.
+- button "Annuler"
+- button "Fermer"

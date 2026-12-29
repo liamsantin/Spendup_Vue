@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -184,13 +184,13 @@
         - button "Ajouter « Compte titres » au dossier"
         - button "Écarter « Compte titres » pour cette fois"
       - listitem:
-        - text: /Nestlé Position de placement · UBS · 1 \d+\.\d+ CHF/
-        - button "Ajouter « Nestlé » au dossier"
-        - button "Écarter « Nestlé » pour cette fois"
-      - listitem:
         - text: /iShares Core SPI Position de placement · UBS · 2 \d+\.\d+ CHF/
         - button "Ajouter « iShares Core SPI » au dossier"
         - button "Écarter « iShares Core SPI » pour cette fois"
+      - listitem:
+        - text: /Nestlé Position de placement · UBS · 1 \d+\.\d+ CHF/
+        - button "Ajouter « Nestlé » au dossier"
+        - button "Écarter « Nestlé » pour cette fois"
     - button "Ajouter"
   - region "Prévoyance":
     - heading "Prévoyance" [level=2]

@@ -9,6 +9,7 @@ import {
     type RecurringIncome,
     type RecurringKind
 } from '@/features/recurring-payments/types';
+import { recurringCurrentAmount } from '@/features/recurring-payments/price-changes';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -183,7 +184,7 @@ export function parseTemplateSort(value: string | null | undefined): TemplateSor
     return value && (TEMPLATE_SORTS as readonly string[]).includes(value) ? (value as TemplateSort) : TEMPLATE_SORT_DEFAULT;
 }
 
-export function sortTemplatesBy<T extends { nextDueDate: string | null; name: string; plannedAmount: number }>(
+export function sortTemplatesBy<T extends { name: string } & Parameters<typeof recurringCurrentAmount>[0]>(
     items: readonly T[],
     sort: TemplateSort
 ): T[] {
@@ -193,8 +194,8 @@ export function sortTemplatesBy<T extends { nextDueDate: string | null; name: st
         if (sort === 'nextDueDesc') return byDue(b, a) || byName(a, b);
         if (sort === 'nameAsc') return byName(a, b) || byDue(a, b);
         if (sort === 'nameDesc') return byName(b, a) || byDue(a, b);
-        if (sort === 'amountDesc') return b.plannedAmount - a.plannedAmount || byName(a, b);
-        if (sort === 'amountAsc') return a.plannedAmount - b.plannedAmount || byName(a, b);
+        if (sort === 'amountDesc') return recurringCurrentAmount(b) - recurringCurrentAmount(a) || byName(a, b);
+        if (sort === 'amountAsc') return recurringCurrentAmount(a) - recurringCurrentAmount(b) || byName(a, b);
         return byDue(a, b) || byName(a, b);
     });
 }

@@ -14,6 +14,7 @@ describe('saisie guidée des totaux', () => {
     it('lit les montants suisses, refuse le négatif et l’illisible', () => {
         expect(parseGuidedAmount("72'000.50")).toBe(72000.5);
         expect(parseGuidedAmount('1 234,5')).toBe(1234.5);
+        expect(parseGuidedAmount('72’000.50')).toBe(72000.5);
         expect(parseGuidedAmount('  ')).toBeNull();
         expect(parseGuidedAmount('0')).toBe(0);
         expect(parseGuidedAmount('-5')).toBeUndefined();

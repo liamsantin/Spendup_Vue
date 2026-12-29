@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -60,7 +60,7 @@
     - button "Transactions"
     - button "Justificatifs"
   - paragraph: Charge
-  - button "Lier":
+  - button "Lier" [disabled]:
     - img
     - text: ""
   - button "Délier" [disabled]:
@@ -75,7 +75,7 @@
   - paragraph: /−1’\d+\.\d+ CHF/
   - checkbox "Sélectionner Loyer"
   - paragraph: Loyer
-  - paragraph: Compte courant · Régie du Lac Maison
+  - paragraph: Compte courant · Récurrence · Régie du Lac Maison
   - button "Envoyer à…":
     - img
   - button "Modifier":
@@ -89,7 +89,7 @@
   - paragraph: /−1’\d+\.\d+ CHF/
   - checkbox "Sélectionner Loyer"
   - paragraph: Loyer
-  - paragraph: Compte courant · Régie du Lac
+  - paragraph: Compte courant · Récurrence · Régie du Lac
   - button "Envoyer à…":
     - img
   - button "Modifier":

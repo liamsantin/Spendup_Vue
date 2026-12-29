@@ -22,6 +22,7 @@ import {
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
+import { transactionsApi } from '@/features/transactions/api';
 import { isImportedTransaction } from '@/features/transactions/delete-warning';
 import { canWriteTransaction, canWriteTransactions } from '@/features/transactions/rights';
 import {
@@ -51,8 +52,8 @@ import { usePaymentMethodsStore } from '@/features/payment-methods';
 import TransactionListItem from '@/features/transactions/components/list/TransactionListItem.vue';
 import TransactionFormModal from '@/features/transactions/components/modals/TransactionFormModal.vue';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
-import { vAnnounce } from '@/app/a11y/announcer';
-import { resolveFormatLocale, userListPageSize, userMessageDuration } from '@/features/user-settings/display-preferences';
+import { showUndo } from '@/features/undo/undo';
+import { resolveFormatLocale, userListPageSize } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     /** Si défini, force le filtre compte (fiche compte) et ignore la query. */
@@ -131,11 +132,13 @@ const shareOpen = computed({
 });
 const deleteTarget = ref<Transaction | null>(null);
 const selectedIds = defineModel<string[]>('selectedIds', { default: () => [] });
+
+const emit = defineEmits<{
+    /** Transaction ajoutée ou modifiée depuis la liste : la fiche recharge ce qui en dépend. */
+    saved: [];
+}>();
 const unlinkTarget = ref<Transaction | null>(null);
-const addUndo = ref<{ publicId: string; previousCategoryPublicId: string; label: string } | null>(null);
 const localError = ref<string | null>(null);
-const ADD_UNDO_MS = 8000;
-let addUndoTimer: ReturnType<typeof setTimeout> | null = null;
 
 const editOpen = computed({
     get: () => !!editTarget.value,
@@ -406,23 +409,6 @@ async function applyEnvelopeCategory(transaction: Transaction, categoryPublicId:
     }
 }
 
-function clearAddUndo() {
-    if (addUndoTimer) {
-        clearTimeout(addUndoTimer);
-        addUndoTimer = null;
-    }
-    addUndo.value = null;
-}
-
-function showAddUndo(publicId: string, previousCategoryPublicId: string, label: string) {
-    clearAddUndo();
-    addUndo.value = { publicId, previousCategoryPublicId, label };
-    addUndoTimer = setTimeout(() => {
-        addUndoTimer = null;
-        addUndo.value = null;
-    }, userMessageDuration(ADD_UNDO_MS));
-}
-
 async function onEnvelopeAction(transaction: Transaction) {
     const budget = envelopeBudget.value;
     const categoryPublicId = budget?.categoryPublicId?.trim();
@@ -433,19 +419,15 @@ async function onEnvelopeAction(transaction: Transaction) {
     }
     const previousCategoryPublicId = transaction.categoryPublicId ?? '';
     const ok = await applyEnvelopeCategory(transaction, categoryPublicId);
-    if (ok) showAddUndo(transaction.publicId, previousCategoryPublicId, transaction.label);
-}
-
-async function undoAddToBudget() {
-    const pending = addUndo.value;
-    if (!pending) return;
-    const current = store.allKnownItems().find((item) => item.publicId === pending.publicId);
-    if (!current) {
-        clearAddUndo();
-        return;
-    }
-    const ok = await applyEnvelopeCategory(current, pending.previousCategoryPublicId);
-    if (ok) clearAddUndo();
+    if (!ok) return;
+    showUndo({
+        text: t('transactionsPage.envelope.addedToast', { name: transaction.label }),
+        undo: async () => {
+            const current = store.allKnownItems().find((item) => item.publicId === transaction.publicId);
+            if (current && !(await applyEnvelopeCategory(current, previousCategoryPublicId)))
+                throw new Error(localError.value ?? undefined);
+        }
+    });
 }
 
 async function confirmUnlink() {
@@ -558,8 +540,29 @@ onMounted(() => {
 
 onUnmounted(() => {
     document.removeEventListener('visibilitychange', onVisibilityChange);
-    clearAddUndo();
 });
+
+/**
+ * Transaction désignée par l'adresse (`?transaction=…`, recherche globale) : sa fenêtre s'ouvre, puis le paramètre est
+ * retiré. Sur un compte partagé en lecture, sans fenêtre à ouvrir, la liste est cherchée sur son libellé.
+ */
+watch(
+    () => (isolateFilters.value ? null : queryString('transaction')),
+    async (publicId) => {
+        if (!publicId) return;
+        const query = { ...route.query };
+        delete query.transaction;
+        try {
+            const [transaction] = await Promise.all([transactionsApi.get(publicId), accountsStore.loadAccounts()]);
+            if (canWriteItem(transaction)) editTarget.value = transaction;
+            else query.q = transaction.label.slice(0, TRANSACTION_SEARCH_MAX);
+        } catch (e: unknown) {
+            localError.value = AppError.fromUnknown(e).status === 404 ? t('transactionsPage.errors.notFound') : getErrorMessage(e);
+        }
+        await router.replace({ query });
+    },
+    { immediate: true }
+);
 
 function openCreate() {
     if (!canCreate.value) return;
@@ -579,8 +582,8 @@ function exportCsv() {
         const account =
             item.type === 'transfert'
                 ? t('transactionsPage.list.transferLine', {
-                      from: accountNameOf(sourceAccountPublicId(item)) || t('transactionsPage.deletedAccount'),
-                      to: accountNameOf(targetAccountPublicId(item)) || t('transactionsPage.deletedAccount')
+                      from: accountNameOf(sourceAccountPublicId(item)) || t('transactionsPage.otherAccount'),
+                      to: accountNameOf(targetAccountPublicId(item)) || t('transactionsPage.otherAccount')
                   })
                 : accountNameOf(sourceAccountPublicId(item));
         return [
@@ -739,11 +742,13 @@ async function confirmDelete() {
             :default-asset-public-id="filterAssetId"
             :default-tier-public-id="lockedFilters?.tier"
             :default-category-public-id="lockedFilters?.category"
+            @saved="emit('saved')"
         />
         <TransactionFormModal
             v-model="editOpen"
             :transaction="editTarget"
             :show-unlink-from-budget="showUnlinkInForm"
+            @saved="emit('saved')"
             @unlink="onUnlinkFromForm"
         />
 
@@ -768,14 +773,6 @@ async function confirmDelete() {
             @confirm="confirmUnlink"
         />
 
-        <Teleport to="body">
-            <div v-if="addUndo" class="budget-add-toast">
-                <p v-announce class="budget-add-toast__text">{{ t('transactionsPage.envelope.addedToast', { name: addUndo.label }) }}</p>
-                <button type="button" class="su-btn su-btn--sm budget-add-toast__undo" :disabled="store.acting" @click="undoAddToBudget">
-                    {{ t('common.cancel') }}
-                </button>
-            </div>
-        </Teleport>
         <ExchangeSendModal
             v-if="shareTarget"
             v-model="shareOpen"
@@ -893,48 +890,6 @@ async function confirmDelete() {
     color: var(--gray);
     font-size: 13px;
     font-variant-numeric: tabular-nums;
-}
-
-/* ── toast « ajoutée au budget » : carré, bordure noire, ombre décalée ── */
-.budget-add-toast {
-    position: fixed;
-    top: calc(var(--header-h, 72px) + 12px);
-    right: 24px;
-    z-index: 40;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    max-width: min(400px, calc(100vw - 24px));
-    padding: 8px 8px 8px 16px;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    background: var(--raise);
-    box-shadow: var(--shadow-offset);
-    color: var(--ink);
-    font-family: var(--font-ui);
-    animation: su-in 0.25s var(--ease) both;
-}
-
-.budget-add-toast__text {
-    margin: 0;
-    min-width: 0;
-    flex: 1 1 auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 13px;
-    line-height: 1.3;
-}
-
-.budget-add-toast__undo {
-    flex: none;
-}
-
-@media (max-width: 959.98px) {
-    .budget-add-toast {
-        top: calc(var(--header-h-mobile, 56px) + 10px);
-        right: 12px;
-    }
 }
 
 /* corps étroit (téléphone, tablette, menu latéral ouvert) : la colonne jour devient une ligne d'en-tête

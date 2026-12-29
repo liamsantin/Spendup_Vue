@@ -6,6 +6,7 @@ import type {
     MarkAllReadResult,
     NotificationsListQuery,
     NotificationsListResult,
+    SnoozeDelay,
     UnreadCountResult
 } from '@/features/notifications/types';
 
@@ -14,8 +15,15 @@ function toQuery(params: NotificationsListQuery): string {
     if (params.page != null) search.set('page', String(params.page));
     if (params.pageSize != null) search.set('pageSize', String(params.pageSize));
     if (params.unreadOnly != null) search.set('unreadOnly', String(params.unreadOnly));
+    if (params.snoozed) search.set('snoozed', 'true');
     const qs = search.toString();
     return qs ? `?${qs}` : '';
+}
+
+function requireNotification(raw: unknown): AppNotification {
+    const normalized = normalizeAppNotification(raw);
+    if (!normalized) throw new Error('Invalid notification payload');
+    return normalized;
 }
 
 /** `GET/POST/DELETE /api/notifications*` — JWT requis. */
@@ -30,12 +38,16 @@ export const notificationsApi = {
     },
 
     async markRead(id: number): Promise<AppNotification> {
-        const raw = await fetchWrapper.post(`/api/notifications/${id}/read`);
-        const normalized = normalizeAppNotification(raw);
-        if (!normalized) {
-            throw new Error('Invalid notification payload');
-        }
-        return normalized;
+        return requireNotification(await fetchWrapper.post(`/api/notifications/${id}/read`));
+    },
+
+    async snooze(id: number, delay: SnoozeDelay): Promise<AppNotification> {
+        return requireNotification(await fetchWrapper.post(`/api/notifications/${id}/snooze`, { delay }));
+    },
+
+    /** Remet tout de suite une notification reportée dans la boîte. */
+    async unsnooze(id: number): Promise<AppNotification> {
+        return requireNotification(await fetchWrapper.delete(`/api/notifications/${id}/snooze`));
     },
 
     markAllRead() {

@@ -5,7 +5,7 @@ defineOptions({ name: 'TaxLineRow' });
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
-import TaxHelpTip from '@/features/tax/components/TaxHelpTip.vue';
+import AppHelpTip from '@/components/shared/tooltip/AppHelpTip.vue';
 import { formatTaxDate } from '@/features/tax/format';
 import type { TaxCompetence, TaxCorrection, TaxLine } from '@/features/tax/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
@@ -24,6 +24,8 @@ const props = defineProps<{
     saving: boolean;
     /** Déclaration déposée : champs en lecture seule, seul « Corriger » change un montant. */
     locked?: boolean;
+    /** Dossier commun figé ou pas encore accepté : aucune action d'écriture proposée. */
+    readonly?: boolean;
     /** Corrections de cette ligne pour la personne affichée, la plus récente en premier. */
     corrections?: TaxCorrection[];
 }>();
@@ -68,7 +70,7 @@ const corrected = computed(() => {
         <div v-if="line.splitsCompetence" class="tax-form__row">
             <p class="tax-form__label">
                 {{ line.label }}
-                <TaxHelpTip :text="help" />
+                <AppHelpTip :text="help" />
             </p>
             <div class="tax-form__field tax-form__split">
                 <AppTextField
@@ -78,7 +80,7 @@ const corrected = computed(() => {
                     color="primary"
                     variant="outlined"
                     hide-details
-                    :readonly="locked"
+                    :readonly="locked || readonly"
                     @update:model-value="emit('draft', 'cantonal', $event)"
                     @blur="emit('commit', 'cantonal')"
                 />
@@ -89,7 +91,7 @@ const corrected = computed(() => {
                     color="primary"
                     variant="outlined"
                     hide-details
-                    :readonly="locked"
+                    :readonly="locked || readonly"
                     @update:model-value="emit('draft', 'federal', $event)"
                     @blur="emit('commit', 'federal')"
                 />
@@ -102,13 +104,13 @@ const corrected = computed(() => {
                 <span />
                 <p class="tax-line__hint tax-line__hint--corrected">{{ corrected }}</p>
             </template>
-            <template v-if="locked">
+            <template v-if="locked && !readonly">
                 <span />
                 <button type="button" class="su-btn su-btn--ghost tax-copy" :disabled="saving" @click="emit('correct')">
                     {{ t('taxPage.actions.correct') }}
                 </button>
             </template>
-            <template v-if="copyFrom && !locked">
+            <template v-if="copyFrom && !locked && !readonly">
                 <span />
                 <button type="button" class="su-btn su-btn--ghost tax-copy" :disabled="saving" @click="emit('copy', copyFrom)">
                     {{ copyFrom === 'cantonal' ? t('taxPage.simple.copyToFederal') : t('taxPage.simple.copyToCantonal') }}
@@ -118,7 +120,7 @@ const corrected = computed(() => {
         <div v-else class="tax-form__row">
             <label class="tax-form__label" :for="`tax-line-${line.code}`">
                 {{ line.label }}
-                <TaxHelpTip :text="help" />
+                <AppHelpTip :text="help" />
             </label>
             <div class="tax-form__field">
                 <AppTextField
@@ -128,7 +130,7 @@ const corrected = computed(() => {
                     color="primary"
                     variant="outlined"
                     hide-details
-                    :readonly="locked"
+                    :readonly="locked || readonly"
                     @update:model-value="emit('draft', 'both', $event)"
                     @blur="emit('commit', 'both')"
                 />
@@ -141,7 +143,7 @@ const corrected = computed(() => {
                 <span />
                 <p class="tax-line__hint tax-line__hint--corrected">{{ corrected }}</p>
             </template>
-            <template v-if="locked">
+            <template v-if="locked && !readonly">
                 <span />
                 <button type="button" class="su-btn su-btn--ghost tax-copy" :disabled="saving" @click="emit('correct')">
                     {{ t('taxPage.actions.correct') }}

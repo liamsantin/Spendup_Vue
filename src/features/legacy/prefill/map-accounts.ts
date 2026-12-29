@@ -1,4 +1,5 @@
 /** Comptes et positions de placement → partie « comptes ». Fonctions pures. */
+import { isOwnActiveAccount } from '@/features/accounts/rights';
 import type { Account } from '@/features/accounts/types';
 import type { Position } from '@/features/investments/types';
 import { compact, legacyProposal } from '@/features/legacy/prefill/proposal';
@@ -7,17 +8,15 @@ import type { LegacyProposal } from '@/features/legacy/prefill/types';
 /** Comptes actifs, possédés ou du foyer (un compte seulement partagé avec moi n'est pas le mien). */
 export function mapAccounts(accounts: readonly Account[]): LegacyProposal[] {
     return compact(
-        accounts
-            .filter((account) => account.isActive !== false && (account.isOwned !== false || account.isFamily === true))
-            .map((account) =>
-                legacyProposal('account', account.publicId, 'accounts', {
-                    name: account.name,
-                    institution: account.institutionName ?? account.bank?.name ?? null,
-                    reference: account.iban ?? account.accountNumber ?? null,
-                    amount: account.hiddenFields?.includes('balance') ? null : account.currentBalance,
-                    currency: account.currency
-                })
-            )
+        accounts.filter(isOwnActiveAccount).map((account) =>
+            legacyProposal('account', account.publicId, 'accounts', {
+                name: account.name,
+                institution: account.institutionName ?? account.bank?.name ?? null,
+                reference: account.iban ?? account.accountNumber ?? null,
+                amount: account.hiddenFields?.includes('balance') ? null : account.currentBalance,
+                currency: account.currency
+            })
+        )
     );
 }
 
