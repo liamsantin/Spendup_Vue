@@ -288,7 +288,7 @@
   - definition: /4’\d+\.\d+ CHF/
   - img
   - paragraph: Le solde diffère de votre relevé
-  - paragraph: "/Solde du relevé : 2’\\d+\\.\\d+ CHF · écart : −1’\\d+\\.\\d+ CHF\\. Normal si le compte a un historique non importé\\./"
+  - paragraph: "/Clôture du relevé au \\d+ déc\\. \\d+ : 2’\\d+\\.\\d+ CHF · solde calculé ce jour-là : 4’\\d+\\.\\d+ CHF · écart : −1’\\d+\\.\\d+ CHF\\. Normal si le compte a un historique non importé\\./"
   - alert: "1 ligne reste à valider ou en erreur : elle sera ignorée."
   - paragraph: "Tout ou rien : si une ligne pose problème, aucune transaction n’est créée."
   - separator

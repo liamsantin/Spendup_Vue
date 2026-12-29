@@ -82,9 +82,9 @@
     - text: ""
   - navigation "Sections du bien":
     - button "Informations"
-    - button "Lots 0"
-    - button "Charges 0"
-    - button "Travaux 0"
+    - button "Lots 1"
+    - button "Charges 1"
+    - button "Travaux 1"
     - button "Documents 0"
     - button "Baux 0"
     - button "Transactions"
@@ -100,8 +100,8 @@
     - paragraph: /\d+\.\d+ CHF/
     - paragraph: charges en cours, par mois
     - paragraph: Total des travaux
-    - paragraph: /\d+\.\d+ CHF/
-    - paragraph: aucun travail
+    - paragraph: /2’\d+\.\d+ CHF/
+    - paragraph: 1 intervention
   - text: /Type de bien Appartement Adresse Avenue de Cour \d+ · \d+ Lausanne Pays CH Surface habitable \(m²\) \d+ Pièces \d+,\d+ Chambres 2 Salles d’eau 1 Étage 3 Année de construction \d+ Année de rénovation \d+ Ascenseur Oui Balcon Oui Cave Oui Date d’acquisition \d+ avr\. \d+ Prix d’acquisition \d+’\d+\.\d+ CHF Valeur fiscale \d+’\d+\.\d+ CHF/
 - status
 - alert

@@ -91,7 +91,7 @@
   - paragraph: 1 opération
   - paragraph: /\+6’\d+\.\d+ CHF/
   - paragraph: Salaire novembre
-  - paragraph: Compte courant
+  - paragraph: Compte courant · Récurrence
   - button "Modifier":
     - img
   - button "Supprimer":
@@ -102,7 +102,7 @@
   - paragraph: 1 opération
   - paragraph: /\+6’\d+\.\d+ CHF/
   - paragraph: Salaire octobre
-  - paragraph: Compte courant
+  - paragraph: Compte courant · Récurrence
   - button "Modifier":
     - img
   - button "Supprimer":

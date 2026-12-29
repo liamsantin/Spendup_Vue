@@ -1911,7 +1911,12 @@ test.describe('Fiche récurrence', () => {
         await openDemo(page, '/finances/recurrences/charges/REXLOYR', 'Loyer');
         await pageTab(page, DETAIL_TABS, 'Transactions');
         await snapScreens(page, 'recurrence-charge--transactions');
-        await page.getByRole('main').getByRole('button', { name: 'Lier', exact: true }).click();
+        // « Lier » demande une échéance échue encore ouverte : délier la dernière opération rouvre la sienne.
+        const main = page.getByRole('main');
+        await main.getByRole('checkbox').first().click();
+        await main.getByRole('button', { name: 'Délier', exact: true }).click();
+        await page.getByRole('dialog').getByRole('button', { name: 'Délier 1 transaction' }).click();
+        await main.getByRole('button', { name: 'Lier', exact: true }).click();
         const link = page.getByRole('dialog', { name: 'Lier une transaction' });
         await expect(link).toBeVisible();
         await snapDialog(page, link, 'recurrence-charge--lier');
@@ -1935,7 +1940,7 @@ test.describe('Fiche récurrence', () => {
     test('charge : échéances repliées et envoi', async ({ page }) => {
         await openDemo(page, '/finances/recurrences/charges/REXLOYR?tab=dues', 'Loyer');
         const main = page.getByRole('main');
-        // Loyer : seulement des échéances à venir (aucune transaction existante liée).
+        // Loyer : deux échéances payées, puis celles à venir.
         const upcoming = main.getByRole('button', { name: /^Transactions à venir/ });
         await upcoming.click();
         await expect(upcoming).toHaveAttribute('aria-expanded', 'false');

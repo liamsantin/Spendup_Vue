@@ -103,7 +103,7 @@
   - heading "Coffre" [level=2]
   - paragraph: Vos IBAN, numéros de compte, plaques et numéros de série sont chiffrés dans votre navigateur.
   - text: Aucun Coffre sur ce compte
-  - paragraph: "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire."
+  - paragraph: "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Seule exception : ce que vous mettez en commun avec votre foyer, déclaration d’impôts commune comprise, est enregistré en clair pour que chacun puisse le lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire."
   - paragraph: Les comptes connectés avec Google seulement n’ont pas encore de Coffre.
   - button "Définir une phrase de Coffre"
   - heading "Code d’assistance" [level=2]

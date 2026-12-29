@@ -57,22 +57,18 @@
     - button "Transactions"
     - button "Justificatifs"
   - paragraph: Revenu
-  - button "Transactions à venir 7" [expanded]
-  - paragraph: /1 oct\. \d+/
-  - paragraph: Retard
-  - text: /6’\d+\.\d+ CHF/
-  - button "Confirmer"
-  - button "Ignorer"
-  - paragraph: /1 nov\. \d+/
-  - paragraph: Retard
-  - text: /6’\d+\.\d+ CHF/
-  - button "Confirmer"
-  - button "Ignorer"
+  - button "Transactions existantes 2" [expanded]
   - paragraph: /1 déc\. \d+/
-  - paragraph: Retard
+  - paragraph: Encaissé
   - text: /6’\d+\.\d+ CHF/
-  - button "Confirmer"
-  - button "Ignorer"
+  - button "Voir la transaction":
+    - img
+  - paragraph: /1 nov\. \d+/
+  - paragraph: Encaissé
+  - text: /6’\d+\.\d+ CHF/
+  - button "Voir la transaction":
+    - img
+  - button "Transactions à venir 4" [expanded]
   - paragraph: /1 janv\. \d+/
   - paragraph: Prévu
   - text: /6’\d+\.\d+ CHF/

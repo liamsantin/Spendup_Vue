@@ -92,7 +92,7 @@
   - paragraph: /2 janv\. \d+/
   - paragraph: Fréquence
   - paragraph: Mensuel
-  - text: /Type de charge Loyer Compte Compte courant Coût sur un an \d+’\d+\.\d+ CHF Début 1 janv\. \d+ Actif Oui Contrat :/
+  - text: /Type de charge Loyer Compte Compte courant Coût sur un an \d+’\d+\.\d+ CHF Début 2 janv\. \d+ Actif Oui Contrat :/
   - link "Bail de l’appartement →":
     - /url: /app/gestion/contrats/CTRBAIL
   - text: /résilier avant le \d+ déc\. \d+/

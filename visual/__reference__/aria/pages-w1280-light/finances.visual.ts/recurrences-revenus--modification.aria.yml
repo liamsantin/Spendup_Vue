@@ -145,7 +145,7 @@
     - text: Actif
     - switch "Actif" [checked]
     - text: Compte * Compte
-    - combobox "Compte": Compte courant
+    - combobox "Compte" [disabled]: Compte courant
     - text: Nom *
     - textbox "Nom *": Salaire
     - text: Type de revenu * Type de revenu

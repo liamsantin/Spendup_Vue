@@ -139,7 +139,7 @@
   - separator
   - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
-  - paragraph: "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer."
+  - paragraph: "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer. IBAN et numéro lisibles par le foyer, sans la protection du Coffre."
   - text: Compte principal
   - switch "Compte principal"
   - text: Nom

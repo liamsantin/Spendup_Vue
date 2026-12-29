@@ -86,22 +86,18 @@
     - button "Transactions"
     - button "Justificatifs"
   - paragraph: Charge
-  - button "Transactions à venir 7" [expanded]
-  - paragraph: /2 oct\. \d+/
-  - paragraph: En retard
-  - text: /1’\d+\.\d+ CHF/
-  - button "Confirmer"
-  - button "Ignorer"
-  - paragraph: /2 nov\. \d+/
-  - paragraph: En retard
-  - text: /1’\d+\.\d+ CHF/
-  - button "Confirmer"
-  - button "Ignorer"
+  - button "Transactions existantes 2" [expanded]
   - paragraph: /2 déc\. \d+/
-  - paragraph: En retard
+  - paragraph: Payée
   - text: /1’\d+\.\d+ CHF/
-  - button "Confirmer"
-  - button "Ignorer"
+  - button "Voir la transaction":
+    - img
+  - paragraph: /2 nov\. \d+/
+  - paragraph: Payée
+  - text: /1’\d+\.\d+ CHF/
+  - button "Voir la transaction":
+    - img
+  - button "Transactions à venir 4" [expanded]
   - paragraph: /2 janv\. \d+/
   - paragraph: Prévue
   - text: /1’\d+\.\d+ CHF/

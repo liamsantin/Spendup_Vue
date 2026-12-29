@@ -100,7 +100,7 @@
   - heading "Coffre" [level=2]
   - paragraph: Vos IBAN, numéros de compte, plaques et numéros de série sont chiffrés dans votre navigateur.
   - text: Coffre fermé sur cet appareil
-  - paragraph: "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire."
+  - paragraph: "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Seule exception : ce que vous mettez en commun avec votre foyer, déclaration d’impôts commune comprise, est enregistré en clair pour que chacun puisse le lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire."
   - paragraph: Reconnectez-vous avec votre mot de passe pour rouvrir le Coffre sur cet appareil.
   - term: Périmètre couvert
   - definition: "Socle : IBAN, numéros de compte, plaques, numéros de série, adresses de portefeuille."

@@ -87,7 +87,7 @@
   - separator
   - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
-  - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.
+  - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Adresse, plaque et notes lisibles par le foyer, sans la protection du Coffre. Éteint par défaut.
   - text: Nom *
   - textbox "Nom *"
   - text: Type * Type

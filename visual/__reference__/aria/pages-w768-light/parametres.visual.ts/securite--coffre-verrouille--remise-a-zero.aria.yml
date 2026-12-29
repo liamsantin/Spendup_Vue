@@ -63,7 +63,7 @@
   - heading "Coffre" [level=2]
   - paragraph: Vos IBAN, numéros de compte, plaques et numéros de série sont chiffrés dans votre navigateur.
   - text: "Coffre verrouillé : votre mot de passe n’ouvre plus la clé"
-  - paragraph: "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire."
+  - paragraph: "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Seule exception : ce que vous mettez en commun avec votre foyer, déclaration d’impôts commune comprise, est enregistré en clair pour que chacun puisse le lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire."
   - paragraph: "Votre mot de passe a été réinitialisé sans code : restaurez la clé avec votre code de récupération, ou remettez le Coffre à zéro."
   - button "Restaurer avec le code"
   - button "Remettre à zéro"

@@ -60,7 +60,18 @@
     - button "Transactions"
     - button "Justificatifs"
   - paragraph: Charge
-  - button "Transactions à venir 7"
+  - button "Transactions existantes 2" [expanded]
+  - paragraph: /2 déc\. \d+/
+  - paragraph: Payée
+  - text: /1’\d+\.\d+ CHF/
+  - button "Voir la transaction":
+    - img
+  - paragraph: /2 nov\. \d+/
+  - paragraph: Payée
+  - text: /1’\d+\.\d+ CHF/
+  - button "Voir la transaction":
+    - img
+  - button "Transactions à venir 4"
 - status
 - alert
 - dialog "Envoyer une charge récurrente":
