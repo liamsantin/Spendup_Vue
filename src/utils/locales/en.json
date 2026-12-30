@@ -5083,11 +5083,12 @@
         },
         "disableDialog": {
             "title": "Disable two-factor authentication",
-            "subtitle": "Confirm with the code from your authenticator app.",
+            "subtitle": "Confirm with the code from your authenticator app, or a recovery code.",
             "otpLabel": "6-digit code",
             "confirm": "Disable",
             "errors": {
-                "invalidCode": "Enter the 6-digit code from your authenticator app."
+                "invalidCode": "Enter the 6-digit code from your authenticator app.",
+                "missingRecoveryCode": "Enter one of your recovery codes."
             }
         },
         "devices": {
@@ -5799,6 +5800,7 @@
             "fields": {
                 "password": "Current password",
                 "otp": "Authenticator code",
+                "recovery": "Two-factor authentication recovery code",
                 "google": "Confirm with your Google account",
                 "infomaniak": "Confirm with your Infomaniak account"
             },

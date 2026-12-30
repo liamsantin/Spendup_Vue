@@ -19,6 +19,8 @@ const { open, details } = storeToRefs(store);
 
 const password = ref('');
 const otp = ref('');
+const recoveryCode = ref('');
+const useRecovery = ref(false);
 const googleIdToken = ref<string | null>(null);
 const infomaniakProof = ref<InfomaniakCodeProof | null>(null);
 const localError = ref<string | null>(null);
@@ -31,9 +33,13 @@ const needsInfomaniak = computed(() => !!details.value?.requiresInfomaniak);
 const needsExternal = computed(() => needsGoogle.value || needsInfomaniak.value);
 const externalDone = computed(() => !!googleIdToken.value || !!infomaniakProof.value);
 
+/** Code envoyé : six chiffres de l'application, ou code de récupération de la 2FA (téléphone perdu). */
+const otpProof = computed(() => (useRecovery.value ? recoveryCode.value.trim() : otp.value.replace(/\D/g, '').slice(0, 6)));
+const otpFilled = computed(() => (useRecovery.value ? !!otpProof.value : otpProof.value.length === 6));
+
 const canSubmit = computed(() => {
     if (needsPassword.value && !password.value) return false;
-    if (needsOtp.value && otp.value.replace(/\D/g, '').length < 6) return false;
+    if (needsOtp.value && !otpFilled.value) return false;
     if (needsExternal.value && !externalDone.value) return false;
     return needsPassword.value || needsOtp.value || needsExternal.value;
 });
@@ -42,10 +48,17 @@ watch(open, (value) => {
     if (!value) return;
     password.value = '';
     otp.value = '';
+    recoveryCode.value = '';
+    useRecovery.value = false;
     googleIdToken.value = null;
     infomaniakProof.value = null;
     localError.value = null;
 });
+
+function toggleRecovery() {
+    useRecovery.value = !useRecovery.value;
+    localError.value = null;
+}
 
 function onGoogleCredential(idToken: string) {
     googleIdToken.value = idToken;
@@ -67,7 +80,7 @@ function submit() {
     }
     store.confirm({
         ...(needsPassword.value ? { password: password.value } : {}),
-        ...(needsOtp.value ? { otp: otp.value.replace(/\D/g, '').slice(0, 6) } : {}),
+        ...(needsOtp.value ? { otp: otpProof.value } : {}),
         ...(needsGoogle.value && googleIdToken.value ? { googleIdToken: googleIdToken.value } : {}),
         ...(needsInfomaniak.value && infomaniakProof.value ? { infomaniak: infomaniakProof.value } : {})
     });
@@ -105,8 +118,24 @@ function onOpenChange(value: boolean) {
         </div>
 
         <div v-if="needsOtp" class="mb-4">
-            <AppLabel :id="`${fieldId}-otp`" class="mb-2 font-weight-medium">{{ t('auth.stepUp.fields.otp') }}</AppLabel>
-            <OtpDigitsInput v-model="otp" :labelledby="`${fieldId}-otp`" />
+            <template v-if="!useRecovery">
+                <AppLabel :id="`${fieldId}-otp`" class="mb-2 font-weight-medium">{{ t('auth.stepUp.fields.otp') }}</AppLabel>
+                <OtpDigitsInput v-model="otp" :labelledby="`${fieldId}-otp`" />
+            </template>
+            <template v-else>
+                <AppLabel :for="`${fieldId}-recovery`" class="mb-1 font-weight-medium">{{ t('auth.stepUp.fields.recovery') }}</AppLabel>
+                <AppTextField
+                    :id="`${fieldId}-recovery`"
+                    v-model="recoveryCode"
+                    variant="outlined"
+                    hide-details
+                    autocomplete="one-time-code"
+                    @keyup.enter="submit"
+                />
+            </template>
+            <button type="button" class="su-btn su-btn--ghost su-btn--sm mt-3" @click="toggleRecovery">
+                {{ useRecovery ? t('auth.twoStep.useOtp') : t('auth.twoStep.useRecovery') }}
+            </button>
         </div>
 
         <div v-if="needsGoogle" class="mb-2">

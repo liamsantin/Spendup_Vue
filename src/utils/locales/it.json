@@ -5092,11 +5092,12 @@
         },
         "disableDialog": {
             "title": "Disattiva l'autenticazione a due fattori",
-            "subtitle": "Confermi con il codice della sua app di autenticazione.",
+            "subtitle": "Confermi con il codice della sua app di autenticazione o un codice di recupero.",
             "otpLabel": "Codice a 6 cifre",
             "confirm": "Disattiva",
             "errors": {
-                "invalidCode": "Inserisca il codice a 6 cifre della sua app."
+                "invalidCode": "Inserisca il codice a 6 cifre della sua app.",
+                "missingRecoveryCode": "Inserisca uno dei suoi codici di recupero."
             }
         },
         "devices": {
@@ -5808,6 +5809,7 @@
             "fields": {
                 "password": "Password attuale",
                 "otp": "Codice di autenticazione",
+                "recovery": "Codice di recupero dell'autenticazione a due fattori",
                 "google": "Confermi con il suo account Google",
                 "infomaniak": "Confermi con il suo account Infomaniak"
             },

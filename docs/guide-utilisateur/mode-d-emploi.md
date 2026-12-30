@@ -151,7 +151,7 @@ En bas de l'écran, cinq onglets : **Accueil**, **Finances**, **+**, **Planning*
 
 - **Annuler** : après une suppression, une mise en pause ou un archivage, un bandeau apparaît quelques secondes en bas de l'écran. **Annuler**, ou **Ctrl+Z** (**Cmd+Z** sur Mac), remet tout comme avant. Ne s'annulent pas ainsi : la suppression définitive d'un compte, les fichiers, les impôts et ce qui concerne d'autres personnes (partages, foyer, amis, échanges, événements).
 - **Enregistrer** : sur les pages de paramètres, rien n'est enregistré tant que vous n'avez pas cliqué sur **Enregistrer**. Si vous quittez la page avant, l'application vous le demande.
-- **Confirmation requise** : pour une action sensible, l'application vous redemande votre mot de passe, votre code de double authentification ou une confirmation Google. C'est normal : cela protège votre compte si quelqu'un d'autre utilise votre appareil.
+- **Confirmation requise** : pour une action sensible, l'application vous redemande votre mot de passe, votre code de double authentification ou une confirmation Google. C'est normal : cela protège votre compte si quelqu'un d'autre utilise votre appareil. Sans votre téléphone, choisissez **Utiliser un code de récupération** à la place du code à 6 chiffres.
 
 ### 2.5 Exporter une liste
 
@@ -1095,7 +1095,7 @@ Les deux comptes doivent être actifs et différents. Entre deux devises, indiqu
 Vous êtes en mode démo. Créez un compte pour l'utiliser.
 
 **J'ai perdu mon téléphone avec l'application d'authentification.**
-Connectez-vous avec un de vos **codes de récupération**. Ensuite, désactivez puis réactivez la double authentification sur votre nouveau téléphone.
+Connectez-vous avec un de vos **codes de récupération**. Ensuite, désactivez la double authentification avec un autre de ces codes (**Utiliser un code de récupération**), puis réactivez-la sur votre nouveau téléphone.
 
 **Quelqu'un d'autre a peut-être accès à mon compte.**
 Dans **Paramètres › Sécurité** :

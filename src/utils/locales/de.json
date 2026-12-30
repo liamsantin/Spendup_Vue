@@ -5092,11 +5092,12 @@
         },
         "disableDialog": {
             "title": "Zwei-Faktor-Authentifizierung deaktivieren",
-            "subtitle": "Bestätigen Sie mit dem Code Ihrer Authentifizierungs-App.",
+            "subtitle": "Bestätigen Sie mit dem Code Ihrer Authentifizierungs-App oder einem Wiederherstellungscode.",
             "otpLabel": "6-stelliger Code",
             "confirm": "Deaktivieren",
             "errors": {
-                "invalidCode": "Geben Sie den 6-stelligen Code Ihrer App ein."
+                "invalidCode": "Geben Sie den 6-stelligen Code Ihrer App ein.",
+                "missingRecoveryCode": "Geben Sie einen Ihrer Wiederherstellungscodes ein."
             }
         },
         "devices": {
@@ -5808,6 +5809,7 @@
             "fields": {
                 "password": "Aktuelles Passwort",
                 "otp": "Authentifizierungscode",
+                "recovery": "Wiederherstellungscode der Zwei-Faktor-Authentifizierung",
                 "google": "Bestätigen Sie mit Ihrem Google-Konto",
                 "infomaniak": "Bestätigen Sie mit Ihrem Infomaniak-Konto"
             },

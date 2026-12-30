@@ -6,6 +6,7 @@ import { withStepUpRetry } from '@/features/auth/step-up';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -18,11 +19,15 @@ const emit = defineEmits<{
 
 const auth = useAuthStore();
 const { t } = useI18n();
-const otpLabelId = useId();
+const fieldId = useId();
 
-const code = ref('');
+const digitsCode = ref('');
+const recoveryCode = ref('');
+const useRecovery = ref(false);
 const loading = ref(false);
 const error = ref<string | null>(null);
+
+const code = computed(() => (useRecovery.value ? recoveryCode.value.trim() : digitsCode.value));
 
 const open = computed({
     get: () => props.modelValue,
@@ -33,18 +38,27 @@ watch(
     () => props.modelValue,
     (isOpen) => {
         if (isOpen) {
-            code.value = '';
+            digitsCode.value = '';
+            recoveryCode.value = '';
+            useRecovery.value = false;
             error.value = null;
             loading.value = false;
         }
     }
 );
 
+function toggleRecovery() {
+    useRecovery.value = !useRecovery.value;
+    error.value = null;
+}
+
 async function disable(submittedCode?: string) {
     error.value = null;
     const otp = submittedCode ?? code.value;
-    if (otp.length !== 6) {
-        error.value = t('security.disableDialog.errors.invalidCode');
+    if (useRecovery.value ? !otp : otp.length !== 6) {
+        error.value = t(
+            useRecovery.value ? 'security.disableDialog.errors.missingRecoveryCode' : 'security.disableDialog.errors.invalidCode'
+        );
         return;
     }
     if (loading.value) return;
@@ -69,8 +83,24 @@ async function disable(submittedCode?: string) {
         :max-width="440"
         :scrollable="false"
     >
-        <p :id="otpLabelId" class="two-factor-disable__label">{{ t('security.disableDialog.otpLabel') }}</p>
-        <OtpDigitsInput v-model="code" :labelledby="otpLabelId" field-class="two-factor-disable-otp" @complete="disable" />
+        <template v-if="!useRecovery">
+            <p :id="`${fieldId}-otp`" class="two-factor-disable__label">{{ t('security.disableDialog.otpLabel') }}</p>
+            <OtpDigitsInput v-model="digitsCode" :labelledby="`${fieldId}-otp`" field-class="two-factor-disable-otp" @complete="disable" />
+        </template>
+        <template v-else>
+            <label :for="`${fieldId}-recovery`" class="two-factor-disable__label">{{ t('auth.twoStep.recoveryLabel') }}</label>
+            <AppTextField
+                :id="`${fieldId}-recovery`"
+                v-model="recoveryCode"
+                variant="outlined"
+                hide-details
+                autocomplete="one-time-code"
+                @keyup.enter="disable()"
+            />
+        </template>
+        <button type="button" class="su-btn su-btn--ghost su-btn--sm mt-3" :disabled="loading" @click="toggleRecovery">
+            {{ useRecovery ? t('auth.twoStep.useOtp') : t('auth.twoStep.useRecovery') }}
+        </button>
         <AppAlert v-if="error" type="error" class="mt-4">{{ error }}</AppAlert>
 
         <template #footer="{ close }">
@@ -84,6 +114,7 @@ async function disable(submittedCode?: string) {
 
 <style scoped>
 .two-factor-disable__label {
+    display: block;
     margin: 0 0 8px;
     color: var(--ink);
     font-size: 13px;

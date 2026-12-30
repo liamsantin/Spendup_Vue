@@ -5088,11 +5088,12 @@
         },
         "disableDialog": {
             "title": "Désactiver la double authentification",
-            "subtitle": "Confirmez avec le code de votre application d’authentification.",
+            "subtitle": "Confirmez avec le code de votre application d’authentification, ou un code de récupération.",
             "otpLabel": "Code à 6 chiffres",
             "confirm": "Désactiver",
             "errors": {
-                "invalidCode": "Saisissez le code à 6 chiffres de votre application."
+                "invalidCode": "Saisissez le code à 6 chiffres de votre application.",
+                "missingRecoveryCode": "Saisissez un de vos codes de récupération."
             }
         },
         "devices": {
@@ -5804,6 +5805,7 @@
             "fields": {
                 "password": "Mot de passe actuel",
                 "otp": "Code d’authentification",
+                "recovery": "Code de récupération de la double authentification",
                 "google": "Confirmez avec votre compte Google",
                 "infomaniak": "Confirmez avec votre compte Infomaniak"
             },
