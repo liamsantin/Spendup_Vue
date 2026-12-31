@@ -56,6 +56,86 @@ describe('certificat de salaire (phase 5)', () => {
         expect(readSalaryCertificateText(['Facture', '8. Article 12.00'])).toBeNull();
     });
 
+    it('lit les francs entiers du formulaire 11, avec ou sans séparateur', () => {
+        const lines = (format: (value: number) => string) => [
+            'Certificat de salaire / Lohnausweis',
+            'Formulaire 11, année 2026',
+            'Employeur : Ingénierie Exemple Uri SA, 6460 Altdorf',
+            `1. Salaire, sauf chiffres 2 à 7 ${format(88400)}`,
+            `8. Salaire brut total ${format(88400)}`,
+            `9. Cotisations AVS/AI/APG/AC/AANP ${format(6985)}`,
+            `10.1 Prévoyance professionnelle 2e pilier : cotisations ordinaires ${format(6015)}`,
+            '10.2 Prévoyance professionnelle 2e pilier : rachats',
+            `11. Salaire net ${format(75400)}`,
+            '13.1.1 Frais effectifs : voyage, repas, nuitées 640'
+        ];
+        const boxes = { '1': 88400, '8': 88400, '9': 6985, '10.1': 6015, '10.2': 0, '11': 75400, '13.1.1': 640 };
+        const grouped = (separator: string) => (value: number) => String(value).replace(/\B(?=(\d{3})+$)/g, separator);
+        for (const format of [grouped("'"), grouped('’'), grouped(''), (value: number) => `CHF ${grouped("'")(value)}`]) {
+            const reading = readSalaryCertificateText(lines(format));
+            expect(reading?.boxes).toEqual(boxes);
+            expect(reading).toMatchObject({ employer: 'Ingénierie Exemple Uri SA', year: 2026, netCheck: 'ok' });
+        }
+    });
+
+    it('lit les francs entiers séparés par une espace ou seuls sur la ligne suivante', () => {
+        const reading = readSalaryCertificateText([
+            'Lohnausweis, Jahr 2026',
+            '8. Bruttolohn total 88 400',
+            '9. Beiträge AHV/IV/EO/ALV/NBUV',
+            '6 985',
+            '10.1 Ordentliche Beiträge',
+            "6'015",
+            '11. Nettolohn 75 400'
+        ]);
+        expect(reading?.boxes).toEqual({ '8': 88400, '9': 6985, '10.1': 6015, '11': 75400 });
+        expect(reading?.netCheck).toBe('ok');
+    });
+
+    it('ne prend pas pour un montant un nombre du libellé, une année, une date ou un taux', () => {
+        const reading = readSalaryCertificateText([
+            'Certificat de salaire, année 2026',
+            '1. Salaire, sauf chiffres 2 à 7',
+            '2.1 Pension, logement (chiffre 7)',
+            '3. Prestations non périodiques, voir 10.1',
+            '7. Autres prestations 2026',
+            "8. Salaire brut total 88'400",
+            "9. Cotisations AVS 5.30 % 6'985",
+            '10.1 Cotisations ordinaires 2050',
+            '10.2 Rachats au 31.12.2026',
+            "11. Salaire net 79'365",
+            '12. Impôt à la source 0',
+            '14. Autres 102'
+        ]);
+        expect(reading?.boxes).toEqual({
+            '1': 0,
+            '2.1': 0,
+            '3': 0,
+            '7': 0,
+            '8': 88400,
+            '9': 6985,
+            '10.1': 2050,
+            '10.2': 0,
+            '11': 79365,
+            '12': 0,
+            '14': 102
+        });
+        expect(reading?.netCheck).toBe('ok');
+    });
+
+    it('laisse absente une case illisible et ne valide jamais un brut ou un net à zéro', () => {
+        const scan = readSalaryCertificateText(
+            ['Lohnausweis, Jahr 2026', '8. Bruttolohn 8840000', "9. AHV 6'98500", '10.1 BVG 6 015 00', "11. Nettolohn 75'400.00"],
+            true
+        );
+        expect(scan?.boxes).toEqual({ '11': 75400 });
+        expect(scan?.netCheck).toBe('missing');
+
+        const empty = readSalaryCertificateText(['Lohnausweis, Jahr 2026', '8. Bruttolohn', '9. AHV', '11. Nettolohn 0.00']);
+        expect(empty?.boxes).toEqual({ '8': 0, '9': 0, '11': 0 });
+        expect(empty?.netCheck).toBe('missing');
+    });
+
     it('propose le net et les rachats LPP ; « vérifié » seulement si le net recoupe sur un PDF natif', () => {
         const reading = readSalaryCertificateText([
             'Certificat de salaire 2026',
